@@ -2,7 +2,7 @@
 <html lang="id" data-theme="dark">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
     <title>📦 Order Komponen System</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -55,6 +55,11 @@
             --radius-lg: 14px;
             --filter-bg: rgba(0, 212, 170, 0.08);
             --filter-border: rgba(0, 212, 170, 0.25);
+            --font-xs: 0.6rem;
+            --font-sm: 0.7rem;
+            --font-md: 0.8rem;
+            --font-lg: 0.9rem;
+            --font-xl: 1rem;
         }
         [data-theme="light"] {
             --bg-primary: #f0f4f8;
@@ -104,6 +109,7 @@
         }
         html {
             scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
         }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -112,6 +118,8 @@
             min-height: 100vh;
             overflow-x: hidden;
             transition: background 0.4s ease, color 0.4s ease;
+            font-size: 14px;
+            line-height: 1.5;
         }
         body::before {
             content: '';
@@ -139,15 +147,15 @@
             }
         }
         ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+            width: 4px;
+            height: 4px;
         }
         ::-webkit-scrollbar-track {
             background: var(--bg-primary);
         }
         ::-webkit-scrollbar-thumb {
             background: var(--border);
-            border-radius: 3px;
+            border-radius: 2px;
         }
         ::-webkit-scrollbar-thumb:hover {
             background: var(--accent);
@@ -166,6 +174,7 @@
             align-items: center;
             justify-content: center;
             background: var(--bg-primary);
+            padding: 16px;
         }
         .auth-screen::before {
             content: '';
@@ -188,9 +197,9 @@
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 20px;
-            padding: 2.5rem;
+            padding: 24px 20px;
             width: 100%;
-            max-width: 420px;
+            max-width: 400px;
             box-shadow: 0 8px 60px rgba(0, 0, 0, 0.4), 0 0 80px rgba(0, 212, 170, 0.06);
             animation: authCardIn 0.5s ease-out;
         }
@@ -208,27 +217,28 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 14px;
-            margin-bottom: 0.5rem;
+            gap: 12px;
+            margin-bottom: 4px;
         }
         .auth-logo-icon {
-            width: 52px;
-            height: 52px;
+            width: 44px;
+            height: 44px;
             background: linear-gradient(135deg, var(--accent), #00a88a);
-            border-radius: 14px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
+            font-size: 18px;
             color: #0b1120;
             font-weight: 800;
             box-shadow: 0 0 30px rgba(0, 212, 170, 0.3);
+            flex-shrink: 0;
         }
         [data-theme="light"] .auth-logo-icon {
             color: #fff;
         }
         .auth-logo-text {
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             font-weight: 900;
             letter-spacing: -0.5px;
         }
@@ -238,8 +248,8 @@
         .auth-subtitle {
             text-align: center;
             color: var(--text-muted);
-            font-size: 0.85rem;
-            margin-bottom: 2rem;
+            font-size: 0.78rem;
+            margin-bottom: 1.5rem;
         }
         .auth-tabs {
             display: flex;
@@ -247,14 +257,14 @@
             background: var(--bg-input);
             border-radius: 10px;
             padding: 4px;
-            margin-bottom: 1.75rem;
+            margin-bottom: 1.25rem;
         }
         .auth-tab {
             flex: 1;
-            padding: 9px 0;
+            padding: 8px 0;
             text-align: center;
             border-radius: 8px;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             font-weight: 700;
             color: var(--text-muted);
             cursor: pointer;
@@ -274,7 +284,7 @@
         .auth-form {
             display: none;
             flex-direction: column;
-            gap: 1rem;
+            gap: 12px;
         }
         .auth-form.active {
             display: flex;
@@ -293,10 +303,10 @@
         .auth-form .fg {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
         }
         .auth-form .fl {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 600;
             color: var(--text-secondary);
         }
@@ -307,8 +317,8 @@
             background: var(--bg-input);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 11px 14px;
-            font-size: 0.88rem;
+            padding: 10px 12px;
+            font-size: 0.85rem;
             font-family: inherit;
             color: var(--text-primary);
             transition: all 0.3s ease;
@@ -326,18 +336,18 @@
             position: relative;
         }
         .aiw .fi {
-            padding-right: 44px;
+            padding-right: 40px;
         }
         .aiw .tpw {
             position: absolute;
-            right: 12px;
+            right: 10px;
             top: 50%;
             transform: translateY(-50%);
             background: none;
             border: none;
             color: var(--text-muted);
             cursor: pointer;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             padding: 4px;
             transition: color 0.2s;
         }
@@ -348,20 +358,20 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
             width: 100%;
-            padding: 12px 24px;
+            padding: 11px 20px;
             border-radius: var(--radius);
             border: none;
             font-family: inherit;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
             background: linear-gradient(135deg, var(--accent), #00a88a);
             color: #0b1120;
             box-shadow: 0 0 24px rgba(0, 212, 170, 0.25);
-            margin-top: 0.25rem;
+            margin-top: 4px;
         }
         [data-theme="light"] .abtn {
             color: #fff;
@@ -380,8 +390,8 @@
             background: rgba(239, 68, 68, 0.1);
             border: 1px solid rgba(239, 68, 68, 0.2);
             border-radius: var(--radius);
-            padding: 10px 14px;
-            font-size: 0.8rem;
+            padding: 8px 12px;
+            font-size: 0.78rem;
             color: #f87171;
             align-items: center;
             gap: 8px;
@@ -395,8 +405,8 @@
         }
         .aftr {
             text-align: center;
-            margin-top: 1.25rem;
-            font-size: 0.78rem;
+            margin-top: 0.75rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
         }
         .aftr a {
@@ -422,7 +432,7 @@
             transition: all 0.4s ease;
         }
         .pwst {
-            font-size: 0.68rem;
+            font-size: 0.65rem;
             margin-top: 2px;
             color: var(--text-muted);
             min-height: 14px;
@@ -435,15 +445,15 @@
         .user-btn {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 6px 14px 6px 8px;
+            gap: 8px;
+            padding: 4px 10px 4px 6px;
             border-radius: 10px;
             border: 1px solid var(--border);
             background: var(--bg-card);
             color: var(--text-secondary);
             cursor: pointer;
             font-family: inherit;
-            font-size: 0.78rem;
+            font-size: 0.72rem;
             font-weight: 600;
             transition: all 0.3s ease;
         }
@@ -452,14 +462,14 @@
             color: var(--text-primary);
         }
         .user-avatar {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
             background: linear-gradient(135deg, var(--accent), #00a88a);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.72rem;
+            font-size: 0.65rem;
             font-weight: 800;
             color: #0b1120;
             flex-shrink: 0;
@@ -470,13 +480,13 @@
         .user-dropdown {
             display: none;
             position: absolute;
-            top: calc(100% + 8px);
+            top: calc(100% + 6px);
             right: 0;
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow);
-            min-width: 240px;
+            min-width: 200px;
             z-index: 200;
             overflow: hidden;
             animation: afFade 0.2s ease-out;
@@ -485,20 +495,21 @@
             display: block;
         }
         .udh {
-            padding: 14px 16px;
+            padding: 12px 14px;
             border-bottom: 1px solid var(--border);
         }
         .udn {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 700;
             color: var(--text-primary);
             word-break: break-all;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+            flex-wrap: wrap;
         }
         .role-badge {
-            font-size: 0.6rem;
+            font-size: 0.55rem;
             font-weight: 800;
             padding: 2px 8px;
             border-radius: 6px;
@@ -516,7 +527,7 @@
             border: 1px solid rgba(59, 130, 246, 0.3);
         }
         .ude {
-            font-size: 0.72rem;
+            font-size: 0.65rem;
             color: var(--text-muted);
             font-family: 'JetBrains Mono', monospace;
             word-break: break-all;
@@ -525,9 +536,9 @@
         .udi {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 10px 16px;
-            font-size: 0.82rem;
+            gap: 8px;
+            padding: 8px 14px;
+            font-size: 0.78rem;
             color: var(--text-secondary);
             cursor: pointer;
             transition: all 0.2s ease;
@@ -549,9 +560,9 @@
             background: rgba(239, 68, 68, 0.08);
         }
         .udi i {
-            width: 18px;
+            width: 16px;
             text-align: center;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
         }
         .app-wrapper {
             display: none;
@@ -566,7 +577,7 @@
             background: var(--navbar-bg);
             backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border);
-            padding: 0 2rem;
+            padding: 0 12px;
             transition: background 0.4s ease, border-color 0.4s ease;
         }
         .navbar-inner {
@@ -575,35 +586,39 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 64px;
+            height: 56px;
+            gap: 8px;
         }
         .logo {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
             text-decoration: none;
+            flex-shrink: 0;
         }
         .logo-icon {
-            width: 40px;
-            height: 40px;
+            width: 34px;
+            height: 34px;
             background: linear-gradient(135deg, var(--accent), #00a88a);
-            border-radius: 10px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 15px;
             color: #0b1120;
             font-weight: 800;
             box-shadow: 0 0 20px rgba(0, 212, 170, 0.25);
+            flex-shrink: 0;
         }
         [data-theme="light"] .logo-icon {
             color: #fff;
         }
         .logo-text {
-            font-size: 1.15rem;
+            font-size: 0.95rem;
             font-weight: 800;
             color: var(--text-primary);
             letter-spacing: -0.5px;
+            white-space: nowrap;
         }
         .logo-text span {
             color: var(--accent);
@@ -611,19 +626,22 @@
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 6px;
+            flex-shrink: 0;
         }
         .last-sync {
-            font-size: 0.75rem;
+            font-size: 0.6rem;
             color: var(--text-muted);
             font-family: 'JetBrains Mono', monospace;
+            display: none;
         }
         .sync-dot {
-            width: 8px;
-            height: 8px;
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
             background: var(--success);
             animation: pulse 2s ease-in-out infinite;
+            flex-shrink: 0;
         }
         .sync-dot.syncing {
             background: var(--warning);
@@ -637,7 +655,7 @@
             }
             50% {
                 opacity: 0.7;
-                box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+                box-shadow: 0 0 0 4px rgba(16, 185, 129, 0);
             }
         }
         @keyframes syncPulse {
@@ -652,9 +670,9 @@
             }
         }
         .theme-toggle {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
             border: 1px solid var(--border);
             background: var(--bg-card);
             color: var(--text-secondary);
@@ -662,10 +680,11 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            font-size: 1.1rem;
+            font-size: 0.85rem;
             transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
+            flex-shrink: 0;
         }
         .theme-toggle:hover {
             border-color: var(--accent);
@@ -678,7 +697,7 @@
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
         [data-theme="dark"] .theme-toggle .icon-sun {
-            transform: translateY(40px) rotate(90deg);
+            transform: translateY(30px) rotate(90deg);
             opacity: 0;
         }
         [data-theme="dark"] .theme-toggle .icon-moon {
@@ -690,7 +709,7 @@
             opacity: 1;
         }
         [data-theme="light"] .theme-toggle .icon-moon {
-            transform: translateY(-40px) rotate(-90deg);
+            transform: translateY(-30px) rotate(-90deg);
             opacity: 0;
         }
 
@@ -700,25 +719,31 @@
             z-index: 1;
             max-width: 1500px;
             margin: 0 auto;
-            padding: 2rem;
+            padding: 12px;
         }
         .main-tabs {
             display: flex;
             gap: 4px;
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 5px;
-            margin-bottom: 1.5rem;
-            width: fit-content;
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 12px;
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .main-tabs::-webkit-scrollbar {
+            display: none;
         }
         .main-tab {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 10px 24px;
-            border-radius: 9px;
-            font-size: 0.85rem;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.75rem;
             font-weight: 700;
             color: var(--text-muted);
             cursor: pointer;
@@ -726,6 +751,9 @@
             border: none;
             background: none;
             font-family: inherit;
+            white-space: nowrap;
+            flex: 1;
+            min-width: 0;
         }
         .main-tab:hover {
             color: var(--text-secondary);
@@ -740,10 +768,10 @@
         }
         .main-tab .tab-count {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
+            font-size: 0.6rem;
             font-weight: 800;
-            padding: 2px 8px;
-            border-radius: 6px;
+            padding: 1px 6px;
+            border-radius: 4px;
             background: rgba(128, 128, 128, 0.15);
             line-height: 1.2;
         }
@@ -761,19 +789,20 @@
         /* ===== STATS ===== */
         .stats-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 1rem;
-            margin-bottom: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
         }
         .stat-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
-            padding: 1rem 1.1rem;
+            padding: 10px 12px;
             display: flex;
             align-items: center;
-            gap: 0.85rem;
+            gap: 10px;
             transition: all 0.3s ease;
+            min-height: 56px;
         }
         .stat-card:hover {
             border-color: var(--accent);
@@ -781,13 +810,14 @@
             transform: translateY(-2px);
         }
         .stat-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.9rem;
+            font-size: 0.75rem;
+            flex-shrink: 0;
         }
         .stat-icon.total {
             background: rgba(0, 212, 170, 0.12);
@@ -810,34 +840,35 @@
             color: var(--warning);
         }
         .stat-value {
-            font-size: 1.4rem;
+            font-size: 1.1rem;
             font-weight: 800;
             line-height: 1;
             font-family: 'JetBrains Mono', monospace;
         }
         .stat-label {
-            font-size: 0.65rem;
+            font-size: 0.55rem;
             color: var(--text-muted);
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-top: 2px;
+            letter-spacing: 0.3px;
+            margin-top: 1px;
         }
         .riwayat-stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 1rem;
-            margin-bottom: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
         }
         .riwayat-stat {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
-            padding: 1rem 1.1rem;
+            padding: 10px 12px;
             display: flex;
             align-items: center;
-            gap: 0.85rem;
+            gap: 10px;
             transition: all 0.3s ease;
+            min-height: 56px;
         }
         .riwayat-stat:hover {
             border-color: var(--info);
@@ -845,44 +876,45 @@
             transform: translateY(-2px);
         }
         .rs-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.9rem;
+            font-size: 0.75rem;
             background: rgba(59, 130, 246, 0.12);
             color: var(--info);
+            flex-shrink: 0;
         }
         .rs-val {
-            font-size: 1.4rem;
+            font-size: 1.1rem;
             font-weight: 800;
             line-height: 1;
             font-family: 'JetBrains Mono', monospace;
             color: var(--info);
         }
         .rs-lbl {
-            font-size: 0.65rem;
+            font-size: 0.55rem;
             color: var(--text-muted);
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-top: 2px;
+            letter-spacing: 0.3px;
+            margin-top: 1px;
         }
 
         /* ===== FORM ===== */
         .form-section-title {
-            font-size: 0.75rem;
+            font-size: 0.65rem;
             font-weight: 700;
             color: var(--accent);
             text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 0.85rem;
-            margin-top: 0.25rem;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            margin-top: 4px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
         .form-section-title::after {
             content: '';
@@ -892,20 +924,20 @@
         }
         .form-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 1rem;
-            margin-bottom: 1.25rem;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
         }
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
         }
         .form-label {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             font-weight: 600;
             color: var(--text-secondary);
-            letter-spacing: 0.3px;
+            letter-spacing: 0.2px;
         }
         .form-label .required {
             color: var(--danger);
@@ -917,8 +949,8 @@
             background: var(--bg-input);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 9px 12px;
-            font-size: 0.85rem;
+            padding: 8px 10px;
+            font-size: 0.82rem;
             font-family: inherit;
             color: var(--text-primary);
             transition: all 0.3s ease;
@@ -937,10 +969,10 @@
         .form-select {
             cursor: pointer;
             appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            background-position: right 12px center;
-            padding-right: 36px;
+            background-position: right 10px center;
+            padding-right: 32px;
         }
         .form-select option {
             background: var(--bg-card);
@@ -948,7 +980,8 @@
         }
         .form-textarea {
             resize: vertical;
-            min-height: 70px;
+            min-height: 60px;
+            font-size: 0.82rem;
         }
 
         /* ===== BUTTONS ===== */
@@ -956,12 +989,12 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            padding: 10px 22px;
+            gap: 6px;
+            padding: 8px 16px;
             border-radius: var(--radius);
             border: 1px solid transparent;
             font-family: inherit;
-            font-size: 0.85rem;
+            font-size: 0.78rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -1001,8 +1034,8 @@
             background: rgba(239, 68, 68, 0.2);
         }
         .btn-sm {
-            padding: 6px 14px;
-            font-size: 0.78rem;
+            padding: 5px 12px;
+            font-size: 0.7rem;
         }
         .btn:disabled {
             opacity: 0.5;
@@ -1020,41 +1053,45 @@
             transform: translateY(-1px);
             background: linear-gradient(135deg, #228b4f, #1d6f42);
         }
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
 
         /* ===== FILTER TEKNISI ===== */
         .filter-teknisi-bar {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 4px;
             flex-wrap: wrap;
-            padding: 6px 0;
-            min-height: 40px;
+            padding: 4px 0;
+            min-height: 32px;
         }
         .filter-teknisi-bar .filter-label {
-            font-size: 0.7rem;
+            font-size: 0.6rem;
             font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
         }
         .filter-teknisi-bar .filter-label .count-badge {
-            font-size: 0.6rem;
+            font-size: 0.55rem;
             background: var(--bg-input);
-            padding: 1px 8px;
-            border-radius: 10px;
+            padding: 1px 6px;
+            border-radius: 8px;
             color: var(--text-muted);
         }
         .filter-teknisi-chip {
-            padding: 4px 14px;
-            border-radius: 16px;
+            padding: 3px 10px;
+            border-radius: 14px;
             border: 1px solid var(--border);
             background: var(--chip-bg);
             color: var(--text-secondary);
             font-family: inherit;
-            font-size: 0.7rem;
+            font-size: 0.6rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -1089,15 +1126,15 @@
             background: rgba(239, 68, 68, 0.05);
         }
         .filter-teknisi-chip .chip-count {
-            font-size: 0.6rem;
+            font-size: 0.5rem;
             opacity: 0.6;
-            margin-left: 4px;
+            margin-left: 3px;
         }
         .filter-teknisi-empty {
             color: var(--text-muted);
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             font-style: italic;
-            padding: 4px 0;
+            padding: 2px 0;
         }
 
         /* ===== TABLE ===== */
@@ -1108,38 +1145,43 @@
             overflow: hidden;
         }
         .table-toolbar {
-            padding: 1.15rem 1.5rem;
+            padding: 10px 12px;
             border-bottom: 1px solid var(--border);
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 8px;
         }
         .table-toolbar h2 {
-            font-size: 1.1rem;
+            font-size: 0.9rem;
             font-weight: 700;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
         .table-toolbar h2 i {
             color: var(--accent);
         }
         .toolbar-right {
             display: flex;
-            gap: 10px;
+            gap: 6px;
             align-items: center;
             flex-wrap: wrap;
+        }
+        .toolbar-right .search-box {
+            flex: 1;
+            min-width: 120px;
+        }
+        .toolbar-right .btn-download {
+            flex-shrink: 0;
         }
         .search-box {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             background: var(--bg-input);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 0 14px;
+            padding: 0 10px;
             transition: all 0.3s ease;
         }
         .search-box:focus-within {
@@ -1148,7 +1190,7 @@
         }
         .search-box i {
             color: var(--text-muted);
-            font-size: 0.85rem;
+            font-size: 0.75rem;
         }
         .search-box input {
             background: none;
@@ -1156,26 +1198,28 @@
             outline: none;
             color: var(--text-primary);
             font-family: inherit;
-            font-size: 0.85rem;
-            padding: 9px 0;
-            width: 200px;
+            font-size: 0.78rem;
+            padding: 7px 0;
+            width: 100%;
+            min-width: 80px;
         }
         .search-box input::placeholder {
             color: var(--text-muted);
+            font-size: 0.7rem;
         }
         .filter-chips {
             display: flex;
-            gap: 6px;
+            gap: 4px;
             flex-wrap: wrap;
         }
         .chip {
-            padding: 5px 14px;
-            border-radius: 20px;
+            padding: 4px 10px;
+            border-radius: 16px;
             border: 1px solid var(--border);
             background: var(--chip-bg);
             color: var(--text-secondary);
             font-family: inherit;
-            font-size: 0.73rem;
+            font-size: 0.65rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -1190,23 +1234,25 @@
         }
         .table-wrapper {
             overflow-x: auto;
-            max-height: 65vh;
+            max-height: 55vh;
             overflow-y: auto;
             position: relative;
+            -webkit-overflow-scrolling: touch;
         }
         .data-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.8rem;
+            font-size: 0.7rem;
+            min-width: 600px;
         }
         .data-table thead th {
-            padding: 11px 13px;
+            padding: 8px 8px;
             text-align: left;
-            font-size: 0.7rem;
+            font-size: 0.6rem;
             font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.5px;
             background: var(--table-head-bg);
             border-bottom: 1px solid var(--border);
             white-space: nowrap;
@@ -1222,11 +1268,14 @@
             background: var(--row-hover);
         }
         .data-table tbody td {
-            padding: 10px 13px;
+            padding: 6px 8px;
             color: var(--text-secondary);
             white-space: nowrap;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
+            font-size: 0.65rem;
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .data-table tbody td.name-cell {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -1244,11 +1293,11 @@
         .data-table tbody td.teknisi-cell:hover {
             color: var(--accent);
             background: var(--accent-dim);
-            border-radius: 4px;
+            border-radius: 3px;
         }
         .data-table tbody td.teknisi-cell.filtered {
             background: var(--filter-bg);
-            border-radius: 4px;
+            border-radius: 3px;
             color: var(--accent);
             font-weight: 700;
         }
@@ -1256,12 +1305,12 @@
             content: '\f0b0';
             font-family: 'Font Awesome 6 Free';
             font-weight: 900;
-            font-size: 0.55rem;
+            font-size: 0.45rem;
             color: var(--accent);
             opacity: 0;
             position: absolute;
-            top: 4px;
-            right: 4px;
+            top: 2px;
+            right: 2px;
             transition: opacity 0.2s;
         }
         .data-table tbody td.teknisi-cell:hover::after {
@@ -1275,12 +1324,12 @@
             content: '\f304';
             font-family: 'Font Awesome 6 Free';
             font-weight: 900;
-            font-size: 0.55rem;
+            font-size: 0.45rem;
             color: var(--accent);
             opacity: 0;
             position: absolute;
-            top: 4px;
-            right: 4px;
+            top: 2px;
+            right: 2px;
             transition: opacity 0.2s;
         }
         .data-table tbody td.editable-cell:hover::after {
@@ -1304,7 +1353,7 @@
         @keyframes rowHL {
             0% {
                 background: var(--accent-dim) !important;
-                box-shadow: inset 3px 0 0 var(--accent);
+                box-shadow: inset 2px 0 0 var(--accent);
             }
             100% {
                 background: transparent !important;
@@ -1316,13 +1365,13 @@
         .status-badge {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-size: 0.68rem;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 16px;
+            font-size: 0.6rem;
             font-weight: 700;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.2px;
         }
         .status-badge.pending {
             background: rgba(239, 68, 68, 0.12);
@@ -1365,9 +1414,10 @@
             color: #2563eb;
         }
         .status-dot {
-            width: 6px;
-            height: 6px;
+            width: 5px;
+            height: 5px;
             border-radius: 50%;
+            flex-shrink: 0;
         }
         .status-badge.pending .status-dot {
             background: #f87171;
@@ -1388,12 +1438,12 @@
         /* ===== ACTION ===== */
         .action-btns {
             display: flex;
-            gap: 5px;
+            gap: 3px;
         }
         .action-btn {
-            width: 28px;
-            height: 28px;
-            border-radius: 7px;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
             border: 1px solid var(--border);
             background: transparent;
             color: var(--text-muted);
@@ -1402,7 +1452,7 @@
             justify-content: center;
             cursor: pointer;
             transition: all 0.3s ease;
-            font-size: 0.7rem;
+            font-size: 0.6rem;
         }
         .action-btn:hover {
             border-color: var(--accent);
@@ -1431,33 +1481,35 @@
         .tracking-container {
             background: var(--bg-input);
             border-radius: var(--radius);
-            padding: 1rem;
+            padding: 10px;
             border: 1px solid var(--border);
         }
         .tracking-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 0.75rem;
-            padding-bottom: 0.5rem;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
             border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 4px;
         }
         .tracking-title {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             font-weight: 700;
             color: var(--accent);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
         .tracking-title i {
-            font-size: 0.9rem;
+            font-size: 0.8rem;
         }
         .tracking-badge {
-            font-size: 0.6rem;
+            font-size: 0.55rem;
             font-weight: 700;
-            padding: 2px 10px;
-            border-radius: 12px;
+            padding: 2px 8px;
+            border-radius: 10px;
             text-transform: uppercase;
         }
         .tracking-badge.pending {
@@ -1479,8 +1531,8 @@
         .tracking-timeline {
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
-            max-height: 300px;
+            gap: 4px;
+            max-height: 200px;
             overflow-y: auto;
             padding-right: 4px;
         }
@@ -1494,26 +1546,26 @@
         .tracking-item {
             display: flex;
             align-items: flex-start;
-            gap: 10px;
-            padding: 6px 8px;
-            border-radius: 6px;
+            gap: 8px;
+            padding: 4px 6px;
+            border-radius: 4px;
             background: var(--bg-card);
-            border-left: 3px solid var(--border);
+            border-left: 2px solid var(--border);
             transition: all 0.3s ease;
         }
         .tracking-item:hover {
             background: var(--bg-card-hover);
         }
         .tracking-item .tracking-icon {
-            width: 24px;
-            height: 24px;
+            width: 20px;
+            height: 20px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.6rem;
+            font-size: 0.5rem;
             flex-shrink: 0;
-            margin-top: 2px;
+            margin-top: 1px;
         }
         .tracking-item .tracking-icon.pending {
             background: rgba(239, 68, 68, 0.15);
@@ -1536,30 +1588,31 @@
             min-width: 0;
         }
         .tracking-item .tracking-status {
-            font-size: 0.75rem;
+            font-size: 0.68rem;
             font-weight: 700;
             color: var(--text-primary);
         }
         .tracking-item .tracking-desc {
-            font-size: 0.7rem;
+            font-size: 0.6rem;
             color: var(--text-secondary);
             word-break: break-word;
             white-space: normal;
         }
         .tracking-item .tracking-time {
-            font-size: 0.6rem;
+            font-size: 0.5rem;
             color: var(--text-muted);
             font-family: 'JetBrains Mono', monospace;
             white-space: nowrap;
-            min-width: 70px;
+            min-width: 60px;
             text-align: right;
+            flex-shrink: 0;
         }
         .tracking-item .tracking-remove {
             background: none;
             border: none;
             color: var(--text-muted);
             cursor: pointer;
-            font-size: 0.65rem;
+            font-size: 0.55rem;
             padding: 2px 4px;
             transition: color 0.2s;
             flex-shrink: 0;
@@ -1569,22 +1622,25 @@
         }
         .tracking-add-form {
             display: flex;
-            gap: 8px;
-            margin-top: 0.75rem;
-            padding-top: 0.75rem;
+            gap: 6px;
+            margin-top: 8px;
+            padding-top: 8px;
             border-top: 1px solid var(--border);
+            flex-wrap: wrap;
         }
         .tracking-add-form select,
         .tracking-add-form input {
             background: var(--bg-input);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 6px 10px;
-            font-size: 0.75rem;
+            padding: 5px 8px;
+            font-size: 0.68rem;
             font-family: inherit;
             color: var(--text-primary);
             outline: none;
             transition: all 0.3s ease;
+            flex: 1;
+            min-width: 80px;
         }
         .tracking-add-form select:focus,
         .tracking-add-form input:focus {
@@ -1593,52 +1649,42 @@
         }
         .tracking-add-form select {
             flex: 1;
-            min-width: 100px;
+            min-width: 80px;
         }
         .tracking-add-form input {
             flex: 2;
-            min-width: 150px;
+            min-width: 100px;
         }
         .tracking-add-form .btn {
-            padding: 6px 14px;
-            font-size: 0.7rem;
+            padding: 5px 12px;
+            font-size: 0.65rem;
             flex-shrink: 0;
         }
         .tracking-empty {
             color: var(--text-muted);
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             font-style: italic;
             text-align: center;
-            padding: 0.5rem 0;
-        }
-        .tracking-status-filter {
-            display: flex;
-            gap: 4px;
-            flex-wrap: wrap;
-            margin-bottom: 0.5rem;
-        }
-        .tracking-status-filter .chip {
-            font-size: 0.6rem;
-            padding: 2px 10px;
+            padding: 8px 0;
         }
 
         /* ===== SKELETON ===== */
         .table-loading-skeleton {
-            padding: 2rem;
+            padding: 1.5rem 1rem;
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1rem;
+            gap: 0.75rem;
         }
         .skeleton-row {
             display: flex;
-            gap: 1rem;
+            gap: 0.5rem;
             width: 100%;
         }
         .skeleton-cell {
-            height: 14px;
-            border-radius: 4px;
+            height: 12px;
+            border-radius: 3px;
             background: linear-gradient(90deg, var(--border) 25%, rgba(128, 128, 128, 0.15) 50%, var(--border) 75%);
             background-size: 200% 100%;
             animation: shimmer 1.5s ease-in-out infinite;
@@ -1654,36 +1700,37 @@
 
         /* ===== EMPTY ===== */
         .empty-state {
-            padding: 3rem 2rem;
+            padding: 2rem 1rem;
             text-align: center;
         }
         .empty-state i {
-            font-size: 2.5rem;
+            font-size: 2rem;
             color: var(--text-muted);
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.5rem;
             opacity: 0.4;
         }
         .empty-state p {
             color: var(--text-muted);
-            font-size: 0.85rem;
+            font-size: 0.8rem;
         }
 
         /* ===== PAGINATION ===== */
         .pagination-wrapper {
-            padding: 0.85rem 1.5rem;
+            padding: 8px 12px;
             border-top: 1px solid var(--border);
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
+            gap: 8px;
         }
         .pagination-info {
-            font-size: 0.78rem;
+            font-size: 0.7rem;
             color: var(--text-muted);
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
         .pagination-info .highlight {
             color: var(--accent);
@@ -1692,20 +1739,22 @@
         .pagination-controls {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 4px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
         .pagination-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            padding: 6px 16px;
+            gap: 4px;
+            padding: 4px 12px;
             border-radius: var(--radius);
             border: 1px solid var(--border);
             background: transparent;
             color: var(--text-secondary);
             font-family: inherit;
-            font-size: 0.78rem;
+            font-size: 0.7rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -1730,17 +1779,19 @@
         }
         .pagination-numbers {
             display: flex;
-            gap: 4px;
+            gap: 3px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
         .pagination-number {
-            width: 32px;
-            height: 32px;
+            width: 28px;
+            height: 28px;
             border-radius: var(--radius);
             border: 1px solid var(--border);
             background: transparent;
             color: var(--text-secondary);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
+            font-size: 0.7rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -1768,8 +1819,8 @@
         .pagination-ellipsis {
             color: var(--text-muted);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            padding: 0 4px;
+            font-size: 0.7rem;
+            padding: 0 3px;
         }
 
         /* ===== MODAL ===== */
@@ -1782,7 +1833,7 @@
             z-index: 1000;
             align-items: center;
             justify-content: center;
-            padding: 2rem;
+            padding: 12px;
         }
         .modal-overlay.active {
             display: flex;
@@ -1801,15 +1852,15 @@
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
             width: 100%;
-            max-width: 520px;
+            max-width: 480px;
             box-shadow: var(--shadow);
             animation: modalSlide 0.3s ease-out;
-            max-height: 90vh;
+            max-height: 95vh;
             display: flex;
             flex-direction: column;
         }
         .modal.modal-lg {
-            max-width: 800px;
+            max-width: 600px;
         }
         @keyframes modalSlide {
             from {
@@ -1822,7 +1873,7 @@
             }
         }
         .modal-header {
-            padding: 1.15rem 1.5rem;
+            padding: 12px 16px;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
@@ -1830,11 +1881,11 @@
             flex-shrink: 0;
         }
         .modal-header h3 {
-            font-size: 1rem;
+            font-size: 0.9rem;
             font-weight: 700;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
         .modal-header h3 i {
             color: var(--accent);
@@ -1844,7 +1895,7 @@
             border: none;
             color: var(--text-muted);
             cursor: pointer;
-            font-size: 1.1rem;
+            font-size: 1rem;
             padding: 4px;
             transition: color 0.3s ease;
         }
@@ -1852,28 +1903,30 @@
             color: var(--text-primary);
         }
         .modal-body {
-            padding: 1.5rem;
+            padding: 12px 16px;
             display: flex;
             flex-direction: column;
-            gap: 1.15rem;
+            gap: 10px;
             overflow-y: auto;
+            flex: 1;
         }
         .modal-footer {
-            padding: 1rem 1.5rem;
+            padding: 10px 16px;
             border-top: 1px solid var(--border);
             display: flex;
-            gap: 10px;
+            gap: 8px;
             justify-content: flex-end;
             flex-shrink: 0;
+            flex-wrap: wrap;
         }
 
         .editable-label {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
         }
         .editable-label .edit-icon {
-            font-size: 0.65rem;
+            font-size: 0.55rem;
             color: var(--accent);
             opacity: 0.7;
         }
@@ -1881,26 +1934,31 @@
         /* ===== TOAST ===== */
         .toast-container {
             position: fixed;
-            top: 80px;
-            right: 2rem;
+            top: 70px;
+            right: 12px;
+            left: 12px;
             z-index: 99999;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
+            pointer-events: none;
         }
         .toast {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 14px 20px;
+            gap: 10px;
+            padding: 10px 14px;
             border-radius: var(--radius);
             background: var(--toast-bg);
             border: 1px solid var(--border);
             box-shadow: var(--shadow);
-            font-size: 0.85rem;
+            font-size: 0.78rem;
             font-weight: 500;
             animation: toastIn 0.4s ease-out;
-            min-width: 300px;
+            pointer-events: auto;
+            margin: 0 auto;
+            max-width: 400px;
+            width: 100%;
         }
         .toast.success {
             border-left: 3px solid var(--success);
@@ -1932,7 +1990,7 @@
         @keyframes toastIn {
             from {
                 opacity: 0;
-                transform: translateX(60px);
+                transform: translateX(40px);
             }
             to {
                 opacity: 1;
@@ -1946,14 +2004,14 @@
             }
             to {
                 opacity: 0;
-                transform: translateX(60px);
+                transform: translateX(40px);
             }
         }
 
         /* ===== SPINNER ===== */
         .spinner {
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
             border: 2px solid var(--spinner-track);
             border-top-color: var(--spinner-top);
             border-radius: 50%;
@@ -1978,8 +2036,8 @@
             display: flex;
         }
         .loading-overlay .spinner {
-            width: 32px;
-            height: 32px;
+            width: 28px;
+            height: 28px;
             border-color: var(--spinner-accent-track);
             border-top-color: var(--accent);
         }
@@ -1994,6 +2052,7 @@
             z-index: 2000;
             align-items: center;
             justify-content: center;
+            padding: 16px;
         }
         .success-overlay.active {
             display: flex;
@@ -2002,11 +2061,13 @@
         .success-card {
             background: var(--modal-bg);
             border: 2px solid var(--accent);
-            border-radius: 20px;
-            padding: 2.5rem;
+            border-radius: 16px;
+            padding: 24px 20px;
             text-align: center;
             box-shadow: 0 0 60px rgba(0, 212, 170, 0.2);
             animation: successPop 0.5s ease-out;
+            max-width: 380px;
+            width: 100%;
         }
         @keyframes successPop {
             0% {
@@ -2022,15 +2083,15 @@
             }
         }
         .success-icon {
-            width: 72px;
-            height: 72px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
             background: linear-gradient(135deg, var(--accent), #00a88a);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 1.25rem;
-            font-size: 2rem;
+            margin: 0 auto 12px;
+            font-size: 1.5rem;
             color: #0b1120;
             box-shadow: 0 0 30px rgba(0, 212, 170, 0.3);
         }
@@ -2038,118 +2099,252 @@
             color: #fff;
         }
         .success-card h3 {
-            font-size: 1.3rem;
+            font-size: 1.1rem;
             font-weight: 800;
-            margin-bottom: 0.5rem;
+            margin-bottom: 4px;
         }
         .success-card p {
             color: var(--text-secondary);
-            font-size: 0.9rem;
-            margin-bottom: 1.25rem;
+            font-size: 0.82rem;
+            margin-bottom: 12px;
         }
 
         /* ===== TABLE FOOTER ===== */
         .table-footer {
-            padding: 0.85rem 1.5rem;
+            padding: 6px 12px;
             border-top: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 0.75rem;
+            font-size: 0.6rem;
             color: var(--text-muted);
+            flex-wrap: wrap;
+            gap: 4px;
         }
         .table-footer .row-count {
             font-family: 'JetBrains Mono', monospace;
         }
 
         /* ===== RESPONSIVE ===== */
-        @media (max-width: 768px) {
+        @media (min-width: 640px) {
             .navbar {
-                padding: 0 1rem;
+                padding: 0 20px;
             }
             .navbar-inner {
-                flex-wrap: wrap;
-                height: auto;
-                padding: 0.75rem 0;
-                gap: 0.75rem;
-            }
-            .nav-right .last-sync {
-                display: none;
+                height: 64px;
             }
             .main-container {
-                padding: 1rem;
+                padding: 16px 20px;
             }
             .form-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             }
             .stats-row,
             .riwayat-stats {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .search-box input {
-                width: 140px;
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
             }
             .table-toolbar {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .toast {
-                min-width: 260px;
-            }
-            .toast-container {
-                right: 1rem;
-                left: 1rem;
-            }
-            .auth-card {
-                margin: 1rem;
-                padding: 1.75rem;
-            }
-            .user-btn span.ub-name {
-                display: none;
-            }
-            .main-tabs {
-                width: 100%;
-            }
-            .main-tab {
-                flex: 1;
-                justify-content: center;
-                padding: 10px 12px;
-                font-size: 0.78rem;
-            }
-            .filter-teknisi-bar {
-                gap: 4px;
-            }
-            .filter-teknisi-chip {
-                font-size: 0.65rem;
-                padding: 3px 10px;
+                flex-direction: row;
+                align-items: center;
+                padding: 12px 20px;
             }
             .pagination-wrapper {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 0.75rem;
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 10px 20px;
             }
-            .pagination-controls {
-                justify-content: center;
-                flex-wrap: wrap;
+            .last-sync {
+                display: inline;
             }
-            .pagination-numbers {
-                flex-wrap: wrap;
-                justify-content: center;
+            .toast-container {
+                right: 20px;
+                left: auto;
             }
-            .pagination-info {
-                justify-content: center;
+            .toast {
+                min-width: 280px;
             }
-            .tracking-add-form {
-                flex-wrap: wrap;
+            .main-tab {
+                padding: 10px 24px;
+                font-size: 0.82rem;
+                flex: none;
+            }
+            .modal {
+                max-width: 520px;
+            }
+            .modal.modal-lg {
+                max-width: 700px;
+            }
+            .data-table {
+                font-size: 0.75rem;
+                min-width: auto;
+            }
+            .data-table thead th {
+                padding: 10px 13px;
+                font-size: 0.65rem;
+            }
+            .data-table tbody td {
+                padding: 8px 13px;
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .main-container {
+                padding: 24px 32px;
+            }
+            .stats-row,
+            .riwayat-stats {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            }
+            .modal.modal-lg {
+                max-width: 850px;
+            }
+            .form-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+        }
+
+        /* Mobile First - Extra Small */
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 20px 16px;
+            }
+            .auth-logo-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 15px;
+            }
+            .auth-logo-text {
+                font-size: 1rem;
+            }
+            .stat-card,
+            .riwayat-stat {
+                padding: 8px 10px;
+                min-height: 48px;
+            }
+            .stat-icon,
+            .rs-icon {
+                width: 28px;
+                height: 28px;
+                font-size: 0.65rem;
+            }
+            .stat-value,
+            .rs-val {
+                font-size: 0.95rem;
+            }
+            .stat-label,
+            .rs-lbl {
+                font-size: 0.5rem;
+            }
+            .main-tab {
+                padding: 6px 10px;
+                font-size: 0.65rem;
+            }
+            .main-tab .tab-count {
+                font-size: 0.5rem;
+                padding: 1px 4px;
+            }
+            .data-table thead th {
+                padding: 5px 5px;
+                font-size: 0.5rem;
+            }
+            .data-table tbody td {
+                padding: 4px 5px;
+                font-size: 0.55rem;
+            }
+            .action-btn {
+                width: 20px;
+                height: 20px;
+                font-size: 0.5rem;
+            }
+            .btn {
+                padding: 6px 12px;
+                font-size: 0.7rem;
+            }
+            .btn-sm {
+                padding: 4px 10px;
+                font-size: 0.6rem;
+            }
+            .chip {
+                font-size: 0.55rem;
+                padding: 3px 8px;
+            }
+            .filter-teknisi-chip {
+                font-size: 0.55rem;
+                padding: 2px 8px;
+            }
+            .modal-header h3 {
+                font-size: 0.8rem;
+            }
+            .modal-body {
+                padding: 10px 12px;
+                gap: 8px;
+            }
+            .modal-footer {
+                padding: 8px 12px;
+            }
+            .tracking-item .tracking-time {
+                font-size: 0.45rem;
+                min-width: 50px;
+            }
+            .tracking-item .tracking-status {
+                font-size: 0.6rem;
             }
             .tracking-add-form select,
             .tracking-add-form input {
-                flex: 1 1 100%;
+                font-size: 0.6rem;
+                padding: 4px 6px;
             }
-            .tracking-item .tracking-time {
-                white-space: normal;
-                min-width: auto;
-                text-align: left;
+            .pagination-number {
+                width: 24px;
+                height: 24px;
+                font-size: 0.6rem;
+            }
+            .pagination-btn {
+                padding: 3px 10px;
+                font-size: 0.6rem;
+            }
+            .pagination-info {
+                font-size: 0.6rem;
+            }
+            .filter-chips {
+                gap: 3px;
+            }
+            .filter-chips .chip {
+                padding: 2px 8px;
+                font-size: 0.55rem;
+            }
+            .search-box input {
+                font-size: 0.7rem;
+                padding: 5px 0;
+            }
+            .table-toolbar h2 {
+                font-size: 0.8rem;
+            }
+            .nav-right .btn-primary.btn-sm {
+                padding: 4px 10px;
+                font-size: 0.65rem;
+            }
+            .logo-text {
+                font-size: 0.85rem;
+            }
+            .logo-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 13px;
+            }
+            .theme-toggle {
+                width: 30px;
+                height: 30px;
+                font-size: 0.75rem;
+            }
+            .user-btn {
+                padding: 3px 8px 3px 5px;
+                font-size: 0.65rem;
+            }
+            .user-avatar {
+                width: 22px;
+                height: 22px;
                 font-size: 0.55rem;
             }
         }
@@ -2213,12 +2408,12 @@
             <div class="navbar-inner">
                 <a class="logo" href="#"><div class="logo-icon"><i class="fas fa-microchip"></i></div><div class="logo-text">Order<span>Komponen</span></div></a>
                 <div class="nav-right">
-                    <button class="btn btn-primary btn-sm" onclick="openInputModal()"><i class="fas fa-plus-circle"></i> Input Order Baru</button>
+                    <button class="btn btn-primary btn-sm" onclick="openInputModal()"><i class="fas fa-plus-circle"></i> Input</button>
                     <span class="last-sync" id="lastSync">--:--:--</span>
                     <div class="sync-dot" id="syncDot"></div>
                     <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-sun icon-sun"></i><i class="fas fa-moon icon-moon"></i></button>
                     <div class="user-menu" id="userMenu">
-                        <button class="user-btn" onclick="toggleUserDD()"><div class="user-avatar" id="userAvatar">?</div><span class="ub-name" id="userName">User</span><i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:2px;"></i></button>
+                        <button class="user-btn" onclick="toggleUserDD()"><div class="user-avatar" id="userAvatar">?</div><span class="ub-name" id="userName">User</span><i class="fas fa-chevron-down" style="font-size:0.5rem;margin-left:2px;"></i></button>
                         <div class="user-dropdown" id="userDropdown">
                             <div class="udh"><div class="udn" id="udName">User <span class="role-badge user" id="udRole">USER</span></div><div class="ude" id="udEmail">-</div></div>
                             <button class="udi danger" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Keluar</button>
@@ -2230,14 +2425,14 @@
 
         <main class="main-container">
             <div class="main-tabs">
-                <button class="main-tab active" onclick="switchMainTab('aktif', this)"><i class="fas fa-tasks"></i> Order Aktif <span class="tab-count" id="tabCountAktif">0</span></button>
-                <button class="main-tab" onclick="switchMainTab('riwayat', this)"><i class="fas fa-history"></i> Riwayat Order <span class="tab-count" id="tabCountRiwayat">0</span></button>
+                <button class="main-tab active" onclick="switchMainTab('aktif', this)"><i class="fas fa-tasks"></i> Aktif <span class="tab-count" id="tabCountAktif">0</span></button>
+                <button class="main-tab" onclick="switchMainTab('riwayat', this)"><i class="fas fa-history"></i> Riwayat <span class="tab-count" id="tabCountRiwayat">0</span></button>
             </div>
 
             <!-- ===== TAB AKTIF ===== -->
             <div class="tab-panel active" id="panelAktif">
                 <div class="stats-row">
-                    <div class="stat-card"><div class="stat-icon total"><i class="fas fa-clipboard-list"></i></div><div><div class="stat-value" id="statTotal">0</div><div class="stat-label">Total Aktif</div></div></div>
+                    <div class="stat-card"><div class="stat-icon total"><i class="fas fa-clipboard-list"></i></div><div><div class="stat-value" id="statTotal">0</div><div class="stat-label">Total</div></div></div>
                     <div class="stat-card"><div class="stat-icon pending"><i class="fas fa-clock"></i></div><div><div class="stat-value" id="statPending">0</div><div class="stat-label">Pending</div></div></div>
                     <div class="stat-card"><div class="stat-icon proses"><i class="fas fa-spinner"></i></div><div><div class="stat-value" id="statProses">0</div><div class="stat-label">Proses</div></div></div>
                     <div class="stat-card"><div class="stat-icon gotw"><i class="fas fa-truck"></i></div><div><div class="stat-value" id="statGotw">0</div><div class="stat-label">GOTW</div></div></div>
@@ -2255,21 +2450,21 @@
                                 <button class="chip" onclick="filterStatus('GOTW',this)">GOTW</button>
                                 <button class="chip" onclick="filterStatus('READY',this)">READY</button>
                             </div>
-                            <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Cari order..." id="searchInput" oninput="debouncedSearch()" /></div>
-                            <button class="btn btn-download btn-sm" onclick="downloadExcel('aktif')" id="btnDownload"><i class="fas fa-file-excel"></i> Download</button>
+                            <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Cari..." id="searchInput" oninput="debouncedSearch()" /></div>
+                            <button class="btn btn-download btn-sm" onclick="downloadExcel('aktif')" id="btnDownload"><i class="fas fa-file-excel"></i></button>
                         </div>
                     </div>
                     <!-- Filter Teknisi Bar - Dynamic -->
-                    <div style="padding: 0.5rem 1.5rem 0.5rem 1.5rem; border-bottom: 1px solid var(--border);">
+                    <div style="padding: 4px 12px; border-bottom: 1px solid var(--border);">
                         <div class="filter-teknisi-bar" id="teknisiFilterAktif">
-                            <span class="filter-label"><i class="fas fa-user-cog"></i> Filter Teknisi: <span class="count-badge" id="teknisiCountAktif">0</span></span>
-                            <span class="filter-teknisi-empty" id="teknisiEmptyAktif">Belum ada data teknisi</span>
+                            <span class="filter-label"><i class="fas fa-user-cog"></i> Teknisi: <span class="count-badge" id="teknisiCountAktif">0</span></span>
+                            <span class="filter-teknisi-empty" id="teknisiEmptyAktif">Belum ada data</span>
                         </div>
                     </div>
                     <div class="table-wrapper">
                         <div class="table-loading-skeleton" id="tableSkeleton">
-                            <div class="skeleton-row"><div class="skeleton-cell" style="width:30px;"></div><div class="skeleton-cell" style="width:70px;"></div><div class="skeleton-cell" style="width:120px;"></div><div class="skeleton-cell" style="flex:1;"></div></div>
-                            <p style="color:var(--text-muted);font-size:0.82rem;margin-top:0.5rem;">Memuat data...</p>
+                            <div class="skeleton-row"><div class="skeleton-cell" style="width:30px;"></div><div class="skeleton-cell" style="width:60px;"></div><div class="skeleton-cell" style="width:80px;"></div><div class="skeleton-cell" style="flex:1;"></div></div>
+                            <p style="color:var(--text-muted);font-size:0.75rem;margin-top:0.5rem;">Memuat data...</p>
                         </div>
                         <table class="data-table" id="dataTableEl" style="display:none;">
                             <thead>
@@ -2279,18 +2474,18 @@
                                     <th>Teknisi</th>
                                     <th>Tgl Pengajuan</th>
                                     <th>No. Service</th>
-                                    <th>Type (IDNO)</th>
+                                    <th>Type</th>
                                     <th>No. Serie</th>
                                     <th>No Gudang</th>
-                                    <th>Nama Part</th>
+                                    <th>Part</th>
                                     <th>QTY</th>
                                     <th>Prod.</th>
                                     <th>Layanan</th>
-                                    <th>Nama Konsumen</th>
+                                    <th>Konsumen</th>
                                     <th>No. HP</th>
                                     <th>Tgl Order</th>
-                                    <th>Tgl Terima Part</th>
-                                    <th>Lama Pengiriman</th>
+                                    <th>Tgl Terima</th>
+                                    <th>Lama</th>
                                     <th>No. Order</th>
                                     <th>Keterangan</th>
                                     <th>Aksi</th>
@@ -2303,36 +2498,36 @@
                     <!-- ===== PAGINATION AKTIF ===== -->
                     <div class="pagination-wrapper" id="paginationAktif" style="display:none;">
                         <div class="pagination-info">
-                            <span>Menampilkan <span class="highlight" id="paginationStartAktif">0</span> - <span class="highlight" id="paginationEndAktif">0</span> dari <span class="highlight" id="paginationTotalAktif">0</span> data</span>
+                            <span><span class="highlight" id="paginationStartAktif">0</span> - <span class="highlight" id="paginationEndAktif">0</span> dari <span class="highlight" id="paginationTotalAktif">0</span></span>
                         </div>
                         <div class="pagination-controls">
-                            <button class="pagination-btn" id="prevPageAktif" onclick="changePage('aktif', -1)"><i class="fas fa-chevron-left"></i> Back</button>
+                            <button class="pagination-btn" id="prevPageAktif" onclick="changePage('aktif', -1)"><i class="fas fa-chevron-left"></i></button>
                             <div class="pagination-numbers" id="paginationNumbersAktif"></div>
-                            <button class="pagination-btn" id="nextPageAktif" onclick="changePage('aktif', 1)">Next <i class="fas fa-chevron-right"></i></button>
+                            <button class="pagination-btn" id="nextPageAktif" onclick="changePage('aktif', 1)"><i class="fas fa-chevron-right"></i></button>
                         </div>
                     </div>
-                    <div class="table-footer" id="tableFooter" style="display:none;"><span>Menampilkan <strong class="row-count" id="rowCount">0</strong> dari <strong class="row-count" id="rowTotal">0</strong> order</span><span style="display:flex;align-items:center;gap:6px;"><span class="sync-dot" style="width:6px;height:6px;"></span> Copyright © 2026, GBS</span></div>
+                    <div class="table-footer" id="tableFooter" style="display:none;"><span><strong class="row-count" id="rowCount">0</strong> dari <strong class="row-count" id="rowTotal">0</strong></span><span style="display:flex;align-items:center;gap:4px;"><span class="sync-dot" style="width:5px;height:5px;"></span> © 2026 GBS</span></div>
                 </div>
             </div>
 
             <!-- ===== TAB RIWAYAT ===== -->
             <div class="tab-panel" id="panelRiwayat">
                 <div class="riwayat-stats">
-                    <div class="riwayat-stat"><div class="rs-icon"><i class="fas fa-check-double"></i></div><div><div class="rs-val" id="statRiwayat">0</div><div class="rs-lbl">Total Selesai</div></div></div>
+                    <div class="riwayat-stat"><div class="rs-icon"><i class="fas fa-check-double"></i></div><div><div class="rs-val" id="statRiwayat">0</div><div class="rs-lbl">Selesai</div></div></div>
                 </div>
                 <div class="table-card">
                     <div class="table-toolbar">
-                        <h2><i class="fas fa-history" style="color:var(--info);"></i> Riwayat Order (Finish)</h2>
+                        <h2><i class="fas fa-history" style="color:var(--info);"></i> Riwayat</h2>
                         <div class="toolbar-right">
-                            <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Cari riwayat..." id="searchRiwayat" oninput="debouncedSearchRiwayat()" /></div>
-                            <button class="btn btn-download btn-sm" onclick="downloadExcel('riwayat')" id="btnDownloadRiwayat"><i class="fas fa-file-excel"></i> Download</button>
+                            <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Cari..." id="searchRiwayat" oninput="debouncedSearchRiwayat()" /></div>
+                            <button class="btn btn-download btn-sm" onclick="downloadExcel('riwayat')" id="btnDownloadRiwayat"><i class="fas fa-file-excel"></i></button>
                         </div>
                     </div>
                     <!-- Filter Teknisi Bar - Dynamic untuk Riwayat -->
-                    <div style="padding: 0.5rem 1.5rem 0.5rem 1.5rem; border-bottom: 1px solid var(--border);">
+                    <div style="padding: 4px 12px; border-bottom: 1px solid var(--border);">
                         <div class="filter-teknisi-bar" id="teknisiFilterRiwayat">
-                            <span class="filter-label"><i class="fas fa-user-cog"></i> Filter Teknisi: <span class="count-badge" id="teknisiCountRiwayat">0</span></span>
-                            <span class="filter-teknisi-empty" id="teknisiEmptyRiwayat">Belum ada data teknisi</span>
+                            <span class="filter-label"><i class="fas fa-user-cog"></i> Teknisi: <span class="count-badge" id="teknisiCountRiwayat">0</span></span>
+                            <span class="filter-teknisi-empty" id="teknisiEmptyRiwayat">Belum ada data</span>
                         </div>
                     </div>
                     <div class="table-wrapper">
@@ -2344,18 +2539,18 @@
                                     <th>Teknisi</th>
                                     <th>Tgl Pengajuan</th>
                                     <th>No. Service</th>
-                                    <th>Type (IDNO)</th>
+                                    <th>Type</th>
                                     <th>No. Serie</th>
                                     <th>No Gudang</th>
-                                    <th>Nama Part</th>
+                                    <th>Part</th>
                                     <th>QTY</th>
                                     <th>Prod.</th>
                                     <th>Layanan</th>
-                                    <th>Nama Konsumen</th>
+                                    <th>Konsumen</th>
                                     <th>No. HP</th>
                                     <th>Tgl Order</th>
-                                    <th>Tgl Terima Part</th>
-                                    <th>Lama Pengiriman</th>
+                                    <th>Tgl Terima</th>
+                                    <th>Lama</th>
                                     <th>No. Order</th>
                                     <th>Keterangan</th>
                                     <th>Aksi</th>
@@ -2368,15 +2563,15 @@
                     <!-- ===== PAGINATION RIWAYAT ===== -->
                     <div class="pagination-wrapper" id="paginationRiwayat" style="display:none;">
                         <div class="pagination-info">
-                            <span>Menampilkan <span class="highlight" id="paginationStartRiwayat">0</span> - <span class="highlight" id="paginationEndRiwayat">0</span> dari <span class="highlight" id="paginationTotalRiwayat">0</span> data</span>
+                            <span><span class="highlight" id="paginationStartRiwayat">0</span> - <span class="highlight" id="paginationEndRiwayat">0</span> dari <span class="highlight" id="paginationTotalRiwayat">0</span></span>
                         </div>
                         <div class="pagination-controls">
-                            <button class="pagination-btn" id="prevPageRiwayat" onclick="changePage('riwayat', -1)"><i class="fas fa-chevron-left"></i> Back</button>
+                            <button class="pagination-btn" id="prevPageRiwayat" onclick="changePage('riwayat', -1)"><i class="fas fa-chevron-left"></i></button>
                             <div class="pagination-numbers" id="paginationNumbersRiwayat"></div>
-                            <button class="pagination-btn" id="nextPageRiwayat" onclick="changePage('riwayat', 1)">Next <i class="fas fa-chevron-right"></i></button>
+                            <button class="pagination-btn" id="nextPageRiwayat" onclick="changePage('riwayat', 1)"><i class="fas fa-chevron-right"></i></button>
                         </div>
                     </div>
-                    <div class="table-footer" id="riwayatFooter" style="display:none;"><span>Menampilkan <strong class="row-count" id="riwayatCount">0</strong> riwayat order</span><span style="display:flex;align-items:center;gap:6px;"><span class="sync-dot" style="width:6px;height:6px;"></span> Copyright © 2026, GBS</span></div>
+                    <div class="table-footer" id="riwayatFooter" style="display:none;"><span><strong class="row-count" id="riwayatCount">0</strong> riwayat</span><span style="display:flex;align-items:center;gap:4px;"><span class="sync-dot" style="width:5px;height:5px;"></span> © 2026 GBS</span></div>
                 </div>
             </div>
         </main>
@@ -2386,16 +2581,16 @@
     <div class="modal-overlay" id="inputModal">
         <div class="modal modal-lg" style="position:relative;">
             <div class="loading-overlay" id="formLoading"><div class="spinner"></div></div>
-            <div class="modal-header"><h3><i class="fas fa-file-invoice"></i> Input Order Komponen</h3><button class="modal-close" onclick="closeInputModal()"><i class="fas fa-times"></i></button></div>
+            <div class="modal-header"><h3><i class="fas fa-file-invoice"></i> Input Order</h3><button class="modal-close" onclick="closeInputModal()"><i class="fas fa-times"></i></button></div>
             <div class="modal-body">
                 <form id="orderForm" onsubmit="handleSubmit(event)" novalidate>
-                    <div class="form-section-title">Informasi Teknisi & Service</div>
+                    <div class="form-section-title">Teknisi & Service</div>
                     <div class="form-grid">
                         <div class="form-group"><label class="form-label">Teknisi <span class="required">*</span></label><select class="form-select" name="TEKNISI" required><option value="">-- Pilih --</option><option value="YANDRI OTTU">YANDRI OTTU</option><option value="HARMINDO LAMMA">HARMINDO LAMMA</option><option value="INOSENCIUS FA'OT">INOSENCIUS FA'OT</option><option value="RIZALDI ABDULLAH">RIZALDI ABDULLAH</option><option value="KRISTIAN OPENG">KRISTIAN OPENG</option><option value="MUHAMMAD FAUZI">MUHAMMAD FAUZI</option></select></div>
                         <div class="form-group"><label class="form-label">Tgl Pengajuan <span class="required">*</span></label><input class="form-input" type="date" name="TGL PENGAJUAN ORD" id="inpTglPengajuan" required /></div>
-                        <div class="form-group"><label class="form-label">No. Service Case</label><input class="form-input" type="text" name="NO. SERVICE CASE" placeholder="Opsional" /></div>
+                        <div class="form-group"><label class="form-label">No. Service</label><input class="form-input" type="text" name="NO. SERVICE CASE" placeholder="Opsional" /></div>
                     </div>
-                    <div class="form-section-title">Informasi Komponen</div>
+                    <div class="form-section-title">Komponen</div>
                     <div class="form-grid">
                         <div class="form-group"><label class="form-label">Type (IDNO) <span class="required">*</span></label><input class="form-input" type="text" name="TYPE (IDNO)" required /></div>
                         <div class="form-group"><label class="form-label">No. Serie</label><input class="form-input" type="text" name="NO. SERIE" /></div>
@@ -2405,7 +2600,7 @@
                         <div class="form-group"><label class="form-label">Prod. <span class="required">*</span></label><select class="form-select" name="PROD." required><option value="">-- Pilih --</option><option value="AV">AV</option><option value="HA.">HA.</option><option value="EV">EV</option><option value="LAPTOP">LAPTOP</option></select></div>
                         <div class="form-group"><label class="form-label">Layanan <span class="required">*</span></label><select class="form-select" name="LAYANAN" required><option value="">-- Pilih --</option><option value="KONSUMEN LANGSUNG">KONSUMEN LANGSUNG</option><option value="KUNJUNGAN TOKO">KUNJUNGAN TOKO</option><option value="KUNJUNGAN CALL">KUNJUNGAN CALL</option><option value="KUNJUNGAN LUAR KOTA">KUNJUNGAN LUAR KOTA</option><option value="LUAR KOTA PSR FLORES">LUAR KOTA PSR FLORES</option></select></div>
                     </div>
-                    <div class="form-section-title">Informasi Konsumen</div>
+                    <div class="form-section-title">Konsumen</div>
                     <div class="form-grid">
                         <div class="form-group"><label class="form-label">Nama Konsumen <span class="required">*</span></label><input class="form-input" type="text" name="NAMA KONSUMEN" required /></div>
                         <div class="form-group"><label class="form-label">No. HP <span class="required">*</span></label><input class="form-input" type="tel" name="NO. HP" required /></div>
@@ -2425,8 +2620,8 @@
             <div class="modal-header"><h3><i class="fas fa-edit"></i> Edit Order</h3><button class="modal-close" onclick="closeEditModal()"><i class="fas fa-times"></i></button></div>
             <div class="modal-body">
                 <input type="hidden" id="modalRowIndex" />
-                <div style="background:rgba(128,128,128,0.1);border-radius:var(--radius);padding:0.85rem 1rem;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-                    <span style="font-size:0.78rem;color:var(--text-secondary);" id="modalPartInfo"></span>
+                <div style="background:rgba(128,128,128,0.1);border-radius:var(--radius);padding:8px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span style="font-size:0.72rem;color:var(--text-secondary);" id="modalPartInfo"></span>
                 </div>
                 <div class="form-group">
                     <label class="form-label">Status</label>
@@ -2449,9 +2644,9 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label"><span class="editable-label"><i class="fas fa-pen edit-icon"></i> Lama Pengiriman</span></label>
-                        <div style="display:flex;align-items:center;gap:8px;">
+                        <div style="display:flex;align-items:center;gap:6px;">
                             <input class="form-input" type="number" id="modalJumlah" readonly style="background:var(--bg-card);cursor:default;font-weight:700;color:var(--accent);flex:1;" />
-                            <span style="color:var(--text-secondary);font-weight:600;font-size:0.85rem;">hari</span>
+                            <span style="color:var(--text-secondary);font-weight:600;font-size:0.75rem;">hari</span>
                         </div>
                     </div>
                     <div class="form-group">
@@ -2464,14 +2659,14 @@
                     </div>
                     <!-- ===== TRACKING SECTION ===== -->
                     <div class="form-group">
-                        <label class="form-label"><span class="editable-label"><i class="fas fa-truck edit-icon"></i> Tracking Pengiriman</span></label>
+                        <label class="form-label"><span class="editable-label"><i class="fas fa-truck edit-icon"></i> Tracking</span></label>
                         <div class="tracking-container">
                             <div class="tracking-header">
-                                <div class="tracking-title"><i class="fas fa-map-pin"></i> Status Pengiriman</div>
+                                <div class="tracking-title"><i class="fas fa-map-pin"></i> Status</div>
                                 <span class="tracking-badge" id="trackingBadge">-</span>
                             </div>
                             <div class="tracking-timeline" id="trackingTimeline">
-                                <div class="tracking-empty">Belum ada update tracking</div>
+                                <div class="tracking-empty">Belum ada update</div>
                             </div>
                             <div class="tracking-add-form">
                                 <select id="trackingStatusSelect">
@@ -2480,15 +2675,15 @@
                                     <option value="GOTW">GOTW</option>
                                     <option value="TERIMA">TERIMA</option>
                                 </select>
-                                <input type="text" id="trackingDescInput" placeholder="Deskripsi update (opsional)" />
-                                <button class="btn btn-primary btn-sm" onclick="addTrackingUpdate()"><i class="fas fa-plus"></i> Tambah</button>
+                                <input type="text" id="trackingDescInput" placeholder="Deskripsi" />
+                                <button class="btn btn-primary btn-sm" onclick="addTrackingUpdate()"><i class="fas fa-plus"></i></button>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div id="userOnlyMessage" style="display:none;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);border-radius:var(--radius);padding:12px 16px;color:var(--info);font-size:0.85rem;">
-                    <i class="fas fa-info-circle" style="margin-right:8px;"></i>
-                    Anda hanya dapat mengubah <strong>Status</strong>. Field lainnya hanya dapat diedit oleh <strong>Admin</strong>.
+                <div id="userOnlyMessage" style="display:none;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);border-radius:var(--radius);padding:10px 12px;color:var(--info);font-size:0.78rem;">
+                    <i class="fas fa-info-circle" style="margin-right:6px;"></i>
+                    Hanya <strong>Admin</strong> yang dapat edit field lainnya.
                 </div>
             </div>
             <div class="modal-footer">
@@ -2500,7 +2695,7 @@
 
     <!-- ==================== SUCCESS OVERLAY ==================== -->
     <div class="success-overlay" id="successOverlay">
-        <div class="success-card"><div class="success-icon"><i class="fas fa-check"></i></div><h3>Berhasil Disimpan!</h3><p>Data order baru tersimpan dengan status PENDING.</p><button class="btn btn-primary" onclick="closeSuccess()"><i class="fas fa-check"></i> Selesai</button></div>
+        <div class="success-card"><div class="success-icon"><i class="fas fa-check"></i></div><h3>Berhasil!</h3><p>Data order baru tersimpan.</p><button class="btn btn-primary" onclick="closeSuccess()"><i class="fas fa-check"></i> Selesai</button></div>
     </div>
 
     <!-- ==================== TOAST ==================== -->
@@ -3008,7 +3203,7 @@
             var badge = document.getElementById('trackingBadge');
 
             if (data.length === 0) {
-                timeline.innerHTML = '<div class="tracking-empty">Belum ada update tracking</div>';
+                timeline.innerHTML = '<div class="tracking-empty">Belum ada update</div>';
                 badge.textContent = '-';
                 badge.className = 'tracking-badge';
                 return;
@@ -3034,7 +3229,6 @@
                 var time = item.time || '';
                 var desc = item.desc || '';
 
-                // Format waktu menjadi tanggal dan jam lengkap
                 var formattedTime = formatFullDateTime(time);
 
                 html += '<div class="tracking-item">';
@@ -3054,7 +3248,6 @@
             timeline.innerHTML = html;
         }
 
-        // ===== FORMAT WAKTU MENJADI TANGGAL DAN JAM LENGKAP =====
         function formatFullDateTime(timeStr) {
             if (!timeStr) return '-';
             try {
@@ -3070,8 +3263,6 @@
                     hour12: false
                 };
                 var formatted = d.toLocaleDateString('id-ID', options);
-                // Replace separators for consistency
-                formatted = formatted.replace(/\//g, '/');
                 return formatted;
             } catch (e) {
                 return timeStr;
@@ -3102,9 +3293,8 @@
 
             var currentData = getTrackingData(docId);
 
-            // Check if last status is same (prevent duplicate same status)
             if (currentData.length > 0 && currentData[currentData.length - 1].status === status) {
-                showToast('Status ' + status + ' sudah terakhir. Gunakan status lain.', 'warning');
+                showToast('Status ' + status + ' sudah terakhir.', 'warning');
                 return;
             }
 
@@ -3122,9 +3312,7 @@
                 showToast('Tracking ' + status + ' ditambahkan!', 'success');
                 descInput.value = '';
                 renderTracking(docId);
-                // Update order in memory
                 if (order) order['tracking'] = JSON.stringify(currentData);
-                // Also update status if needed
                 if (status !== 'TERIMA') {
                     document.getElementById('modalStatus').value = status;
                 }
@@ -3145,7 +3333,6 @@
             var currentData = getTrackingData(docId);
             if (index >= currentData.length) return;
 
-            // Index is from reversed array, find original index
             var originalIndex = currentData.length - 1 - index;
 
             if (!confirm('Hapus update tracking ini?')) return;
@@ -3612,13 +3799,13 @@
             input.value = displayValue;
             input.className = 'form-input';
             input.style.width = '100%';
-            input.style.minWidth = '120px';
+            input.style.minWidth = '100px';
             input.style.background = 'var(--bg-input)';
             input.style.border = '1px solid var(--border-focus)';
             input.style.borderRadius = 'var(--radius)';
-            input.style.padding = '4px 8px';
+            input.style.padding = '3px 6px';
             input.style.fontFamily = 'inherit';
-            input.style.fontSize = '0.75rem';
+            input.style.fontSize = '0.65rem';
             input.style.color = 'var(--text-primary)';
             td.textContent = '';
             td.appendChild(input);
@@ -3691,13 +3878,13 @@
             input.value = displayValue;
             input.className = 'form-input';
             input.style.width = '100%';
-            input.style.minWidth = '80px';
+            input.style.minWidth = '70px';
             input.style.background = 'var(--bg-input)';
             input.style.border = '1px solid var(--border-focus)';
             input.style.borderRadius = 'var(--radius)';
-            input.style.padding = '4px 8px';
+            input.style.padding = '3px 6px';
             input.style.fontFamily = 'inherit';
-            input.style.fontSize = '0.75rem';
+            input.style.fontSize = '0.65rem';
             input.style.color = 'var(--text-primary)';
             td.textContent = '';
             td.appendChild(input);
@@ -3833,17 +4020,17 @@
                     '<td>' + escapeHtml(o['NO. HP'] || '') + '</td>' +
                     '<td class="editable-cell" ' + da + '>' + formatDateDisplay(to) + '</td>' +
                     '<td class="editable-cell" ondblclick="editTglTerimaPart(\'' + o._docId +
-                    '\', this)" title="Double‑klik untuk edit (Admin only)" style="cursor:text;">' +
+                    '\', this)" title="Double‑klik untuk edit" style="cursor:text;">' +
                     formatDateDisplay(ttp) + '</td>' +
                     '<td style="font-weight:700;color:var(--accent);">' + jmlDisplay + '</td>' +
                     '<td class="editable-cell" ondblclick="editOrderPabrik(\'' + o._docId +
-                    '\', this)" title="Double‑klik untuk edit (Admin only)" style="cursor:text;">' +
+                    '\', this)" title="Double‑klik untuk edit" style="cursor:text;">' +
                     escapeHtml(op || '-') + '</td>' +
                     '<td class="editable-cell" ' + da + '>' + escapeHtml(k || '-') + '</td>' +
                     '<td><div class="action-btns">' +
                     '<button class="action-btn" ' + da + '><i class="fas fa-pen"></i></button>' +
                     '<button class="action-btn whatsapp" onclick="sendWATeknisi(\'' + o._docId +
-                    '\')" title="Kirim WA ke Teknisi"><i class="fab fa-whatsapp"></i></button>' +
+                    '\')" title="WA"><i class="fab fa-whatsapp"></i></button>' +
                     '<button class="action-btn locked" title="Hanya FINISH bisa dihapus"><i class="fas fa-trash"></i></button>' +
                     '</div></td>' +
                     '</tr>';
@@ -3955,13 +4142,13 @@
                         to) +
                     '</td>' +
                     '<td class="' + cellClass + '" ' +
-                    (canEdit ? 'ondblclick="editTglTerimaPart(\'' + o._docId + '\', this)" title="Double‑klik untuk edit (Admin only)"' :
+                    (canEdit ? 'ondblclick="editTglTerimaPart(\'' + o._docId + '\', this)" title="Double‑klik untuk edit"' :
                         '') +
                     ' style="' + (canEdit ? 'cursor:text;' : '') + '">' +
                     formatDateDisplay(ttp) + '</td>' +
                     '<td style="font-weight:700;color:var(--info);">' + jmlDisplay + '</td>' +
                     '<td class="' + cellClass + '" ' +
-                    (canEdit ? 'ondblclick="editOrderPabrik(\'' + o._docId + '\', this)" title="Double‑klik untuk edit (Admin only)"' :
+                    (canEdit ? 'ondblclick="editOrderPabrik(\'' + o._docId + '\', this)" title="Double‑klik untuk edit"' :
                         '') +
                     ' style="' + (canEdit ? 'cursor:text;' : '') + '">' +
                     escapeHtml(op || '-') + '</td>' +
@@ -3972,7 +4159,7 @@
                     '<button class="action-btn' + btnEditClass + '" ' + editAction + o._docId +
                     editActionClose + btnEditTitle + '><i class="fas fa-pen"></i></button>' +
                     '<button class="action-btn whatsapp" onclick="sendWATeknisi(\'' + o._docId +
-                    '\')" title="Kirim WA ke Teknisi"><i class="fab fa-whatsapp"></i></button>' +
+                    '\')" title="WA"><i class="fab fa-whatsapp"></i></button>' +
                     '<button class="action-btn delete' + btnDelClass + '" ' + delAction + o._docId +
                     delActionClose + btnDelTitle + '><i class="fas fa-trash"></i></button>' +
                     '</div></td>' +
@@ -4052,13 +4239,9 @@
                 jumlahEl.readOnly = true;
                 orderPabrikEl.disabled = false;
                 keteranganEl.disabled = false;
-                // Render tracking
                 renderTracking(docId);
-                // Reset tracking form
                 document.getElementById('trackingDescInput').value = '';
-                // Show tracking add form
                 document.querySelector('.tracking-add-form').style.display = 'flex';
-                // Show remove buttons
                 document.querySelectorAll('.tracking-remove').forEach(function(el) {
                     el.style.display = 'block';
                 });
@@ -4070,11 +4253,8 @@
                 jumlahEl.readOnly = true;
                 orderPabrikEl.disabled = true;
                 keteranganEl.disabled = true;
-                // Show tracking as read-only for users
                 renderTracking(docId);
-                // Hide add form for users
                 document.querySelector('.tracking-add-form').style.display = 'none';
-                // Hide remove buttons for users
                 document.querySelectorAll('.tracking-remove').forEach(function(el) {
                     el.style.display = 'none';
                 });
@@ -4144,7 +4324,7 @@
             ov.className = 'modal-overlay active';
             ov.id = 'deleteConfirmModal';
             ov.innerHTML =
-                '<div class="modal" style="max-width:380px;"><div class="modal-header"><h3 style="color:var(--danger);"><i class="fas fa-exclamation-triangle" style="margin-right:8px;"></i>Hapus Order</h3><button class="modal-close" onclick="closeDeleteModal()"><i class="fas fa-times"></i></button></div><div class="modal-body"><p style="color:var(--text-secondary);">Yakin hapus order <strong style="color:var(--accent);">#' +
+                '<div class="modal" style="max-width:360px;"><div class="modal-header"><h3 style="color:var(--danger);"><i class="fas fa-exclamation-triangle" style="margin-right:6px;"></i>Hapus</h3><button class="modal-close" onclick="closeDeleteModal()"><i class="fas fa-times"></i></button></div><div class="modal-body"><p style="color:var(--text-secondary);font-size:0.82rem;">Yakin hapus order <strong style="color:var(--accent);">#' +
                 escapeHtml(o['No. Order'] || '-') +
                 '</strong> dari riwayat?</p></div><div class="modal-footer"><button class="btn btn-secondary btn-sm" onclick="closeDeleteModal()">Batal</button><button class="btn btn-danger btn-sm" id="confirmDeleteBtn"><i class="fas fa-trash"></i> Hapus</button></div></div>';
             document.body.appendChild(ov);
@@ -4203,7 +4383,7 @@
             }
             setTimeout(function() {
                 b.disabled = false;
-                b.innerHTML = '<i class="fas fa-file-excel"></i> Download';
+                b.innerHTML = '<i class="fas fa-file-excel"></i>';
             }, 500);
         }
 
@@ -4266,11 +4446,10 @@
         document.getElementById('inputModal').addEventListener('click', function(e) { if (e.target === this) closeInputModal(); });
         document.getElementById('editModal').addEventListener('click', function(e) { if (e.target === this) closeEditModal(); });
 
-        console.log('✅ Aplikasi siap - Pagination 10 data per halaman!');
-        console.log('📱 WhatsApp notifications ready. Update TEKNISI_LIST with real phone numbers.');
-        console.log('🆕 Status GOTW (Goods on The Way) telah ditambahkan!');
-        console.log('📦 Tracking pengiriman dengan 4 status: PENDING, PROSES, GOTW, TERIMA');
-        console.log('🕐 Format waktu tracking: DD/MM/YYYY HH:MM (tanggal dan jam lengkap)');
+        console.log('✅ Aplikasi siap - Responsive untuk HP!');
+        console.log('📱 WhatsApp notifications ready.');
+        console.log('📦 Tracking dengan 4 status: PENDING, PROSES, GOTW, TERIMA');
+        console.log('🕐 Format waktu: DD/MM/YYYY HH:MM');
     </script>
 </body>
 </html>
