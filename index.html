@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>📦 Order Komponen System + Tracking</title>
+    <title>📦 Order Komponen System</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js">
@@ -53,7 +53,10 @@
             --spinner-accent-track: rgba(0, 212, 170, 0.2);
             --radius: 8px;
             --radius-lg: 14px;
-            --track-bg: #1e293b;
+            --tracking-pending: #ef4444;
+            --tracking-proses: #a855f7;
+            --tracking-gotw: #8b5cf6;
+            --tracking-terima: #10b981;
         }
         [data-theme="light"] {
             --bg-primary: #f0f4f8;
@@ -91,7 +94,10 @@
             --spinner-accent-track: rgba(13, 148, 136, 0.2);
             --radius: 8px;
             --radius-lg: 14px;
-            --track-bg: #f1f5f9;
+            --tracking-pending: #dc2626;
+            --tracking-proses: #9333ea;
+            --tracking-gotw: #7c3aed;
+            --tracking-terima: #059669;
         }
         *,
         *::before,
@@ -1457,153 +1463,6 @@
             opacity: 0.7;
         }
 
-        /* ===== TRACKING STYLES ===== */
-        .tracking-container {
-            background: var(--bg-input);
-            border-radius: var(--radius);
-            padding: 1rem;
-            border: 1px solid var(--border);
-        }
-        .tracking-container .tracking-title {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--accent);
-            margin-bottom: 0.75rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .tracking-timeline {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-        .tracking-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 6px 0;
-            position: relative;
-        }
-        .tracking-item::before {
-            content: '';
-            position: absolute;
-            left: 12px;
-            top: 24px;
-            bottom: -6px;
-            width: 2px;
-            background: var(--border);
-        }
-        .tracking-item:last-child::before {
-            display: none;
-        }
-        .tracking-dot {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.6rem;
-            font-weight: 800;
-            color: #fff;
-            background: var(--border);
-            border: 2px solid var(--border);
-            z-index: 1;
-        }
-        .tracking-dot.active {
-            background: var(--accent);
-            border-color: var(--accent);
-            box-shadow: 0 0 16px rgba(0, 212, 170, 0.3);
-        }
-        .tracking-dot.done {
-            background: var(--success);
-            border-color: var(--success);
-            box-shadow: 0 0 12px rgba(16, 185, 129, 0.2);
-        }
-        .tracking-dot.pending-dot {
-            background: var(--danger);
-            border-color: var(--danger);
-        }
-        .tracking-dot.proses-dot {
-            background: #a855f7;
-            border-color: #a855f7;
-        }
-        .tracking-dot.gotw-dot {
-            background: var(--gotw);
-            border-color: var(--gotw);
-        }
-        .tracking-dot.ready-dot {
-            background: var(--warning);
-            border-color: var(--warning);
-        }
-        .tracking-dot.finish-dot {
-            background: var(--info);
-            border-color: var(--info);
-        }
-        .tracking-content {
-            flex: 1;
-            min-width: 0;
-        }
-        .tracking-status {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-        .tracking-date {
-            font-size: 0.65rem;
-            color: var(--text-muted);
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .tracking-note {
-            font-size: 0.72rem;
-            color: var(--text-secondary);
-            margin-top: 2px;
-        }
-        .tracking-add-form {
-            display: flex;
-            gap: 8px;
-            margin-top: 0.75rem;
-            flex-wrap: wrap;
-        }
-        .tracking-add-form select,
-        .tracking-add-form input {
-            flex: 1;
-            min-width: 120px;
-            background: var(--bg-input);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 7px 10px;
-            font-size: 0.78rem;
-            font-family: inherit;
-            color: var(--text-primary);
-            outline: none;
-        }
-        .tracking-add-form select:focus,
-        .tracking-add-form input:focus {
-            border-color: var(--border-focus);
-            box-shadow: 0 0 0 3px var(--accent-dim);
-        }
-        .tracking-add-form button {
-            padding: 7px 16px;
-            border-radius: var(--radius);
-            border: none;
-            background: var(--accent);
-            color: #0b1120;
-            font-weight: 700;
-            font-size: 0.78rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .tracking-add-form button:hover {
-            box-shadow: 0 0 20px rgba(0, 212, 170, 0.3);
-            transform: translateY(-1px);
-        }
-        [data-theme="light"] .tracking-add-form button {
-            color: #fff;
-        }
-
         /* ===== TOAST ===== */
         .toast-container {
             position: fixed;
@@ -1843,6 +1702,162 @@
                 font-size: 0.78rem;
             }
         }
+
+        /* ===== TRACKING TIMELINE ===== */
+        .tracking-container {
+            margin-top: 0.5rem;
+        }
+        .tracking-timeline {
+            position: relative;
+            padding-left: 28px;
+        }
+        .tracking-timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 4px;
+            bottom: 4px;
+            width: 2px;
+            background: var(--border);
+        }
+        .tracking-item {
+            position: relative;
+            padding: 8px 0 8px 16px;
+            border-left: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .tracking-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 12px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border);
+            border: 2px solid var(--bg-card);
+            transition: all 0.3s ease;
+        }
+        .tracking-item.active::before {
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+        .tracking-item.completed::before {
+            background: var(--success);
+        }
+        .tracking-item.pending-status::before {
+            background: var(--tracking-pending);
+        }
+        .tracking-item.proses-status::before {
+            background: var(--tracking-proses);
+        }
+        .tracking-item.gotw-status::before {
+            background: var(--tracking-gotw);
+        }
+        .tracking-item.terima-status::before {
+            background: var(--tracking-terima);
+        }
+        .tracking-item .tracking-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .tracking-item .tracking-status {
+            font-weight: 700;
+            font-size: 0.78rem;
+        }
+        .tracking-item .tracking-status.pending {
+            color: var(--tracking-pending);
+        }
+        .tracking-item .tracking-status.proses {
+            color: var(--tracking-proses);
+        }
+        .tracking-item .tracking-status.gotw {
+            color: var(--tracking-gotw);
+        }
+        .tracking-item .tracking-status.terima {
+            color: var(--tracking-terima);
+        }
+        .tracking-item .tracking-date {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .tracking-item .tracking-note {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        .tracking-item .tracking-note i {
+            color: var(--text-muted);
+            margin-right: 4px;
+            font-size: 0.65rem;
+        }
+        .tracking-item .tracking-user {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .tracking-item .tracking-user i {
+            margin-right: 4px;
+        }
+        .tracking-empty {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            padding: 8px 0;
+            text-align: center;
+        }
+
+        /* ===== TRACKING FORM ===== */
+        .tracking-form {
+            margin-top: 0.5rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border);
+        }
+        .tracking-form .form-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .tracking-form .form-row .form-select {
+            flex: 2;
+            min-width: 120px;
+        }
+        .tracking-form .form-row .form-input {
+            flex: 2;
+            min-width: 140px;
+        }
+        .tracking-form .form-row .btn {
+            flex: 0 0 auto;
+        }
+
+        .tracking-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+        .tracking-status-badge.pending {
+            background: rgba(239, 68, 68, 0.12);
+            color: var(--tracking-pending);
+        }
+        .tracking-status-badge.proses {
+            background: rgba(168, 85, 247, 0.12);
+            color: var(--tracking-proses);
+        }
+        .tracking-status-badge.gotw {
+            background: rgba(139, 92, 246, 0.12);
+            color: var(--tracking-gotw);
+        }
+        .tracking-status-badge.terima {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--tracking-terima);
+        }
     </style>
 </head>
 <body>
@@ -1973,9 +1988,9 @@
                                     <th>No. HP</th>
                                     <th>Tgl Order</th>
                                     <th>TGL TERIMA PART</th>
-                                    <th>Lama Kirim</th>
+                                    <th>Lama Pengiriman</th>
                                     <th>No. Order</th>
-                                    <th>Keterangan</th>
+                                    <th>Tracking</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
@@ -2020,9 +2035,9 @@
                                     <th>No. HP</th>
                                     <th>Tgl Order</th>
                                     <th>TGL TERIMA PART</th>
-                                    <th>Lama Kirim</th>
+                                    <th>Lama Pengiriman</th>
                                     <th>No. Order</th>
-                                    <th>Keterangan</th>
+                                    <th>Tracking</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
@@ -2073,18 +2088,18 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL EDIT dengan TRACKING ==================== -->
+    <!-- ==================== MODAL EDIT ==================== -->
     <div class="modal-overlay" id="editModal">
-        <div class="modal modal-lg" style="max-width:750px;">
-            <div class="modal-header"><h3><i class="fas fa-edit"></i> Edit Order & Tracking</h3><button class="modal-close" onclick="closeEditModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal modal-lg" style="max-width:700px;">
+            <div class="modal-header"><h3><i class="fas fa-edit"></i> Edit Order</h3><button class="modal-close" onclick="closeEditModal()"><i class="fas fa-times"></i></button></div>
             <div class="modal-body">
                 <input type="hidden" id="modalRowIndex" />
-
+                <!-- Info part & konsumen -->
                 <div style="background:rgba(128,128,128,0.1);border-radius:var(--radius);padding:0.85rem 1rem;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
                     <span style="font-size:0.78rem;color:var(--text-secondary);" id="modalPartInfo"></span>
                 </div>
 
-                <!-- STATUS -->
+                <!-- STATUS - semua user bisa ubah -->
                 <div class="form-group">
                     <label class="form-label">Status</label>
                     <select class="form-select" id="modalStatus">
@@ -2096,55 +2111,60 @@
                     </select>
                 </div>
 
-                <!-- ADMIN FIELDS -->
+                <!-- FIELD LAIN - untuk admin -->
                 <div id="adminOnlyFields">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label class="form-label">Tgl Order</label>
-                            <input class="form-input" type="date" id="modalTglOrder" />
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Tgl Terima Part</label>
-                            <input class="form-input" type="date" id="modalTglTerimaPart" onchange="editHitungJumlahHari()" />
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Lama Pengiriman</label>
-                            <div style="display:flex;align-items:center;gap:8px;">
-                                <input class="form-input" type="number" id="modalJumlah" readonly style="background:var(--bg-card);cursor:default;font-weight:700;color:var(--accent);flex:1;" />
-                                <span style="color:var(--text-secondary);font-weight:600;font-size:0.85rem;">hari</span>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">No. Order</label>
-                            <input class="form-input" type="text" id="modalOrderPabrik" />
+                    <div class="form-group">
+                        <label class="form-label"><span class="editable-label"><i class="fas fa-pen edit-icon"></i> Tgl Order</span></label>
+                        <input class="form-input" type="date" id="modalTglOrder" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><span class="editable-label"><i class="fas fa-pen edit-icon"></i> Tgl Terima Part</span></label>
+                        <input class="form-input" type="date" id="modalTglTerimaPart" onchange="editHitungJumlahHari()" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><span class="editable-label"><i class="fas fa-pen edit-icon"></i> Lama Pengiriman</span></label>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            <input class="form-input" type="number" id="modalJumlah" readonly style="background:var(--bg-card);cursor:default;font-weight:700;color:var(--accent);flex:1;" />
+                            <span style="color:var(--text-secondary);font-weight:600;font-size:0.85rem;">hari</span>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Keterangan</label>
-                        <textarea class="form-textarea" id="modalKeterangan" placeholder="Catatan tambahan..."></textarea>
+                        <label class="form-label"><span class="editable-label"><i class="fas fa-pen edit-icon"></i> No. Order</span></label>
+                        <input class="form-input" type="text" id="modalOrderPabrik" />
                     </div>
                 </div>
 
                 <!-- ===== TRACKING SECTION ===== -->
-                <div class="tracking-container">
-                    <div class="tracking-title"><i class="fas fa-shipping-fast"></i> Tracking Pengiriman</div>
-                    <div id="trackingTimeline" class="tracking-timeline">
-                        <p style="color:var(--text-muted);font-size:0.78rem;">Belum ada tracking.</p>
-                    </div>
-                    <div class="tracking-add-form" id="trackingAddForm">
-                        <select id="trackingStatusSelect">
-                            <option value="PENDING">PENDING</option>
-                            <option value="PROSES">PROSES</option>
-                            <option value="GOTW">GOTW</option>
-                            <option value="READY">READY</option>
-                            <option value="FINISH">FINISH</option>
-                        </select>
-                        <input type="text" id="trackingNote" placeholder="Catatan (opsional)" />
-                        <input type="date" id="trackingDate" />
-                        <button onclick="addTracking()"><i class="fas fa-plus"></i> Tambah</button>
+                <div class="form-section-title" style="margin-top:0.5rem;">
+                    <i class="fas fa-map-pin"></i> Tracking Pengiriman
+                    <span style="font-size:0.65rem;color:var(--text-muted);font-weight:400;letter-spacing:0;">(seperti Lion Parcel)</span>
+                </div>
+
+                <!-- Tracking Timeline -->
+                <div class="tracking-container" id="trackingContainer">
+                    <div class="tracking-timeline" id="trackingTimeline">
+                        <div class="tracking-empty">Belum ada tracking</div>
                     </div>
                 </div>
 
+                <!-- Form Tambah Tracking -->
+                <div class="tracking-form" id="trackingForm">
+                    <div class="form-row">
+                        <select class="form-select" id="trackingStatusSelect">
+                            <option value="PENDING">PENDING</option>
+                            <option value="PROSES">PROSES</option>
+                            <option value="GOTW">GOTW</option>
+                            <option value="TERIMA">TERIMA</option>
+                        </select>
+                        <input class="form-input" type="text" id="trackingNoteInput" placeholder="Keterangan tracking..." />
+                        <button class="btn btn-primary btn-sm" onclick="addTracking()"><i class="fas fa-plus"></i> Tambah</button>
+                    </div>
+                    <div style="font-size:0.7rem;color:var(--text-muted);margin-top:4px;">
+                        <i class="fas fa-info-circle"></i> Status tracking: PENDING → PROSES → GOTW → TERIMA
+                    </div>
+                </div>
+
+                <!-- Pesan untuk non-admin -->
                 <div id="userOnlyMessage" style="display:none;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);border-radius:var(--radius);padding:12px 16px;color:var(--info);font-size:0.85rem;">
                     <i class="fas fa-info-circle" style="margin-right:8px;"></i>
                     Anda hanya dapat mengubah <strong>Status</strong>. Field lainnya hanya dapat diedit oleh <strong>Admin</strong>.
@@ -2241,8 +2261,7 @@
             searchRiwayatTimer = null,
             isFirstLoad = true,
             realtimeUnsubscribe = null,
-            currentMainTab = 'aktif',
-            currentEditDocId = null;
+            currentMainTab = 'aktif';
 
         function getAktifOrders() {
             return allOrders.filter(function(o) { return (o['STATUS'] || '').toUpperCase() !== 'FINISH'; });
@@ -2250,28 +2269,6 @@
 
         function getRiwayatOrders() {
             return allOrders.filter(function(o) { return (o['STATUS'] || '').toUpperCase() === 'FINISH'; });
-        }
-
-        function getTrackingStatusLabel(s) {
-            var map = {
-                'PENDING': '⏳ PENDING',
-                'PROSES': '🔄 PROSES',
-                'GOTW': '🚚 GOTW',
-                'READY': '📦 READY',
-                'FINISH': '✅ FINISH'
-            };
-            return map[s] || s;
-        }
-
-        function getTrackingDotClass(s) {
-            var map = {
-                'PENDING': 'pending-dot',
-                'PROSES': 'proses-dot',
-                'GOTW': 'gotw-dot',
-                'READY': 'ready-dot',
-                'FINISH': 'finish-dot'
-            };
-            return map[s] || '';
         }
 
         // ===== FUNGSI HITUNG JUMLAH HARI =====
@@ -2607,8 +2604,7 @@
 
         function closeInputModal() { document.getElementById('inputModal').classList.remove('active'); }
 
-        function closeEditModal() { document.getElementById('editModal').classList.remove('active');
-            currentEditDocId = null; }
+        function closeEditModal() { document.getElementById('editModal').classList.remove('active'); }
 
         function closeDeleteModal() { var m = document.getElementById('deleteConfirmModal'); if (m) m.remove(); }
 
@@ -2675,11 +2671,6 @@
 
             generateOrderNo().then(function(orderNo) {
                 var user = auth.currentUser;
-                var tracking = [{
-                    status: 'PENDING',
-                    date: new Date().toISOString().split('T')[0],
-                    note: 'Order dibuat'
-                }];
                 return db.collection(ORDERS_COL).add({
                     'STATUS': 'PENDING',
                     'TEKNISI': d['TEKNISI'],
@@ -2698,9 +2689,14 @@
                     'No. Order': orderNo,
                     'TGL TERIMA PART': '',
                     'JUMLAH': '',
-                    'ORDER KE PABRIK': '',
+                    'ORDER KE PABRIK': d['ORDER KE PABRIK'] || '',
                     'Keterangan Pemenuhan': '',
-                    'tracking': tracking,
+                    'tracking': [{
+                        status: 'PENDING',
+                        note: 'Order dibuat',
+                        date: new Date().toISOString(),
+                        user: user ? user.displayName || user.email : 'Sistem'
+                    }],
                     'createdAt': firebase.firestore.FieldValue.serverTimestamp(),
                     'createdBy': user ? user.email : '',
                     'createdByName': user ? (user.displayName || user.email.split('@')[0]) : ''
@@ -2719,7 +2715,7 @@
             });
         }
 
-        // ===== INLINE EDIT: Tgl Terima Part =====
+        // ===== INLINE EDIT =====
         function editTglTerimaPart(docId, td) {
             if (!isAdmin) {
                 showToast('Hanya Admin yang bisa mengedit TGL TERIMA PART.', 'warning');
@@ -2802,7 +2798,6 @@
             input.addEventListener('blur', save);
         }
 
-        // ===== INLINE EDIT: Order ke Pabrik =====
         function editOrderPabrik(docId, td) {
             if (!isAdmin) {
                 showToast('Hanya Admin yang bisa mengedit Order ke Pabrik.', 'warning');
@@ -2861,6 +2856,107 @@
             input.addEventListener('blur', save);
         }
 
+        // ===== RENDER TRACKING =====
+        function renderTracking(docId) {
+            var container = document.getElementById('trackingTimeline');
+            var order = allOrders.find(function(o) { return o._docId === docId; });
+            if (!order) {
+                container.innerHTML = '<div class="tracking-empty">Data tidak ditemukan</div>';
+                return;
+            }
+
+            var tracking = order['tracking'] || [];
+            if (!tracking.length) {
+                container.innerHTML = '<div class="tracking-empty">Belum ada tracking</div>';
+                return;
+            }
+
+            var statusColors = {
+                'PENDING': 'pending-status',
+                'PROSES': 'proses-status',
+                'GOTW': 'gotw-status',
+                'TERIMA': 'terima-status'
+            };
+            var statusLabels = {
+                'PENDING': 'pending',
+                'PROSES': 'proses',
+                'GOTW': 'gotw',
+                'TERIMA': 'terima'
+            };
+
+            var html = '';
+            // Urutkan dari yang lama ke baru
+            var sorted = tracking.slice().sort(function(a, b) {
+                return new Date(a.date) - new Date(b.date);
+            });
+
+            sorted.forEach(function(item, index) {
+                var isLast = index === sorted.length - 1;
+                var statusClass = statusColors[item.status] || '';
+                var labelClass = statusLabels[item.status] || 'pending';
+                var dateStr = item.date ? formatDateDisplay(item.date.split('T')[0]) : '-';
+                var timeStr = item.date ? item.date.split('T')[1]?.slice(0, 5) || '' : '';
+
+                html += '<div class="tracking-item ' + (isLast ? 'active' : 'completed') + ' ' + statusClass + '">';
+                html += '<div class="tracking-header">';
+                html += '<span class="tracking-status ' + labelClass + '">';
+                html += '<span class="tracking-status-badge ' + labelClass + '">' + escapeHtml(item.status) + '</span>';
+                html += '</span>';
+                html += '<span class="tracking-date">' + dateStr + ' ' + timeStr + '</span>';
+                html += '</div>';
+                if (item.note) {
+                    html += '<div class="tracking-note"><i class="fas fa-comment"></i> ' + escapeHtml(item.note) + '</div>';
+                }
+                if (item.user) {
+                    html += '<div class="tracking-user"><i class="fas fa-user"></i> ' + escapeHtml(item.user) + '</div>';
+                }
+                html += '</div>';
+            });
+
+            container.innerHTML = html;
+        }
+
+        // ===== ADD TRACKING =====
+        function addTracking() {
+            var docId = document.getElementById('modalRowIndex').value;
+            if (!docId) { showToast('Data tidak ditemukan', 'error'); return; }
+
+            var status = document.getElementById('trackingStatusSelect').value;
+            var note = document.getElementById('trackingNoteInput').value.trim();
+
+            if (!note) {
+                showToast('Keterangan tracking wajib diisi!', 'warning');
+                return;
+            }
+
+            var user = auth.currentUser;
+            var userName = user ? user.displayName || user.email.split('@')[0] : 'Sistem';
+
+            var newTracking = {
+                status: status,
+                note: note,
+                date: new Date().toISOString(),
+                user: userName
+            };
+
+            var order = allOrders.find(function(o) { return o._docId === docId; });
+            var tracking = order['tracking'] || [];
+            tracking.push(newTracking);
+
+            db.collection(ORDERS_COL).doc(docId).update({
+                'tracking': tracking
+            }).then(function() {
+                showToast('Tracking berhasil ditambahkan!', 'success');
+                document.getElementById('trackingNoteInput').value = '';
+                // Update local data
+                if (order) order['tracking'] = tracking;
+                renderTracking(docId);
+                renderAll();
+            }).catch(function(err) {
+                showToast('Gagal tambah tracking: ' + err.message, 'error');
+            });
+        }
+
         // ===== RENDER AKTIF =====
         function renderAktifTable() {
             var tb = document.getElementById('tableBody'),
@@ -2905,6 +3001,14 @@
                     k = o['Keterangan Pemenuhan'] || '',
                     da = 'onclick="openEditModal(\'' + o._docId + '\')"';
 
+                // Tracking status terakhir
+                var tracking = o['tracking'] || [];
+                var lastTracking = tracking.length ? tracking[tracking.length - 1] : null;
+                var trackingDisplay = lastTracking ?
+                    '<span class="tracking-status-badge ' + (lastTracking.status || 'pending').toLowerCase() + '">' +
+                    escapeHtml(lastTracking.status) + '</span>' :
+                    '<span style="color:var(--text-muted);font-size:0.7rem;">-</span>';
+
                 var jmlDisplay = jml ? escapeHtml(jml) + ' hari' : '-';
 
                 h += '<tr class="' + (isNew ? 'new-row' : '') + '">' +
@@ -2931,7 +3035,7 @@
                     '<td class="editable-cell" ondblclick="editOrderPabrik(\'' + o._docId +
                     '\', this)" title="Double‑klik untuk edit (Admin only)" style="cursor:text;">' +
                     escapeHtml(op || '-') + '</td>' +
-                    '<td class="editable-cell" ' + da + '>' + escapeHtml(k || '-') + '</td>' +
+                    '<td style="min-width:80px;cursor:pointer;" ' + da + '>' + trackingDisplay + '</td>' +
                     '<td><div class="action-btns"><button class="action-btn" ' + da +
                     '><i class="fas fa-pen"></i></button><button class="action-btn locked" title="Hanya FINISH bisa dihapus"><i class="fas fa-trash"></i></button></div></td>' +
                     '</tr>';
@@ -2992,6 +3096,14 @@
 
                 var jmlDisplay = jml ? escapeHtml(jml) + ' hari' : '-';
 
+                // Tracking
+                var tracking = o['tracking'] || [];
+                var lastTracking = tracking.length ? tracking[tracking.length - 1] : null;
+                var trackingDisplay = lastTracking ?
+                    '<span class="tracking-status-badge ' + (lastTracking.status || 'pending').toLowerCase() + '">' +
+                    escapeHtml(lastTracking.status) + '</span>' :
+                    '<span style="color:var(--text-muted);font-size:0.7rem;">-</span>';
+
                 h += '<tr>' +
                     '<td>' + (i + 1) + '</td>' +
                     '<td><span class="status-badge finish"><span class="status-dot"></span>FINISH</span></td>' +
@@ -3021,9 +3133,8 @@
                         '') +
                     ' style="' + (canEdit ? 'cursor:text;' : '') + '">' +
                     escapeHtml(op || '-') + '</td>' +
-                    '<td class="' + cellClass + '" ' + editAction + o._docId + editActionClose + '>' + escapeHtml(k ||
-                        '-') +
-                    '</td>' +
+                    '<td style="min-width:80px;cursor:pointer;" ' + editAction + o._docId + editActionClose + '>' +
+                    trackingDisplay + '</td>' +
                     '<td><div class="action-btns"><button class="action-btn' + btnEditClass + '" ' + editAction + o
                     ._docId +
                     editActionClose + btnEditTitle + '><i class="fas fa-pen"></i></button><button class="action-btn delete' +
@@ -3067,94 +3178,6 @@
             }, 30);
         }
 
-        // ===== TRACKING FUNCTIONS =====
-        function renderTracking(trackingData) {
-            var container = document.getElementById('trackingTimeline');
-            if (!trackingData || trackingData.length === 0) {
-                container.innerHTML = '<p style="color:var(--text-muted);font-size:0.78rem;">Belum ada tracking.</p>';
-                return;
-            }
-
-            var sorted = trackingData.slice().sort(function(a, b) {
-                return new Date(a.date) - new Date(b.date);
-            });
-
-            var html = '';
-            for (var i = 0; i < sorted.length; i++) {
-                var t = sorted[i];
-                var status = t.status || 'PENDING';
-                var dotClass = getTrackingDotClass(status);
-                var isActive = i === sorted.length - 1;
-                var label = getTrackingStatusLabel(status);
-                html += '<div class="tracking-item">' +
-                    '<div class="tracking-dot ' + dotClass + ' ' + (isActive ? 'active' : 'done') + '">' +
-                    (i + 1) +
-                    '</div>' +
-                    '<div class="tracking-content">' +
-                    '<div class="tracking-status">' + label + '</div>' +
-                    '<div class="tracking-date">' + formatDateDisplay(t.date) + '</div>' +
-                    (t.note ? '<div class="tracking-note">' + escapeHtml(t.note) + '</div>' : '') +
-                    '</div>' +
-                    '</div>';
-            }
-            container.innerHTML = html;
-        }
-
-        function addTracking() {
-            var docId = document.getElementById('modalRowIndex').value;
-            if (!docId) { showToast('Data tidak ditemukan.', 'error'); return; }
-
-            var status = document.getElementById('trackingStatusSelect').value;
-            var note = document.getElementById('trackingNote').value.trim();
-            var date = document.getElementById('trackingDate').value;
-
-            if (!date) {
-                var now = new Date();
-                date = now.toISOString().split('T')[0];
-            }
-
-            // Update status utama juga
-            document.getElementById('modalStatus').value = status;
-
-            var order = allOrders.find(function(o) { return o._docId === docId; });
-            var tracking = (order && order.tracking) ? order.tracking.slice() : [];
-
-            tracking.push({
-                status: status,
-                date: date,
-                note: note || ''
-            });
-
-            var updates = {
-                'tracking': tracking,
-                'STATUS': status
-            };
-
-            var sb = document.getElementById('modalSaveBtn');
-            sb.disabled = true;
-            sb.innerHTML = '<div class="spinner"></div>';
-
-            db.collection(ORDERS_COL).doc(docId).update(updates)
-                .then(function() {
-                    sb.disabled = false;
-                    sb.innerHTML = '<i class="fas fa-save"></i> Simpan';
-                    if (order) {
-                        order.tracking = tracking;
-                        order['STATUS'] = status;
-                    }
-                    renderTracking(tracking);
-                    document.getElementById('trackingNote').value = '';
-                    document.getElementById('trackingDate').value = '';
-                    showToast('Tracking berhasil ditambahkan!', 'success');
-                    renderAll();
-                })
-                .catch(function(err) {
-                    sb.disabled = false;
-                    sb.innerHTML = '<i class="fas fa-save"></i> Simpan';
-                    showToast('Gagal tambah tracking: ' + err.message, 'error');
-                });
-        }
-
         // ===== EDIT MODAL =====
         function openEditModal(docId) {
             var o = allOrders.find(function(x) { return x._docId === docId; });
@@ -3164,9 +3187,9 @@
                 return;
             }
 
-            currentEditDocId = docId;
             document.getElementById('modalRowIndex').value = docId;
 
+            // Set status
             document.getElementById('modalStatus').value = (o['STATUS'] || 'PENDING').toUpperCase();
 
             var adminFields = document.getElementById('adminOnlyFields');
@@ -3176,23 +3199,14 @@
             var tglTerimaEl = document.getElementById('modalTglTerimaPart');
             var jumlahEl = document.getElementById('modalJumlah');
             var orderPabrikEl = document.getElementById('modalOrderPabrik');
-            var keteranganEl = document.getElementById('modalKeterangan');
 
             tglOrderEl.value = o['Tgl Order'] || '';
             tglTerimaEl.value = o['TGL TERIMA PART'] || '';
             jumlahEl.value = o['JUMLAH'] || '';
             orderPabrikEl.value = o['ORDER KE PABRIK'] || '';
-            keteranganEl.value = o['Keterangan Pemenuhan'] || '';
 
             document.getElementById('modalPartInfo').textContent = (o['NAMA PART'] || '-') + ' | ' + (o['NAMA KONSUMEN'] ||
                 '-');
-
-            // Render tracking
-            renderTracking(o.tracking || []);
-
-            // Set tracking date default
-            var now = new Date();
-            document.getElementById('trackingDate').value = now.toISOString().split('T')[0];
 
             if (isAdmin) {
                 adminFields.style.display = 'block';
@@ -3201,8 +3215,7 @@
                 tglTerimaEl.disabled = false;
                 jumlahEl.readOnly = true;
                 orderPabrikEl.disabled = false;
-                keteranganEl.disabled = false;
-                document.getElementById('trackingAddForm').style.display = 'flex';
+                document.getElementById('trackingForm').style.display = 'flex';
             } else {
                 adminFields.style.display = 'block';
                 userMsg.style.display = 'block';
@@ -3210,9 +3223,11 @@
                 tglTerimaEl.disabled = true;
                 jumlahEl.readOnly = true;
                 orderPabrikEl.disabled = true;
-                keteranganEl.disabled = true;
-                document.getElementById('trackingAddForm').style.display = 'none';
+                document.getElementById('trackingForm').style.display = 'none';
             }
+
+            // Render tracking
+            renderTracking(docId);
 
             document.getElementById('editModal').classList.add('active');
         }
@@ -3243,23 +3258,6 @@
                 updates['TGL TERIMA PART'] = tglTerima;
                 updates['JUMLAH'] = jumlah;
                 updates['ORDER KE PABRIK'] = document.getElementById('modalOrderPabrik').value;
-                updates['Keterangan Pemenuhan'] = document.getElementById('modalKeterangan').value;
-
-                // Jika status berubah, tambahkan ke tracking (kecuali sudah ada tracking terakhir dengan status yang sama)
-                var currentOrder = allOrders.find(function(o) { return o._docId === docId; });
-                if (currentOrder) {
-                    var tracking = currentOrder.tracking || [];
-                    var lastStatus = tracking.length > 0 ? tracking[tracking.length - 1].status : null;
-                    if (lastStatus !== status) {
-                        var now = new Date();
-                        tracking.push({
-                            status: status,
-                            date: now.toISOString().split('T')[0],
-                            note: 'Status diubah ke ' + status
-                        });
-                        updates['tracking'] = tracking;
-                    }
-                }
             }
 
             var sb = document.getElementById('modalSaveBtn');
@@ -3276,7 +3274,6 @@
                     showToast('Berhasil diupdate!', 'success');
                 }
                 closeEditModal();
-                renderAll();
             }).catch(function(er) {
                 sb.disabled = false;
                 sb.innerHTML = '<i class="fas fa-save"></i> Simpan';
@@ -3326,11 +3323,13 @@
                 var eh = ['No', 'Status', 'Teknisi', 'Tgl Pengajuan',
                     'No. Service', 'Type (IDNO)', 'No. Serie', 'No Gudang',
                     'Nama Part', 'QTY', 'Prod.', 'Layanan', 'Nama Konsumen', 'No. HP',
-                    'Tgl Order', 'Tgl Terima Part', 'Lama Kirim', 'No. Order', 'Keterangan'
+                    'Tgl Order', 'Tgl Terima Part', 'Lama Pengiriman', 'No. Order', 'Tracking Terakhir'
                 ];
                 var rows = fd.map(function(o, i) {
                     var jml = o['JUMLAH'] || '';
                     var jmlDisplay = jml ? jml + ' hari' : '';
+                    var tracking = o['tracking'] || [];
+                    var lastStatus = tracking.length ? tracking[tracking.length - 1].status : '';
                     return [i + 1, o['STATUS'] || '', o['TEKNISI'] || '', formatDateDisplay(o['TGL PENGAJUAN ORD'] ||
                             ''),
                         o['NO. SERVICE CASE'] || '', o['TYPE (IDNO)'] || '', o['NO. SERIE'] || '', o['NO GUDANG'] ||
@@ -3338,7 +3337,7 @@
                         o['NAMA PART'] || '', o['QTY'] || '', o['PROD.'] || '', o['LAYANAN'] || '',
                         o['NAMA KONSUMEN'] || '', o['NO. HP'] || '', formatDateDisplay(o['Tgl Order'] || ''),
                         formatDateDisplay(o['TGL TERIMA PART'] || ''), jmlDisplay,
-                        o['ORDER KE PABRIK'] || '', o['Keterangan Pemenuhan'] || ''
+                        o['ORDER KE PABRIK'] || '', lastStatus
                     ];
                 });
                 var wb = XLSX.utils.book_new(),
@@ -3412,7 +3411,8 @@
         document.getElementById('inputModal').addEventListener('click', function(e) { if (e.target === this) closeInputModal(); });
         document.getElementById('editModal').addEventListener('click', function(e) { if (e.target === this) closeEditModal(); });
 
-        console.log('✅ Aplikasi siap - Tracking Pengiriman: PENDING, PROSES, GOTW, READY, FINISH');
+        console.log('✅ Aplikasi siap - Fitur Tracking seperti Lion Parcel');
+        console.log('Status tracking: PENDING → PROSES → GOTW → TERIMA');
     </script>
 </body>
 </html>
