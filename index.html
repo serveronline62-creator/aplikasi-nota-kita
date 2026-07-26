@@ -1768,8 +1768,6 @@
             gap: 0;
             position: relative;
             padding-left: 24px;
-            max-height: 300px;
-            overflow-y: auto;
         }
         .tracking-timeline::before {
             content: '';
@@ -1901,25 +1899,10 @@
             padding: 4px 12px;
         }
 
-        .tracking-info-text {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            margin-top: 0.5rem;
-            padding: 8px 12px;
-            background: var(--bg-input);
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-        }
-        .tracking-info-text i {
-            color: var(--accent);
-            margin-right: 6px;
-        }
-
         /* Responsive Tracking */
         @media (max-width: 480px) {
             .tracking-timeline {
                 padding-left: 16px;
-                max-height: 250px;
             }
             .tracking-item {
                 padding: 6px 0 6px 12px;
@@ -1938,20 +1921,67 @@
             .tracking-item .tracking-desc {
                 font-size: 0.68rem;
             }
-            .tracking-input-group {
-                flex-direction: column;
-            }
             .tracking-input-group .form-input {
                 font-size: 0.72rem;
                 padding: 6px 10px;
                 min-width: 80px;
-                width: 100%;
             }
             .tracking-input-group .btn {
                 font-size: 0.7rem;
                 padding: 6px 12px;
-                width: 100%;
             }
+        }
+
+        /* ===== KETERANGAN AUTO TRACKING ===== */
+        .keterangan-tracking-preview {
+            background: var(--bg-input);
+            border-radius: var(--radius);
+            padding: 0.75rem 1rem;
+            font-size: 0.72rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            max-height: 120px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            line-height: 1.5;
+        }
+        .keterangan-tracking-preview .track-entry {
+            display: flex;
+            gap: 8px;
+            padding: 2px 0;
+            border-bottom: 1px solid rgba(128, 128, 128, 0.08);
+        }
+        .keterangan-tracking-preview .track-entry .track-time {
+            color: var(--text-muted);
+            font-size: 0.6rem;
+            min-width: 70px;
+            flex-shrink: 0;
+        }
+        .keterangan-tracking-preview .track-entry .track-status-label {
+            font-weight: 700;
+            min-width: 60px;
+            flex-shrink: 0;
+        }
+        .keterangan-tracking-preview .track-entry .track-desc-text {
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+        .keterangan-tracking-preview .track-entry .track-status-label.pending {
+            color: #f87171;
+        }
+        .keterangan-tracking-preview .track-entry .track-status-label.proses {
+            color: #c084fc;
+        }
+        .keterangan-tracking-preview .track-entry .track-status-label.gotw {
+            color: #a78bfa;
+        }
+        .keterangan-tracking-preview .track-entry .track-status-label.ready {
+            color: #fbbf24;
+        }
+        .keterangan-tracking-preview .track-entry .track-status-label.finish {
+            color: #60a5fa;
         }
 
         /* ===== TOAST ===== */
@@ -2231,6 +2261,24 @@
                 flex: 1;
                 justify-content: center;
             }
+            .tracking-input-group {
+                flex-direction: column;
+            }
+            .tracking-input-group .form-input {
+                width: 100%;
+            }
+            .keterangan-tracking-preview {
+                font-size: 0.65rem;
+                max-height: 100px;
+            }
+            .keterangan-tracking-preview .track-entry .track-time {
+                min-width: 55px;
+                font-size: 0.55rem;
+            }
+            .keterangan-tracking-preview .track-entry .track-status-label {
+                min-width: 50px;
+                font-size: 0.6rem;
+            }
         }
 
         @media (max-width: 480px) {
@@ -2283,6 +2331,19 @@
                 width: 28px;
                 height: 28px;
                 font-size: 0.7rem;
+            }
+            .keterangan-tracking-preview {
+                font-size: 0.6rem;
+                max-height: 80px;
+                padding: 0.5rem;
+            }
+            .keterangan-tracking-preview .track-entry {
+                flex-wrap: wrap;
+                gap: 3px;
+            }
+            .keterangan-tracking-preview .track-entry .track-time {
+                min-width: 45px;
+                font-size: 0.5rem;
             }
         }
     </style>
@@ -2587,14 +2648,19 @@
                         <!-- Akan di-generate oleh JS -->
                     </div>
 
-                    <!-- Info bahwa tracking akan otomatis tercopy ke keterangan -->
-                    <div class="tracking-info-text">
-                        <i class="fas fa-info-circle"></i> Setiap update tracking akan otomatis tercopy ke kolom <strong>Keterangan</strong>.
+                    <!-- Preview Keterangan dari Tracking -->
+                    <div style="margin-top:0.75rem;">
+                        <label class="form-label" style="font-size:0.7rem;color:var(--text-muted);">
+                            <i class="fas fa-clipboard-list"></i> Preview Keterangan (Auto dari Tracking)
+                        </label>
+                        <div class="keterangan-tracking-preview" id="trackingKeteranganPreview">
+                            <span style="color:var(--text-muted);font-style:italic;">Belum ada tracking</span>
+                        </div>
                     </div>
 
                     <!-- Input Tracking (Admin only) -->
                     <div id="trackingInputArea" style="margin-top:0.75rem;display:none;">
-                        <div class="tracking-input-group">
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                             <select class="form-select" id="trackingStatusSelect" style="flex:1;min-width:120px;font-size:0.78rem;padding:8px 12px;">
                                 <option value="PENDING">PENDING</option>
                                 <option value="PROSES">PROSES</option>
@@ -2605,7 +2671,7 @@
                             <input class="form-input" type="text" id="trackingDescInput" placeholder="Keterangan update..." style="flex:2;min-width:120px;font-size:0.78rem;padding:8px 12px;" />
                             <button class="btn btn-primary btn-sm" onclick="addTrackingUpdate()"><i class="fas fa-plus"></i> Update</button>
                         </div>
-                        <div class="tracking-actions">
+                        <div style="margin-top:6px;">
                             <button class="btn btn-secondary btn-sm" onclick="resetTracking()" style="font-size:0.65rem;"><i class="fas fa-undo"></i> Reset Tracking</button>
                         </div>
                     </div>
@@ -2634,7 +2700,7 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label"><span class="editable-label"><i class="fas fa-pen edit-icon"></i> Keterangan</span></label>
-                        <textarea class="form-textarea" id="modalKeterangan" rows="4"></textarea>
+                        <textarea class="form-textarea" id="modalKeterangan" rows="2"></textarea>
                     </div>
                 </div>
 
@@ -2704,15 +2770,6 @@
             { key: 'READY', label: 'Ready / Siap', icon: 'fa-box', desc: 'Barang siap diambil' },
             { key: 'FINISH', label: 'Selesai', icon: 'fa-check-double', desc: 'Order telah selesai' }
         ];
-
-        // ===== STATUS LABELS UNTUK KETERANGAN =====
-        var STATUS_LABELS = {
-            'PENDING': 'Pending - Menunggu Proses',
-            'PROSES': 'Proses - Sedang Dikerjakan',
-            'GOTW': 'GOTW - Dalam Perjalanan',
-            'READY': 'Ready - Siap Diambil',
-            'FINISH': 'Selesai - Order Selesai'
-        };
 
         // ===== INDEXEDDB =====
         var CACHE_DB = 'OrderKomponenCache',
@@ -3723,30 +3780,97 @@
             return -1;
         }
 
-        function buildKeteranganFromTracking(tracking) {
-            if (!tracking || tracking.length === 0) return '';
+        // ===== GENERATE KETERANGAN DARI TRACKING =====
+        function generateKeteranganFromTracking(trackingData) {
+            if (!trackingData || trackingData.length === 0) {
+                return '';
+            }
 
-            var sorted = tracking.slice().sort(function(a, b) {
+            var sorted = trackingData.slice().sort(function(a, b) {
                 return new Date(a.timestamp) - new Date(b.timestamp);
             });
 
-            var parts = [];
-            sorted.forEach(function(item) {
-                var d = new Date(item.timestamp);
-                var t = d.toLocaleString('id-ID', {
-                    day: '2-digit',
-                    month: 'short',
-                    year: 'numeric',
-                    hour: '2-digit',
-                    minute: '2-digit'
-                });
-                var label = STATUS_LABELS[item.status] || item.status;
-                parts.push('[' + t + '] ' + label + ' - ' + item.desc);
-            });
+            var lines = [];
+            var statusMap = {};
+            for (var i = 0; i < TRACKING_STATUSES.length; i++) {
+                statusMap[TRACKING_STATUSES[i].key] = TRACKING_STATUSES[i];
+            }
 
-            return parts.join('\n');
+            for (var i = 0; i < sorted.length; i++) {
+                var item = sorted[i];
+                var statusInfo = statusMap[item.status] || { label: item.status || 'Unknown' };
+                var time = '';
+                if (item.timestamp) {
+                    var d = new Date(item.timestamp);
+                    time = d.toLocaleString('id-ID', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                }
+                var label = statusInfo.label;
+                var desc = item.desc || '';
+                if (desc) {
+                    lines.push('[' + time + '] ' + label + ' - ' + desc);
+                } else {
+                    lines.push('[' + time + '] ' + label);
+                }
+            }
+
+            return lines.join('\n');
         }
 
+        // ===== RENDER TRACKING KETERANGAN PREVIEW =====
+        function renderTrackingKeteranganPreview(trackingData) {
+            var container = document.getElementById('trackingKeteranganPreview');
+            if (!container) return;
+
+            if (!trackingData || trackingData.length === 0) {
+                container.innerHTML = '<span style="color:var(--text-muted);font-style:italic;">Belum ada tracking</span>';
+                return;
+            }
+
+            var sorted = trackingData.slice().sort(function(a, b) {
+                return new Date(a.timestamp) - new Date(b.timestamp);
+            });
+
+            var statusMap = {};
+            for (var i = 0; i < TRACKING_STATUSES.length; i++) {
+                statusMap[TRACKING_STATUSES[i].key] = TRACKING_STATUSES[i];
+            }
+
+            var html = '';
+            for (var i = 0; i < sorted.length; i++) {
+                var item = sorted[i];
+                var statusInfo = statusMap[item.status] || { label: item.status || 'Unknown' };
+                var time = '';
+                if (item.timestamp) {
+                    var d = new Date(item.timestamp);
+                    time = d.toLocaleString('id-ID', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                }
+                var statusClass = getStatusClass(item.status);
+                var label = statusInfo.label;
+                var desc = item.desc || '';
+
+                html += '<div class="track-entry">';
+                html += '<span class="track-time">' + time + '</span>';
+                html += '<span class="track-status-label ' + statusClass + '">' + label + '</span>';
+                html += '<span class="track-desc-text">' + escapeHtml(desc) + '</span>';
+                html += '</div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        // ===== RENDER TRACKING TIMELINE =====
         function renderTrackingTimeline(trackingData, currentStatus) {
             var container = document.getElementById('trackingTimeline');
             if (!container) return;
@@ -3834,14 +3958,11 @@
             }
 
             container.innerHTML = html;
+
             updateTrackingBadge(currentStatus);
 
-            // Update keterangan di textarea
-            var keteranganEl = document.getElementById('modalKeterangan');
-            if (keteranganEl && trackingData && trackingData.length > 0) {
-                var keterangan = buildKeteranganFromTracking(trackingData);
-                keteranganEl.value = keterangan;
-            }
+            // Render preview keterangan
+            renderTrackingKeteranganPreview(trackingData);
         }
 
         function updateTrackingBadge(status) {
@@ -3872,6 +3993,7 @@
             }
         }
 
+        // ===== ADD TRACKING UPDATE =====
         function addTrackingUpdate() {
             if (!isAdmin) {
                 showToast('Hanya Admin yang bisa menambahkan tracking.', 'warning');
@@ -3894,23 +4016,22 @@
             }
 
             var tracking = order['TRACKING'] || [];
-            var now = new Date();
 
             var newEntry = {
                 status: status,
                 desc: desc,
-                timestamp: now.toISOString()
+                timestamp: new Date().toISOString()
             };
 
             tracking.push(newEntry);
 
-            // Build keterangan dari tracking
-            var keterangan = buildKeteranganFromTracking(tracking);
+            // Generate keterangan otomatis dari tracking
+            var generatedKeterangan = generateKeteranganFromTracking(tracking);
 
             var updates = {
                 'TRACKING': tracking,
                 'STATUS': status,
-                'Keterangan Pemenuhan': keterangan
+                'Keterangan Pemenuhan': generatedKeterangan
             };
 
             var sb = document.getElementById('modalSaveBtn');
@@ -3921,14 +4042,13 @@
                 .then(function() {
                     sb.disabled = false;
                     sb.innerHTML = '<i class="fas fa-save"></i> Simpan';
-                    showToast('Tracking berhasil diupdate & copy ke Keterangan!', 'success');
-
+                    showToast('Tracking berhasil diupdate! Keterangan otomatis terisi.', 'success');
+                    // Update local data
                     order['TRACKING'] = tracking;
                     order['STATUS'] = status;
-                    order['Keterangan Pemenuhan'] = keterangan;
-
+                    order['Keterangan Pemenuhan'] = generatedKeterangan;
                     document.getElementById('modalStatus').value = status;
-                    document.getElementById('modalKeterangan').value = keterangan;
+                    document.getElementById('modalKeterangan').value = generatedKeterangan;
                     renderTrackingTimeline(tracking, status);
                     document.getElementById('trackingDescInput').value = '';
                     renderAll();
@@ -4059,6 +4179,27 @@
 
                 var jmlDisplay = jml ? escapeHtml(jml) + ' hari' : '-';
 
+                // Tampilkan preview tracking di tooltip
+                var trackingPreview = '';
+                var tracking = getTrackingData(o);
+                if (tracking && tracking.length > 0) {
+                    var last = tracking[tracking.length - 1];
+                    if (last) {
+                        var time = '';
+                        if (last.timestamp) {
+                            var d = new Date(last.timestamp);
+                            time = d.toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit',
+                                minute: '2-digit' });
+                        }
+                        trackingPreview = '🔄 ' + (last.status || '') + ' - ' + (last.desc || '') + ' (' + time + ')';
+                    }
+                }
+
+                var kDisplay = k || '-';
+                if (trackingPreview) {
+                    kDisplay = trackingPreview + ' | ' + kDisplay;
+                }
+
                 h += '<tr class="' + (isNew ? 'new-row' : '') + '">' +
                     '<td>' + (startIdx + i + 1) + '</td>' +
                     '<td><span class="status-badge ' + sc + '"><span class="status-dot"></span>' + escapeHtml(s) +
@@ -4086,8 +4227,8 @@
                     '<td class="editable-cell" ondblclick="editOrderPabrik(\'' + o._docId +
                     '\', this)" title="Double‑klik untuk edit (Admin only)" style="cursor:text;">' +
                     escapeHtml(op || '-') + '</td>' +
-                    '<td class="editable-cell" ' + da + ' style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
-                    escapeHtml(k || '-') + '</td>' +
+                    '<td class="editable-cell" ' + da + ' style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' +
+                    escapeHtml(kDisplay) + '">' + escapeHtml(kDisplay) + '</td>' +
                     '<td><div class="action-btns">' +
                     '<button class="action-btn" ' + da + '><i class="fas fa-pen"></i></button>' +
                     '<button class="action-btn whatsapp" onclick="sendWATeknisi(\'' + o._docId +
@@ -4213,8 +4354,8 @@
                         '') +
                     ' style="' + (canEdit ? 'cursor:text;' : '') + '">' +
                     escapeHtml(op || '-') + '</td>' +
-                    '<td class="' + cellClass + '" ' + editAction + o._docId + editActionClose + ' style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
-                    escapeHtml(k || '-') + '</td>' +
+                    '<td class="' + cellClass + '" ' + editAction + o._docId + editActionClose + ' style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' +
+                    escapeHtml(k || '-') + '">' + escapeHtml(k || '-') + '</td>' +
                     '<td><div class="action-btns">' +
                     '<button class="action-btn' + btnEditClass + '" ' + editAction + o._docId +
                     editActionClose + btnEditTitle + '><i class="fas fa-pen"></i></button>' +
@@ -4291,6 +4432,7 @@
             document.getElementById('modalPartInfo').textContent = (o['NAMA PART'] || '-') + ' | ' + (o['NAMA KONSUMEN'] ||
                 '-');
 
+            // Tracking
             var tracking = getTrackingData(o);
             var currentStatus = o['STATUS'] || 'PENDING';
             renderTrackingTimeline(tracking, currentStatus);
@@ -4339,34 +4481,29 @@
             var order = allOrders.find(function(o) { return o._docId === docId; });
             if (order) {
                 var tracking = order['TRACKING'] || [];
-
                 if (tracking.length === 0) {
                     var statusInfo = TRACKING_STATUSES.find(function(s) { return s.key === status; });
-                    var now = new Date();
                     tracking.push({
                         status: status,
                         desc: statusInfo ? statusInfo.desc : 'Status diupdate ke ' + status,
-                        timestamp: now.toISOString()
+                        timestamp: new Date().toISOString()
                     });
                     updates['TRACKING'] = tracking;
+                    var generatedKeterangan = generateKeteranganFromTracking(tracking);
+                    updates['Keterangan Pemenuhan'] = generatedKeterangan;
                 } else {
                     var last = tracking[tracking.length - 1];
                     if (last && last.status !== status) {
                         var statusInfo = TRACKING_STATUSES.find(function(s) { return s.key === status; });
-                        var now = new Date();
                         tracking.push({
                             status: status,
                             desc: statusInfo ? statusInfo.desc : 'Status diupdate ke ' + status,
-                            timestamp: now.toISOString()
+                            timestamp: new Date().toISOString()
                         });
                         updates['TRACKING'] = tracking;
+                        var generatedKeterangan = generateKeteranganFromTracking(tracking);
+                        updates['Keterangan Pemenuhan'] = generatedKeterangan;
                     }
-                }
-
-                // Update keterangan dari tracking
-                var keterangan = buildKeteranganFromTracking(tracking);
-                if (keterangan) {
-                    updates['Keterangan Pemenuhan'] = keterangan;
                 }
             }
 
@@ -4387,11 +4524,17 @@
                 updates['TGL TERIMA PART'] = tglTerima;
                 updates['JUMLAH'] = jumlah;
                 updates['ORDER KE PABRIK'] = document.getElementById('modalOrderPabrik').value;
-
-                // Keterangan dari textarea jika admin mengedit manual
+                // Keterangan sudah diupdate dari tracking di atas, tapi jika user mengubah manual
                 var manualKeterangan = document.getElementById('modalKeterangan').value;
-                if (manualKeterangan && (!updates['Keterangan Pemenuhan'] || updates['Keterangan Pemenuhan'] === '')) {
-                    updates['Keterangan Pemenuhan'] = manualKeterangan;
+                if (manualKeterangan && manualKeterangan.trim() !== '') {
+                    var trackingData = updates['TRACKING'] || (order ? order['TRACKING'] : []);
+                    var generated = generateKeteranganFromTracking(trackingData);
+                    // Gabungkan manual dengan tracking
+                    if (generated) {
+                        updates['Keterangan Pemenuhan'] = generated + '\n\n' + manualKeterangan;
+                    } else {
+                        updates['Keterangan Pemenuhan'] = manualKeterangan;
+                    }
                 }
             }
 
@@ -4402,25 +4545,11 @@
             db.collection(ORDERS_COL).doc(docId).update(updates).then(function() {
                 sb.disabled = false;
                 sb.innerHTML = '<i class="fas fa-save"></i> Simpan';
-
-                if (order) {
-                    order['STATUS'] = status;
-                    order['TRACKING'] = updates['TRACKING'] || order['TRACKING'] || [];
-                    order['Keterangan Pemenuhan'] = updates['Keterangan Pemenuhan'] || order[
-                        'Keterangan Pemenuhan'] || '';
-                    if (isAdmin) {
-                        order['Tgl Order'] = updates['Tgl Order'] || order['Tgl Order'] || '';
-                        order['TGL TERIMA PART'] = updates['TGL TERIMA PART'] || order['TGL TERIMA PART'] || '';
-                        order['JUMLAH'] = updates['JUMLAH'] || order['JUMLAH'] || '';
-                        order['ORDER KE PABRIK'] = updates['ORDER KE PABRIK'] || order['ORDER KE PABRIK'] || '';
-                    }
-                }
-
                 var newStatus = updates['STATUS'].toUpperCase();
                 if (newStatus === 'FINISH') {
                     showToast('Order selesai! Dipindahkan ke Riwayat.', 'success');
                 } else {
-                    showToast('Berhasil diupdate! Tracking otomatis tercopy ke Keterangan.', 'success');
+                    showToast('Berhasil diupdate!', 'success');
                 }
                 closeEditModal();
             }).catch(function(er) {
@@ -4563,10 +4692,10 @@
         document.getElementById('inputModal').addEventListener('click', function(e) { if (e.target === this) closeInputModal(); });
         document.getElementById('editModal').addEventListener('click', function(e) { if (e.target === this) closeEditModal(); });
 
-        console.log('✅ Aplikasi siap - Tracking otomatis tercopy ke Keterangan!');
-        console.log('📱 WhatsApp notifications ready.');
-        console.log('🆕 Status GOTW (Goods on The Way) telah ditambahkan!');
-        console.log('📦 Tracking update otomatis masuk ke kolom Keterangan.');
+        console.log('✅ Aplikasi siap - Tracking otomatis ke Keterangan!');
+        console.log('📱 Setiap update tracking langsung tercopy ke kolom Keterangan.');
+        console.log('🔄 Format: [Waktu] Status - Deskripsi');
+        console.log('📦 Responsif di HP dengan scroll horizontal.');
     </script>
 </body>
 </html>
