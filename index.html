@@ -1768,8 +1768,6 @@
             gap: 0;
             position: relative;
             padding-left: 24px;
-            max-height: 300px;
-            overflow-y: auto;
         }
         .tracking-timeline::before {
             content: '';
@@ -1901,25 +1899,32 @@
             padding: 4px 12px;
         }
 
-        .tracking-info-text {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            margin-top: 0.5rem;
-            padding: 8px 12px;
+        /* Keterangan Preview */
+        .keterangan-preview {
             background: var(--bg-input);
-            border-radius: var(--radius);
             border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 10px 12px;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 150px;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1.6;
+            min-height: 50px;
         }
-        .tracking-info-text i {
-            color: var(--accent);
-            margin-right: 6px;
+        .keterangan-preview:empty::before {
+            content: 'Belum ada tracking...';
+            color: var(--text-muted);
+            font-style: italic;
         }
 
         /* Responsive Tracking */
         @media (max-width: 480px) {
             .tracking-timeline {
                 padding-left: 16px;
-                max-height: 250px;
             }
             .tracking-item {
                 padding: 6px 0 6px 12px;
@@ -1938,19 +1943,14 @@
             .tracking-item .tracking-desc {
                 font-size: 0.68rem;
             }
-            .tracking-input-group {
-                flex-direction: column;
-            }
             .tracking-input-group .form-input {
                 font-size: 0.72rem;
                 padding: 6px 10px;
                 min-width: 80px;
-                width: 100%;
             }
             .tracking-input-group .btn {
                 font-size: 0.7rem;
                 padding: 6px 12px;
-                width: 100%;
             }
         }
 
@@ -2230,6 +2230,12 @@
             .modal-footer .btn {
                 flex: 1;
                 justify-content: center;
+            }
+            .tracking-input-group {
+                flex-direction: column;
+            }
+            .tracking-input-group .form-input {
+                width: 100%;
             }
         }
 
@@ -2587,14 +2593,15 @@
                         <!-- Akan di-generate oleh JS -->
                     </div>
 
-                    <!-- Info bahwa tracking akan otomatis tercopy ke keterangan -->
-                    <div class="tracking-info-text">
-                        <i class="fas fa-info-circle"></i> Setiap update tracking akan otomatis tercopy ke kolom <strong>Keterangan</strong>.
+                    <!-- Preview Keterangan dari Tracking -->
+                    <div style="margin-top:0.75rem;">
+                        <label class="form-label" style="font-size:0.7rem;">📝 Keterangan (Otomatis dari Tracking)</label>
+                        <div class="keterangan-preview" id="keteranganPreview"></div>
                     </div>
 
                     <!-- Input Tracking (Admin only) -->
                     <div id="trackingInputArea" style="margin-top:0.75rem;display:none;">
-                        <div class="tracking-input-group">
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                             <select class="form-select" id="trackingStatusSelect" style="flex:1;min-width:120px;font-size:0.78rem;padding:8px 12px;">
                                 <option value="PENDING">PENDING</option>
                                 <option value="PROSES">PROSES</option>
@@ -2605,7 +2612,7 @@
                             <input class="form-input" type="text" id="trackingDescInput" placeholder="Keterangan update..." style="flex:2;min-width:120px;font-size:0.78rem;padding:8px 12px;" />
                             <button class="btn btn-primary btn-sm" onclick="addTrackingUpdate()"><i class="fas fa-plus"></i> Update</button>
                         </div>
-                        <div class="tracking-actions">
+                        <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
                             <button class="btn btn-secondary btn-sm" onclick="resetTracking()" style="font-size:0.65rem;"><i class="fas fa-undo"></i> Reset Tracking</button>
                         </div>
                     </div>
@@ -2634,7 +2641,7 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label"><span class="editable-label"><i class="fas fa-pen edit-icon"></i> Keterangan</span></label>
-                        <textarea class="form-textarea" id="modalKeterangan" rows="4"></textarea>
+                        <textarea class="form-textarea" id="modalKeterangan" rows="3"></textarea>
                     </div>
                 </div>
 
@@ -2705,7 +2712,6 @@
             { key: 'FINISH', label: 'Selesai', icon: 'fa-check-double', desc: 'Order telah selesai' }
         ];
 
-        // ===== STATUS LABELS UNTUK KETERANGAN =====
         var STATUS_LABELS = {
             'PENDING': 'Pending - Menunggu Proses',
             'PROSES': 'Proses - Sedang Dikerjakan',
@@ -2950,7 +2956,7 @@
 
             var paginationWrapper = document.getElementById(tab === 'aktif' ? 'paginationAktif' : 'paginationRiwayat');
             var numbersContainer = document.getElementById(tab === 'aktif' ? 'paginationNumbersAktif' :
-            'paginationNumbersRiwayat');
+                'paginationNumbersRiwayat');
             var prevBtn = document.getElementById(tab === 'aktif' ? 'prevPageAktif' : 'prevPageRiwayat');
             var nextBtn = document.getElementById(tab === 'aktif' ? 'nextPageAktif' : 'nextPageRiwayat');
             var startEl = document.getElementById(tab === 'aktif' ? 'paginationStartAktif' : 'paginationStartRiwayat');
@@ -3550,7 +3556,11 @@
                     'JUMLAH': jumlah,
                     'ORDER KE PABRIK': d['ORDER KE PABRIK'] || '',
                     'Keterangan Pemenuhan': '',
-                    'TRACKING': [],
+                    'TRACKING': [{
+                        status: 'PENDING',
+                        desc: 'Order dibuat',
+                        timestamp: new Date().toISOString()
+                    }],
                     'createdAt': firebase.firestore.FieldValue.serverTimestamp(),
                     'createdBy': user ? user.email : '',
                     'createdByName': user ? (user.displayName || user.email.split('@')[0]) : ''
@@ -3723,10 +3733,10 @@
             return -1;
         }
 
-        function buildKeteranganFromTracking(tracking) {
-            if (!tracking || tracking.length === 0) return '';
+        function buildKeteranganFromTracking(trackingData) {
+            if (!trackingData || trackingData.length === 0) return '';
 
-            var sorted = tracking.slice().sort(function(a, b) {
+            var sorted = trackingData.slice().sort(function(a, b) {
                 return new Date(a.timestamp) - new Date(b.timestamp);
             });
 
@@ -3741,7 +3751,7 @@
                     minute: '2-digit'
                 });
                 var label = STATUS_LABELS[item.status] || item.status;
-                parts.push('[' + t + '] ' + label + ' - ' + item.desc);
+                parts.push('[' + t + '] ' + label + ' - ' + (item.desc || ''));
             });
 
             return parts.join('\n');
@@ -3834,14 +3844,12 @@
             }
 
             container.innerHTML = html;
+
+            // Update badge
             updateTrackingBadge(currentStatus);
 
-            // Update keterangan di textarea
-            var keteranganEl = document.getElementById('modalKeterangan');
-            if (keteranganEl && trackingData && trackingData.length > 0) {
-                var keterangan = buildKeteranganFromTracking(trackingData);
-                keteranganEl.value = keterangan;
-            }
+            // Update keterangan preview
+            updateKeteranganPreview(trackingData);
         }
 
         function updateTrackingBadge(status) {
@@ -3850,6 +3858,20 @@
             var cls = getStatusClass(status);
             badge.className = 'tracking-status-badge ' + cls;
             badge.innerHTML = '<span class="dot"></span> ' + (status || 'PENDING');
+        }
+
+        function updateKeteranganPreview(trackingData) {
+            var preview = document.getElementById('keteranganPreview');
+            if (!preview) return;
+
+            var keterangan = buildKeteranganFromTracking(trackingData);
+            preview.textContent = keterangan;
+
+            // Juga update textarea keterangan jika ada
+            var textarea = document.getElementById('modalKeterangan');
+            if (textarea && isAdmin) {
+                textarea.value = keterangan;
+            }
         }
 
         function updateTrackingFromStatus() {
@@ -3921,7 +3943,7 @@
                 .then(function() {
                     sb.disabled = false;
                     sb.innerHTML = '<i class="fas fa-save"></i> Simpan';
-                    showToast('Tracking berhasil diupdate & copy ke Keterangan!', 'success');
+                    showToast('Tracking berhasil diupdate! Keterangan otomatis tercopy.', 'success');
 
                     order['TRACKING'] = tracking;
                     order['STATUS'] = status;
@@ -3972,8 +3994,8 @@
                         order['STATUS'] = status;
                         order['Keterangan Pemenuhan'] = '';
                     }
-                    document.getElementById('modalKeterangan').value = '';
                     renderTrackingTimeline([], status);
+                    document.getElementById('modalKeterangan').value = '';
                     renderAll();
                 })
                 .catch(function(err) {
@@ -4058,6 +4080,8 @@
                 var teknisiClass = 'teknisi-cell' + (isFiltered ? ' filtered' : '');
 
                 var jmlDisplay = jml ? escapeHtml(jml) + ' hari' : '-';
+                var kDisplay = k ? escapeHtml(k.split('\n')[0]) : '-';
+                if (k && k.split('\n').length > 1) kDisplay += '...';
 
                 h += '<tr class="' + (isNew ? 'new-row' : '') + '">' +
                     '<td>' + (startIdx + i + 1) + '</td>' +
@@ -4086,8 +4110,8 @@
                     '<td class="editable-cell" ondblclick="editOrderPabrik(\'' + o._docId +
                     '\', this)" title="Double‑klik untuk edit (Admin only)" style="cursor:text;">' +
                     escapeHtml(op || '-') + '</td>' +
-                    '<td class="editable-cell" ' + da + ' style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
-                    escapeHtml(k || '-') + '</td>' +
+                    '<td class="editable-cell" ' + da + ' title="Klik untuk lihat detail tracking">' + kDisplay +
+                    '</td>' +
                     '<td><div class="action-btns">' +
                     '<button class="action-btn" ' + da + '><i class="fas fa-pen"></i></button>' +
                     '<button class="action-btn whatsapp" onclick="sendWATeknisi(\'' + o._docId +
@@ -4180,6 +4204,8 @@
                 var teknisiClass = 'teknisi-cell' + (isFiltered ? ' filtered' : '');
 
                 var jmlDisplay = jml ? escapeHtml(jml) + ' hari' : '-';
+                var kDisplay = k ? escapeHtml(k.split('\n')[0]) : '-';
+                if (k && k.split('\n').length > 1) kDisplay += '...';
 
                 h += '<tr>' +
                     '<td>' + (startIdx + i + 1) + '</td>' +
@@ -4213,8 +4239,9 @@
                         '') +
                     ' style="' + (canEdit ? 'cursor:text;' : '') + '">' +
                     escapeHtml(op || '-') + '</td>' +
-                    '<td class="' + cellClass + '" ' + editAction + o._docId + editActionClose + ' style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
-                    escapeHtml(k || '-') + '</td>' +
+                    '<td class="' + cellClass + '" ' + editAction + o._docId + editActionClose + ' title="Klik untuk lihat detail tracking">' +
+                    kDisplay +
+                    '</td>' +
                     '<td><div class="action-btns">' +
                     '<button class="action-btn' + btnEditClass + '" ' + editAction + o._docId +
                     editActionClose + btnEditTitle + '><i class="fas fa-pen"></i></button>' +
@@ -4291,6 +4318,7 @@
             document.getElementById('modalPartInfo').textContent = (o['NAMA PART'] || '-') + ' | ' + (o['NAMA KONSUMEN'] ||
                 '-');
 
+            // Tracking
             var tracking = getTrackingData(o);
             var currentStatus = o['STATUS'] || 'PENDING';
             renderTrackingTimeline(tracking, currentStatus);
@@ -4363,11 +4391,9 @@
                     }
                 }
 
-                // Update keterangan dari tracking
+                // Build keterangan dari tracking
                 var keterangan = buildKeteranganFromTracking(tracking);
-                if (keterangan) {
-                    updates['Keterangan Pemenuhan'] = keterangan;
-                }
+                updates['Keterangan Pemenuhan'] = keterangan;
             }
 
             if (isAdmin) {
@@ -4387,12 +4413,6 @@
                 updates['TGL TERIMA PART'] = tglTerima;
                 updates['JUMLAH'] = jumlah;
                 updates['ORDER KE PABRIK'] = document.getElementById('modalOrderPabrik').value;
-
-                // Keterangan dari textarea jika admin mengedit manual
-                var manualKeterangan = document.getElementById('modalKeterangan').value;
-                if (manualKeterangan && (!updates['Keterangan Pemenuhan'] || updates['Keterangan Pemenuhan'] === '')) {
-                    updates['Keterangan Pemenuhan'] = manualKeterangan;
-                }
             }
 
             var sb = document.getElementById('modalSaveBtn');
@@ -4477,6 +4497,10 @@
                 var rows = fd.map(function(o, i) {
                     var jml = o['JUMLAH'] || '';
                     var jmlDisplay = jml ? jml + ' hari' : '';
+                    var k = o['Keterangan Pemenuhan'] || '';
+                    // Ambil hanya baris pertama untuk Excel
+                    var kDisplay = k ? k.split('\n')[0] : '';
+                    if (k && k.split('\n').length > 1) kDisplay += ' ...';
                     return [i + 1, o['STATUS'] || '', o['TEKNISI'] || '', formatDateDisplay(o['TGL PENGAJUAN ORD'] ||
                             ''),
                         o['NO. SERVICE CASE'] || '', o['TYPE (IDNO)'] || '', o['NO. SERIE'] || '', o['NO GUDANG'] ||
@@ -4484,7 +4508,7 @@
                         o['NAMA PART'] || '', o['QTY'] || '', o['PROD.'] || '', o['LAYANAN'] || '',
                         o['NAMA KONSUMEN'] || '', o['NO. HP'] || '', formatDateDisplay(o['Tgl Order'] || ''),
                         formatDateDisplay(o['TGL TERIMA PART'] || ''), jmlDisplay,
-                        o['ORDER KE PABRIK'] || '', o['Keterangan Pemenuhan'] || ''
+                        o['ORDER KE PABRIK'] || '', kDisplay
                     ];
                 });
                 var wb = XLSX.utils.book_new(),
