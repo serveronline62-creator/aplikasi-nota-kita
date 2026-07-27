@@ -14,6 +14,8 @@
     </script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
     </script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js">
+    </script>
     <style>
         /* ===== CSS LENGKAP ===== */
         :root,
@@ -1312,6 +1314,158 @@
             }
         }
 
+        /* ===== KETERANGAN CELL DENGAN FORMAT ===== */
+        .keterangan-cell {
+            white-space: normal !important;
+            max-width: 250px;
+            min-width: 150px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            line-height: 1.5;
+            padding: 6px 8px !important;
+        }
+        .keterangan-cell .keterangan-entry {
+            background: var(--bg-input);
+            padding: 4px 6px;
+            margin: 2px 0;
+            border-radius: 4px;
+            border-left: 2px solid var(--accent);
+        }
+        .keterangan-cell .keterangan-entry .status-text {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .keterangan-cell .keterangan-entry .timestamp {
+            color: var(--text-muted);
+            font-size: 0.55rem;
+        }
+        .keterangan-cell .keterangan-entry .desc-text {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* ===== FOTO BUKTI ===== */
+        .foto-bukti-container {
+            background: var(--bg-input);
+            border-radius: var(--radius);
+            padding: 1rem;
+            border: 1px solid var(--border);
+        }
+        .foto-bukti-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .foto-bukti-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .foto-bukti-title i {
+            font-size: 0.9rem;
+        }
+        .foto-bukti-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 0.5rem;
+        }
+        .foto-bukti-item {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .foto-bukti-item:hover {
+            transform: scale(1.05);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-glow);
+        }
+        .foto-bukti-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .foto-bukti-item .foto-bukti-remove {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: rgba(239, 68, 68, 0.9);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.6rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+        .foto-bukti-item:hover .foto-bukti-remove {
+            opacity: 1;
+        }
+        .foto-bukti-item .foto-bukti-remove:hover {
+            background: var(--danger);
+            transform: scale(1.1);
+        }
+        .foto-bukti-empty {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-style: italic;
+            padding: 0.5rem 0;
+        }
+        .foto-bukti-upload-area {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--border);
+        }
+        .foto-bukti-upload-area input[type="file"] {
+            display: none;
+        }
+        .foto-bukti-upload-area .upload-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            border: 1px dashed var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .foto-bukti-upload-area .upload-label:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-dim);
+        }
+        .foto-bukti-upload-area .upload-label i {
+            font-size: 0.9rem;
+        }
+
         /* ===== STATUS BADGE ===== */
         .status-badge {
             display: inline-flex;
@@ -1427,7 +1581,7 @@
             border-color: #25D366;
         }
 
-        /* ===== TRACKING STYLES - RESPONSIVE ===== */
+        /* ===== TRACKING STYLES ===== */
         .tracking-container {
             background: var(--bg-input);
             border-radius: var(--radius);
@@ -2157,7 +2311,6 @@
                 text-align: left;
                 font-size: 0.55rem;
             }
-            /* Tracking Responsive */
             .tracking-item {
                 flex-wrap: wrap;
                 gap: 6px;
@@ -2211,6 +2364,32 @@
             .tracking-timeline {
                 max-height: 200px;
             }
+            .keterangan-cell {
+                max-width: 120px;
+                min-width: 80px;
+                font-size: 0.6rem;
+            }
+            .keterangan-cell .keterangan-entry {
+                padding: 2px 4px;
+                margin: 1px 0;
+            }
+            .keterangan-cell .keterangan-entry .status-text {
+                font-size: 0.6rem;
+            }
+            .keterangan-cell .keterangan-entry .timestamp {
+                font-size: 0.5rem;
+            }
+            .keterangan-cell .keterangan-entry .desc-text {
+                font-size: 0.55rem;
+            }
+            .foto-bukti-item {
+                width: 80px;
+                height: 80px;
+            }
+            .foto-bukti-upload-area .upload-label {
+                font-size: 0.65rem;
+                padding: 6px 12px;
+            }
         }
 
         @media (max-width: 480px) {
@@ -2257,6 +2436,40 @@
             }
             .tracking-title {
                 font-size: 0.65rem;
+            }
+            .keterangan-cell {
+                max-width: 80px;
+                min-width: 60px;
+                font-size: 0.5rem;
+            }
+            .keterangan-cell .keterangan-entry {
+                padding: 1px 3px;
+                margin: 0.5px 0;
+            }
+            .keterangan-cell .keterangan-entry .status-text {
+                font-size: 0.5rem;
+            }
+            .keterangan-cell .keterangan-entry .timestamp {
+                font-size: 0.45rem;
+            }
+            .keterangan-cell .keterangan-entry .desc-text {
+                font-size: 0.48rem;
+            }
+            .foto-bukti-item {
+                width: 60px;
+                height: 60px;
+            }
+            .foto-bukti-item .foto-bukti-remove {
+                width: 16px;
+                height: 16px;
+                font-size: 0.5rem;
+            }
+            .foto-bukti-upload-area {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .foto-bukti-upload-area .upload-label {
+                justify-content: center;
             }
         }
     </style>
@@ -2399,6 +2612,7 @@
                                     <th>Lama Pengiriman</th>
                                     <th>No. Order</th>
                                     <th>Keterangan</th>
+                                    <th>Foto Bukti</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
@@ -2464,6 +2678,7 @@
                                     <th>Lama Pengiriman</th>
                                     <th>No. Order</th>
                                     <th>Keterangan</th>
+                                    <th>Foto Bukti</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
@@ -2568,6 +2783,30 @@
                         <label class="form-label"><span class="editable-label"><i class="fas fa-pen edit-icon"></i> Keterangan</span></label>
                         <textarea class="form-textarea" id="modalKeterangan" rows="2"></textarea>
                     </div>
+
+                    <!-- ===== FOTO BUKTI SECTION ===== -->
+                    <div class="form-group">
+                        <label class="form-label"><span class="editable-label"><i class="fas fa-image edit-icon"></i> Foto Bukti</span></label>
+                        <div class="foto-bukti-container">
+                            <div class="foto-bukti-header">
+                                <div class="foto-bukti-title"><i class="fas fa-camera"></i> Bukti Penerimaan</div>
+                                <span style="font-size:0.65rem;color:var(--text-muted);" id="fotoCount">0 foto</span>
+                            </div>
+                            <div class="foto-bukti-preview" id="fotoPreview">
+                                <div class="foto-bukti-empty">Belum ada foto bukti</div>
+                            </div>
+                            <div class="foto-bukti-upload-area">
+                                <label class="upload-label" for="fotoUpload">
+                                    <i class="fas fa-upload"></i> Upload Foto
+                                </label>
+                                <input type="file" id="fotoUpload" accept="image/*" multiple onchange="handleFotoUpload(event)" />
+                                <button class="btn btn-danger btn-sm" onclick="clearAllFoto()" id="clearFotoBtn" style="display:none;">
+                                    <i class="fas fa-trash"></i> Hapus Semua
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- ===== TRACKING SECTION ===== -->
                     <div class="form-group">
                         <label class="form-label"><span class="editable-label"><i class="fas fa-truck edit-icon"></i> Tracking Pengiriman</span></label>
@@ -2600,6 +2839,22 @@
             <div class="modal-footer">
                 <button class="btn btn-secondary btn-sm" onclick="closeEditModal()">Batal</button>
                 <button class="btn btn-primary btn-sm" onclick="submitUpdate()" id="modalSaveBtn"><i class="fas fa-save"></i> Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL LIGHTBOX FOTO ==================== -->
+    <div class="modal-overlay" id="lightboxModal">
+        <div class="modal" style="max-width:800px;background:var(--bg-primary);">
+            <div class="modal-header" style="border-bottom-color:var(--border);">
+                <h3><i class="fas fa-image" style="color:var(--accent);"></i> Foto Bukti</h3>
+                <button class="modal-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" style="align-items:center;justify-content:center;padding:1.5rem;">
+                <img id="lightboxImage" src="" alt="Foto Bukti" style="max-width:100%;max-height:70vh;border-radius:var(--radius);object-fit:contain;" />
+            </div>
+            <div class="modal-footer" style="justify-content:center;border-top-color:var(--border);">
+                <button class="btn btn-secondary btn-sm" onclick="closeLightbox()">Tutup</button>
             </div>
         </div>
     </div>
@@ -2660,6 +2915,10 @@
             'GOTW': { label: 'GOTW', icon: 'fa-truck', class: 'gotw', color: '#a78bfa' },
             'TERIMA': { label: 'TERIMA', icon: 'fa-check-circle', class: 'terima', color: '#34d399' }
         };
+
+        // ===== FOTO STATE =====
+        var currentFotoData = [];
+        var currentFotoDocId = null;
 
         // ===== INDEXEDDB =====
         var CACHE_DB = 'OrderKomponenCache',
@@ -3087,6 +3346,194 @@
             window.open(url, '_blank');
         }
 
+        // ===== FOTO BUKTI FUNCTIONS =====
+        function getFotoData(docId) {
+            var order = allOrders.find(function(o) { return o._docId === docId; });
+            if (!order) return [];
+            try {
+                var data = order['foto_bukti'] || '[]';
+                return JSON.parse(data);
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function renderFotoBukti(docId) {
+            currentFotoDocId = docId;
+            var data = getFotoData(docId);
+            currentFotoData = data;
+
+            var preview = document.getElementById('fotoPreview');
+            var count = document.getElementById('fotoCount');
+            var clearBtn = document.getElementById('clearFotoBtn');
+
+            if (count) count.textContent = data.length + ' foto';
+
+            if (data.length === 0) {
+                preview.innerHTML = '<div class="foto-bukti-empty">Belum ada foto bukti</div>';
+                if (clearBtn) clearBtn.style.display = 'none';
+                return;
+            }
+
+            if (clearBtn) clearBtn.style.display = 'inline-flex';
+
+            var html = '';
+            data.forEach(function(foto, index) {
+                html += '<div class="foto-bukti-item" onclick="openLightbox(\'' + foto + '\')">';
+                html += '<img src="' + foto + '" alt="Foto bukti ' + (index + 1) + '" loading="lazy" />';
+                html += '<button class="foto-bukti-remove" onclick="event.stopPropagation();removeFoto(' + index +
+                    ')" title="Hapus foto"><i class="fas fa-times"></i></button>';
+                html += '</div>';
+            });
+            preview.innerHTML = html;
+        }
+
+        function handleFotoUpload(event) {
+            if (!isAdmin) {
+                showToast('Hanya Admin yang bisa upload foto.', 'warning');
+                return;
+            }
+
+            var files = event.target.files;
+            if (!files || files.length === 0) return;
+
+            var docId = document.getElementById('modalRowIndex').value;
+            if (!docId) {
+                showToast('Tidak ada order yang dipilih.', 'error');
+                return;
+            }
+
+            var currentData = getFotoData(docId);
+            var totalFiles = files.length;
+            var processed = 0;
+            var errors = [];
+
+            // Max 5MB per file
+            var MAX_SIZE = 5 * 1024 * 1024;
+
+            for (var i = 0; i < files.length; i++) {
+                var file = files[i];
+
+                // Check file size
+                if (file.size > MAX_SIZE) {
+                    errors.push(file.name + ' (maks 5MB)');
+                    processed++;
+                    continue;
+                }
+
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        var base64 = e.target.result;
+                        currentData.push(base64);
+                        processed++;
+
+                        // Jika semua file sudah diproses
+                        if (processed === totalFiles) {
+                            // Update ke Firebase
+                            db.collection(ORDERS_COL).doc(docId).update({
+                                'foto_bukti': JSON.stringify(currentData)
+                            }).then(function() {
+                                var order = allOrders.find(function(o) { return o._docId === docId; });
+                                if (order) order['foto_bukti'] = JSON.stringify(currentData);
+                                renderFotoBukti(docId);
+                                showToast((files.length - errors.length) +
+                                    ' foto berhasil diupload!', 'success');
+                                if (errors.length > 0) {
+                                    showToast('Gagal: ' + errors.join(', '), 'error');
+                                }
+                            }).catch(function(err) {
+                                showToast('Gagal upload: ' + err.message, 'error');
+                            });
+                        }
+                    } catch (err) {
+                        errors.push(file.name + ' (error)');
+                        processed++;
+                        if (processed === totalFiles) {
+                            if (errors.length > 0) {
+                                showToast('Gagal: ' + errors.join(', '), 'error');
+                            }
+                        }
+                    }
+                };
+
+                reader.onerror = function() {
+                    errors.push(file.name + ' (gagal dibaca)');
+                    processed++;
+                    if (processed === totalFiles && errors.length > 0) {
+                        showToast('Gagal: ' + errors.join(', '), 'error');
+                    }
+                };
+
+                reader.readAsDataURL(file);
+            }
+
+            // Reset input
+            event.target.value = '';
+        }
+
+        function removeFoto(index) {
+            if (!isAdmin) {
+                showToast('Hanya Admin yang bisa menghapus foto.', 'warning');
+                return;
+            }
+
+            var docId = document.getElementById('modalRowIndex').value;
+            if (!docId) return;
+
+            if (!confirm('Hapus foto ini?')) return;
+
+            var currentData = getFotoData(docId);
+            currentData.splice(index, 1);
+
+            db.collection(ORDERS_COL).doc(docId).update({
+                'foto_bukti': JSON.stringify(currentData)
+            }).then(function() {
+                var order = allOrders.find(function(o) { return o._docId === docId; });
+                if (order) order['foto_bukti'] = JSON.stringify(currentData);
+                renderFotoBukti(docId);
+                showToast('Foto dihapus!', 'success');
+                renderAll();
+            }).catch(function(err) {
+                showToast('Gagal: ' + err.message, 'error');
+            });
+        }
+
+        function clearAllFoto() {
+            if (!isAdmin) {
+                showToast('Hanya Admin yang bisa menghapus foto.', 'warning');
+                return;
+            }
+
+            var docId = document.getElementById('modalRowIndex').value;
+            if (!docId) return;
+
+            if (!confirm('Hapus semua foto bukti?')) return;
+
+            db.collection(ORDERS_COL).doc(docId).update({
+                'foto_bukti': '[]'
+            }).then(function() {
+                var order = allOrders.find(function(o) { return o._docId === docId; });
+                if (order) order['foto_bukti'] = '[]';
+                renderFotoBukti(docId);
+                showToast('Semua foto dihapus!', 'success');
+                renderAll();
+            }).catch(function(err) {
+                showToast('Gagal: ' + err.message, 'error');
+            });
+        }
+
+        function openLightbox(imageSrc) {
+            var modal = document.getElementById('lightboxModal');
+            var img = document.getElementById('lightboxImage');
+            img.src = imageSrc;
+            modal.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.remove('active');
+        }
+
         // ===== TRACKING FUNCTIONS =====
         function getTrackingData(docId) {
             var order = allOrders.find(function(o) { return o._docId === docId; });
@@ -3120,7 +3567,6 @@
                 return;
             }
 
-            // Update badge
             var lastStatus = data[data.length - 1].status || '';
             var statusInfo = STATUS_MAP[lastStatus] || null;
             if (statusInfo) {
@@ -3131,7 +3577,6 @@
                 badge.className = 'tracking-badge';
             }
 
-            // Render timeline (reverse order, newest first)
             var html = '';
             var sorted = data.slice().reverse();
             sorted.forEach(function(item, index) {
@@ -3140,7 +3585,6 @@
                 var time = item.time || '';
                 var desc = item.desc || '';
 
-                // Format waktu menjadi tanggal dan jam lengkap
                 var formattedTime = formatFullDateTime(time);
 
                 html += '<div class="tracking-item">';
@@ -3176,7 +3620,6 @@
                     hour12: false
                 };
                 var formatted = d.toLocaleDateString('id-ID', options);
-                // Replace separators for consistency
                 formatted = formatted.replace(/\//g, '/');
                 return formatted;
             } catch (e) {
@@ -3184,6 +3627,221 @@
             }
         }
 
+        // ===== FUNGSI UPDATE STATUS DENGAN AUTO COPY PASTE =====
+        function updateStatusWithTracking(docId, newStatus, descInput) {
+            if (!isAdmin) {
+                showToast('Hanya Admin yang bisa mengubah status.', 'warning');
+                return;
+            }
+
+            var order = allOrders.find(function(o) { return o._docId === docId; });
+            if (!order) return;
+
+            var currentKeterangan = order['Keterangan Pemenuhan'] || '';
+            var currentStatus = order['STATUS'] || 'PENDING';
+
+            var statusTextMap = {
+                'PENDING': 'PENDING\nTUNGGU APPROVED !',
+                'PROSES': 'PROSES\nPROSES PENGECEKAN KOMPONEN',
+                'GOTW': 'GOTW\nBARANG DALAM PERJALANAN',
+                'READY': 'READY\nBARANG SIAP DIAMBIL',
+                'FINISH': 'FINISH\nORDER SELESAI'
+            };
+
+            var statusOrder = ['PENDING', 'PROSES', 'GOTW', 'READY', 'FINISH'];
+            var currentIndex = statusOrder.indexOf(currentStatus);
+            var newIndex = statusOrder.indexOf(newStatus);
+
+            if (currentStatus === newStatus) {
+                showToast('Status sudah ' + newStatus, 'warning');
+                return;
+            }
+
+            if (!statusTextMap[newStatus]) {
+                showToast('Status ' + newStatus + ' tidak valid untuk tracking.', 'error');
+                return;
+            }
+
+            var statusText = statusTextMap[newStatus] || newStatus;
+            var timestamp = new Date().toLocaleString('id-ID', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            var newEntry = '\n━━━━━━━━━━━━━━━━━━━━━\n';
+            newEntry += '📌 ' + statusText + '\n';
+            newEntry += '📅 ' + timestamp + '\n';
+            if (descInput && descInput.trim()) {
+                newEntry += '📝 ' + descInput.trim() + '\n';
+            }
+            newEntry += '━━━━━━━━━━━━━━━━━━━━━';
+
+            var updatedKeterangan = currentKeterangan ? currentKeterangan + newEntry : newEntry;
+
+            var updates = {
+                'STATUS': newStatus,
+                'Keterangan Pemenuhan': updatedKeterangan
+            };
+
+            var today = '';
+            if (newStatus === 'FINISH') {
+                today = new Date().toISOString().split('T')[0];
+                updates['Tgl Order'] = today;
+
+                var trackingData = getTrackingData(docId);
+                var terimaEntry = {
+                    status: 'TERIMA',
+                    desc: 'Barang diterima oleh konsumen',
+                    time: new Date().toISOString()
+                };
+                trackingData.push(terimaEntry);
+                updates['tracking'] = JSON.stringify(trackingData);
+            }
+
+            var sb = document.getElementById('modalSaveBtn');
+            sb.disabled = true;
+            sb.innerHTML = '<div class="spinner"></div>';
+
+            db.collection(ORDERS_COL).doc(docId).update(updates).then(function() {
+                sb.disabled = false;
+                sb.innerHTML = '<i class="fas fa-save"></i> Simpan';
+
+                var statusLabel = statusTextMap[newStatus] || newStatus;
+                showToast('Status diupdate ke ' + statusLabel, 'success');
+
+                if (order) {
+                    order['STATUS'] = newStatus;
+                    order['Keterangan Pemenuhan'] = updatedKeterangan;
+                    if (newStatus === 'FINISH') {
+                        order['Tgl Order'] = today;
+                        order['tracking'] = JSON.stringify(trackingData);
+                    }
+                }
+
+                closeEditModal();
+                renderAll();
+            }).catch(function(er) {
+                sb.disabled = false;
+                sb.innerHTML = '<i class="fas fa-save"></i> Simpan';
+                showToast('Error: ' + er.message, 'error');
+            });
+        }
+
+        // ===== FUNGSI UNTUK MENAMBAHKAN TRACKING KE KETERANGAN =====
+        function addTrackingToKeterangan(docId, status, desc) {
+            if (!isAdmin) {
+                showToast('Hanya Admin yang bisa menambah tracking.', 'warning');
+                return;
+            }
+
+            var order = allOrders.find(function(o) { return o._docId === docId; });
+            if (!order) return;
+
+            var currentKeterangan = order['Keterangan Pemenuhan'] || '';
+
+            var statusTextMap = {
+                'PENDING': 'PENDING\nTUNGGU APPROVED !',
+                'PROSES': 'PROSES\nPROSES PENGECEKAN KOMPONEN',
+                'GOTW': 'GOTW\nBARANG DALAM PERJALANAN',
+                'READY': 'READY\nBARANG SIAP DIAMBIL',
+                'TERIMA': 'TERIMA\nBARANG DITERIMA',
+                'FINISH': 'FINISH\nORDER SELESAI'
+            };
+
+            var statusText = statusTextMap[status] || status;
+            var timestamp = new Date().toLocaleString('id-ID', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            var newEntry = '\n━━━━━━━━━━━━━━━━━━━━━\n';
+            newEntry += '🚚 ' + statusText + '\n';
+            newEntry += '📅 ' + timestamp + '\n';
+            if (desc && desc.trim()) {
+                newEntry += '📝 ' + desc.trim() + '\n';
+            }
+            newEntry += '━━━━━━━━━━━━━━━━━━━━━';
+
+            var updatedKeterangan = currentKeterangan ? currentKeterangan + newEntry : newEntry;
+
+            var updates = {
+                'Keterangan Pemenuhan': updatedKeterangan
+            };
+
+            db.collection(ORDERS_COL).doc(docId).update(updates).then(function() {
+                if (order) {
+                    order['Keterangan Pemenuhan'] = updatedKeterangan;
+                }
+                renderAll();
+            }).catch(function(er) {
+                showToast('Gagal update keterangan: ' + er.message, 'error');
+            });
+        }
+
+        // ===== FUNGSI RENDER KETERANGAN DENGAN FORMAT =====
+        function renderKeteranganWithHistory(keterangan) {
+            if (!keterangan) return '-';
+
+            var parts = keterangan.split('━━━━━━━━━━━━━━━━━━━━━');
+            if (parts.length <= 1) {
+                return escapeHtml(keterangan);
+            }
+
+            var html = '<div class="keterangan-cell" style="white-space:normal; max-width:250px; min-width:150px;">';
+            parts.forEach(function(part, index) {
+                if (part.trim()) {
+                    var lines = part.trim().split('\n');
+                    var isEven = index % 2 === 0;
+
+                    html += '<div class="keterangan-entry" style="background:' + (isEven ? 'var(--bg-input)' :
+                        'var(--bg-card)') + '; padding:4px 6px; margin:2px 0; border-radius:4px; border-left: 2px solid var(--accent);">';
+                    lines.forEach(function(line) {
+                        if (line.startsWith('📌') || line.startsWith('🚚')) {
+                            html += '<div class="status-text" style="color:var(--accent); font-weight:700; font-size:0.7rem;">' +
+                                escapeHtml(line) + '</div>';
+                        } else if (line.startsWith('📅')) {
+                            html += '<div class="timestamp" style="color:var(--text-muted); font-size:0.6rem;">' +
+                                escapeHtml(line) + '</div>';
+                        } else if (line.startsWith('📝')) {
+                            html += '<div class="desc-text" style="color:var(--text-secondary); font-style:italic; font-size:0.65rem;">' +
+                                escapeHtml(line) + '</div>';
+                        } else if (line.trim()) {
+                            html += '<div style="font-size:0.65rem;">' + escapeHtml(line) + '</div>';
+                        }
+                    });
+                    html += '</div>';
+                }
+            });
+            html += '</div>';
+            return html;
+        }
+
+        // ===== FUNGSI RENDER FOTO DI TABLE =====
+        function renderFotoTable(docId) {
+            var data = getFotoData(docId);
+            if (data.length === 0) return '-';
+
+            var html = '<div style="display:flex;gap:4px;flex-wrap:wrap;">';
+            var showCount = Math.min(data.length, 3);
+            for (var i = 0; i < showCount; i++) {
+                html += '<img src="' + data[i] + '" style="width:30px;height:30px;border-radius:4px;object-fit:cover;cursor:pointer;border:1px solid var(--border);" onclick="openLightbox(\'' +
+                    data[i] + '\')" title="Klik untuk lihat" />';
+            }
+            if (data.length > 3) {
+                html += '<span style="font-size:0.6rem;color:var(--text-muted);padding:4px;">+' + (data.length - 3) +
+                    '</span>';
+            }
+            html += '</div>';
+            return html;
+        }
+
+        // ===== FUNGSI ADD TRACKING UPDATE =====
         function addTrackingUpdate() {
             if (!isAdmin) {
                 showToast('Hanya Admin yang bisa menambah tracking.', 'warning');
@@ -3207,8 +3865,6 @@
             if (!order) return;
 
             var currentData = getTrackingData(docId);
-
-            // Check if last status is same (prevent duplicate same status)
             if (currentData.length > 0 && currentData[currentData.length - 1].status === status) {
                 showToast('Status ' + status + ' sudah terakhir. Gunakan status lain.', 'warning');
                 return;
@@ -3219,19 +3875,19 @@
                 desc: desc || '',
                 time: new Date().toISOString()
             };
-
             currentData.push(newEntry);
 
             db.collection(ORDERS_COL).doc(docId).update({
                 'tracking': JSON.stringify(currentData)
             }).then(function() {
+                addTrackingToKeterangan(docId, status, desc);
+
                 showToast('Tracking ' + status + ' ditambahkan!', 'success');
                 descInput.value = '';
                 renderTracking(docId);
-                // Update order in memory
                 if (order) order['tracking'] = JSON.stringify(currentData);
-                // Also update status if needed
-                if (status !== 'TERIMA') {
+
+                if (status !== 'TERIMA' && status !== 'FINISH') {
                     document.getElementById('modalStatus').value = status;
                 }
                 renderAll();
@@ -3240,6 +3896,7 @@
             });
         }
 
+        // ===== FUNGSI REMOVE TRACKING UPDATE =====
         function removeTrackingUpdate(index) {
             if (!isAdmin) {
                 showToast('Hanya Admin yang bisa menghapus tracking.', 'warning');
@@ -3251,10 +3908,26 @@
             var currentData = getTrackingData(docId);
             if (index >= currentData.length) return;
 
-            // Index is from reversed array, find original index
             var originalIndex = currentData.length - 1 - index;
 
             if (!confirm('Hapus update tracking ini?')) return;
+
+            var order = allOrders.find(function(o) { return o._docId === docId; });
+            if (order) {
+                var currentKeterangan = order['Keterangan Pemenuhan'] || '';
+                var parts = currentKeterangan.split('━━━━━━━━━━━━━━━━━━━━━');
+                if (parts.length > 1) {
+                    parts.pop();
+                    var updatedKeterangan = parts.join('━━━━━━━━━━━━━━━━━━━━━').trim();
+                    if (updatedKeterangan.endsWith('\n')) {
+                        updatedKeterangan = updatedKeterangan.slice(0, -1);
+                    }
+                    db.collection(ORDERS_COL).doc(docId).update({
+                        'Keterangan Pemenuhan': updatedKeterangan
+                    }).catch(function() {});
+                    order['Keterangan Pemenuhan'] = updatedKeterangan;
+                }
+            }
 
             currentData.splice(originalIndex, 1);
 
@@ -3263,7 +3936,6 @@
             }).then(function() {
                 showToast('Tracking dihapus!', 'success');
                 renderTracking(docId);
-                var order = allOrders.find(function(o) { return o._docId === docId; });
                 if (order) order['tracking'] = JSON.stringify(currentData);
                 renderAll();
             }).catch(function(err) {
@@ -3650,9 +4322,6 @@
             }
             if (parseInt(d['QTY']) < 1) { showToast('QTY harus minimal 1!', 'error'); return; }
 
-            var tglTerima = '';
-            var jumlah = '';
-
             var sb = document.getElementById('submitBtn'),
                 fl2 = document.getElementById('formLoading');
             sb.disabled = true;
@@ -3677,11 +4346,12 @@
                     'NO. HP': d['NO. HP'],
                     'Tgl Order': '',
                     'No. Order': orderNo,
-                    'TGL TERIMA PART': tglTerima,
-                    'JUMLAH': jumlah,
+                    'TGL TERIMA PART': '',
+                    'JUMLAH': '',
                     'ORDER KE PABRIK': d['ORDER KE PABRIK'] || '',
-                    'Keterangan Pemenuhan': '',
+                    'Keterangan Pemenuhan': 'PENDING\nTUNGGU APPROVED !',
                     'tracking': '[]',
+                    'foto_bukti': '[]',
                     'createdAt': firebase.firestore.FieldValue.serverTimestamp(),
                     'createdBy': user ? user.email : '',
                     'createdByName': user ? (user.displayName || user.email.split('@')[0]) : ''
@@ -3911,12 +4581,15 @@
                     op = o['ORDER KE PABRIK'] || '',
                     k = o['Keterangan Pemenuhan'] || '',
                     da = 'onclick="openEditModal(\'' + o._docId + '\')"',
-                    teknisi = o['TEKNISI'] || '';
+                    teknisi = o['TEKNISI'] || '',
+                    docId = o._docId;
 
                 var isFiltered = filterTeknisiAktif && teknisi.toUpperCase() === filterTeknisiAktif.toUpperCase();
                 var teknisiClass = 'teknisi-cell' + (isFiltered ? ' filtered' : '');
 
                 var jmlDisplay = jml ? escapeHtml(jml) + ' hari' : '-';
+                var keteranganHtml = renderKeteranganWithHistory(k);
+                var fotoHtml = renderFotoTable(docId);
 
                 h += '<tr class="' + (isNew ? 'new-row' : '') + '">' +
                     '<td>' + (startIdx + i + 1) + '</td>' +
@@ -3945,7 +4618,9 @@
                     '<td class="editable-cell" ondblclick="editOrderPabrik(\'' + o._docId +
                     '\', this)" title="Double‑klik untuk edit (Admin only)" style="cursor:text;">' +
                     escapeHtml(op || '-') + '</td>' +
-                    '<td class="editable-cell" ' + da + '>' + escapeHtml(k || '-') + '</td>' +
+                    '<td class="editable-cell" ' + da + ' style="white-space:normal;max-width:250px;min-width:150px;">' +
+                    keteranganHtml + '</td>' +
+                    '<td style="white-space:normal;max-width:120px;min-width:80px;">' + fotoHtml + '</td>' +
                     '<td><div class="action-btns">' +
                     '<button class="action-btn" ' + da + '><i class="fas fa-pen"></i></button>' +
                     '<button class="action-btn whatsapp" onclick="sendWATeknisi(\'' + o._docId +
@@ -4032,12 +4707,15 @@
                     jml = o['JUMLAH'] || '',
                     op = o['ORDER KE PABRIK'] || '',
                     k = o['Keterangan Pemenuhan'] || '',
-                    teknisi = o['TEKNISI'] || '';
+                    teknisi = o['TEKNISI'] || '',
+                    docId = o._docId;
 
                 var isFiltered = filterTeknisiRiwayat && teknisi.toUpperCase() === filterTeknisiRiwayat.toUpperCase();
                 var teknisiClass = 'teknisi-cell' + (isFiltered ? ' filtered' : '');
 
                 var jmlDisplay = jml ? escapeHtml(jml) + ' hari' : '-';
+                var keteranganHtml = renderKeteranganWithHistory(k);
+                var fotoHtml = renderFotoTable(docId);
 
                 h += '<tr>' +
                     '<td>' + (startIdx + i + 1) + '</td>' +
@@ -4071,9 +4749,10 @@
                         '') +
                     ' style="' + (canEdit ? 'cursor:text;' : '') + '">' +
                     escapeHtml(op || '-') + '</td>' +
-                    '<td class="' + cellClass + '" ' + editAction + o._docId + editActionClose + '>' + escapeHtml(k ||
-                        '-') +
-                    '</td>' +
+                    '<td class="' + cellClass + '" ' + editAction + o._docId + editActionClose +
+                    ' style="white-space:normal;max-width:250px;min-width:150px;">' +
+                    keteranganHtml + '</td>' +
+                    '<td style="white-space:normal;max-width:120px;min-width:80px;">' + fotoHtml + '</td>' +
                     '<td><div class="action-btns">' +
                     '<button class="action-btn' + btnEditClass + '" ' + editAction + o._docId +
                     editActionClose + btnEditTitle + '><i class="fas fa-pen"></i></button>' +
@@ -4158,16 +4837,21 @@
                 jumlahEl.readOnly = true;
                 orderPabrikEl.disabled = false;
                 keteranganEl.disabled = false;
+
                 // Render tracking
                 renderTracking(docId);
-                // Reset tracking form
                 document.getElementById('trackingDescInput').value = '';
-                // Show tracking add form
                 document.querySelector('.tracking-add-form').style.display = 'flex';
-                // Show remove buttons
                 document.querySelectorAll('.tracking-remove').forEach(function(el) {
                     el.style.display = 'block';
                 });
+
+                // Render foto bukti
+                renderFotoBukti(docId);
+                document.getElementById('fotoUpload').disabled = false;
+                document.getElementById('clearFotoBtn').style.display = currentFotoData.length > 0 ? 'inline-flex' :
+                    'none';
+
             } else {
                 adminFields.style.display = 'block';
                 userMsg.style.display = 'block';
@@ -4176,12 +4860,19 @@
                 jumlahEl.readOnly = true;
                 orderPabrikEl.disabled = true;
                 keteranganEl.disabled = true;
+
                 // Show tracking as read-only for users
                 renderTracking(docId);
-                // Hide add form for users
                 document.querySelector('.tracking-add-form').style.display = 'none';
-                // Hide remove buttons for users
                 document.querySelectorAll('.tracking-remove').forEach(function(el) {
+                    el.style.display = 'none';
+                });
+
+                // Show foto as read-only for users
+                renderFotoBukti(docId);
+                document.getElementById('fotoUpload').disabled = true;
+                document.getElementById('clearFotoBtn').style.display = 'none';
+                document.querySelectorAll('.foto-bukti-remove').forEach(function(el) {
                     el.style.display = 'none';
                 });
             }
@@ -4189,54 +4880,13 @@
             document.getElementById('editModal').classList.add('active');
         }
 
+        // ===== SUBMIT UPDATE =====
         function submitUpdate() {
             var docId = document.getElementById('modalRowIndex').value;
             var status = document.getElementById('modalStatus').value;
+            var descInput = document.getElementById('trackingDescInput');
 
-            var updates = {
-                'STATUS': status
-            };
-
-            if (isAdmin) {
-                var tglTerima = document.getElementById('modalTglTerimaPart').value;
-                var order = allOrders.find(function(o) { return o._docId === docId; });
-                var tglPengajuan = order ? order['TGL PENGAJUAN ORD'] : '';
-
-                var jumlah = document.getElementById('modalJumlah').value;
-                if (tglPengajuan && tglTerima) {
-                    var d1 = new Date(tglPengajuan);
-                    var d2 = new Date(tglTerima);
-                    var diffTime = Math.abs(d2 - d1);
-                    var diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                    jumlah = String(diffDays);
-                }
-
-                updates['Tgl Order'] = document.getElementById('modalTglOrder').value;
-                updates['TGL TERIMA PART'] = tglTerima;
-                updates['JUMLAH'] = jumlah;
-                updates['ORDER KE PABRIK'] = document.getElementById('modalOrderPabrik').value;
-                updates['Keterangan Pemenuhan'] = document.getElementById('modalKeterangan').value;
-            }
-
-            var sb = document.getElementById('modalSaveBtn');
-            sb.disabled = true;
-            sb.innerHTML = '<div class="spinner"></div>';
-
-            db.collection(ORDERS_COL).doc(docId).update(updates).then(function() {
-                sb.disabled = false;
-                sb.innerHTML = '<i class="fas fa-save"></i> Simpan';
-                var newStatus = updates['STATUS'].toUpperCase();
-                if (newStatus === 'FINISH') {
-                    showToast('Order selesai! Dipindahkan ke Riwayat.', 'success');
-                } else {
-                    showToast('Berhasil diupdate!', 'success');
-                }
-                closeEditModal();
-            }).catch(function(er) {
-                sb.disabled = false;
-                sb.innerHTML = '<i class="fas fa-save"></i> Simpan';
-                showToast('Error: ' + er.message, 'error');
-            });
+            updateStatusWithTracking(docId, status, descInput ? descInput.value : '');
         }
 
         // ===== DELETE =====
@@ -4365,19 +5015,24 @@
                 closeEditModal();
                 closeDeleteModal();
                 closeUserDD();
+                closeLightbox();
                 var so = document.getElementById('successOverlay');
                 if (so.classList.contains('active')) so.classList.remove('active');
             }
         });
         document.getElementById('inputModal').addEventListener('click', function(e) { if (e.target === this) closeInputModal(); });
         document.getElementById('editModal').addEventListener('click', function(e) { if (e.target === this) closeEditModal(); });
+        document.getElementById('lightboxModal').addEventListener('click', function(e) {
+            if (e.target === this) closeLightbox();
+        });
 
-        console.log('✅ Aplikasi siap - Pagination 10 data per halaman!');
-        console.log('📱 WhatsApp notifications ready. Update TEKNISI_LIST with real phone numbers.');
-        console.log('🆕 Status GOTW (Goods on The Way) telah ditambahkan!');
-        console.log('📦 Tracking pengiriman dengan 4 status: PENDING, PROSES, GOTW, TERIMA');
-        console.log('🕐 Format waktu tracking: DD/MM/YYYY HH:MM (tanggal dan jam lengkap)');
-        console.log('📱 Tracking menu sudah responsif di layar HP!');
+        console.log('✅ Aplikasi siap - Auto Copy Paste Status ke Keterangan!');
+        console.log('📋 Format: 📌 STATUS\\n📅 Tanggal/Jam\\n📝 Deskripsi');
+        console.log('🔄 Setiap update status akan menambah entri baru di keterangan');
+        console.log('📱 Tracking menu responsif di layar HP');
+        console.log('🔒 Status tidak bisa mundur (kecuali FINISH)');
+        console.log('📸 Fitur upload foto bukti terima (disimpan sebagai base64)');
+        console.log('🖼️ Klik foto untuk melihat dalam lightbox');
     </script>
 </body>
 </html>
