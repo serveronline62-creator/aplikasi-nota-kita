@@ -14,8 +14,10 @@
     </script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
     </script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js">
+    </script>
     <style>
-        /* ===== CSS LENGKAP ===== */
+        /* ===== CSS LENGKAP (dengan tambahan Service Info) ===== */
         :root,
         [data-theme="dark"] {
             --bg-primary: #0b1120;
@@ -711,6 +713,7 @@
             padding: 5px;
             margin-bottom: 1.5rem;
             width: fit-content;
+            flex-wrap: wrap;
         }
         .main-tab {
             display: flex;
@@ -756,6 +759,250 @@
         }
         .tab-panel.active {
             display: block;
+        }
+
+        /* ===== SERVICE INFO STYLES ===== */
+        .service-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        .service-info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            transition: all 0.3s ease;
+        }
+        .service-info-card:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-glow);
+        }
+        .service-info-card h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .service-info-card h4 i {
+            color: var(--accent);
+        }
+        .file-upload-area {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        .file-upload-area:hover,
+        .file-upload-area.dragover {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+        }
+        .file-upload-area i {
+            font-size: 2rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        .file-upload-area p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .file-upload-area input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .file-list {
+            margin-top: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 10px;
+            background: var(--bg-input);
+            border-radius: var(--radius);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+        .file-item .file-name {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .file-item .file-name i {
+            color: var(--accent);
+        }
+        .file-item .file-actions {
+            display: flex;
+            gap: 6px;
+        }
+        .file-item .file-actions button {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 4px;
+            transition: all 0.2s;
+            font-size: 0.7rem;
+        }
+        .file-item .file-actions button:hover {
+            background: var(--accent-dim);
+            color: var(--accent);
+        }
+        .file-item .file-actions button.delete:hover {
+            color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+        .chat-box {
+            background: var(--bg-input);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            padding: 0.75rem;
+            max-height: 250px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .chat-box::-webkit-scrollbar {
+            width: 3px;
+        }
+        .chat-box::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 2px;
+        }
+        .chat-msg {
+            padding: 8px 12px;
+            border-radius: var(--radius);
+            font-size: 0.8rem;
+            max-width: 85%;
+            word-break: break-word;
+            animation: afFade 0.3s ease-out;
+        }
+        .chat-msg.own {
+            background: var(--accent);
+            color: #0b1120;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        [data-theme="light"] .chat-msg.own {
+            color: #fff;
+        }
+        .chat-msg.other {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        .chat-msg .msg-meta {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .chat-msg.own .msg-meta {
+            color: rgba(0, 0, 0, 0.5);
+        }
+        [data-theme="light"] .chat-msg.own .msg-meta {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .chat-input-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 0.5rem;
+        }
+        .chat-input-row input {
+            flex: 1;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .chat-input-row input:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 2px var(--accent-dim);
+        }
+        .chat-input-row button {
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            border: none;
+            background: var(--accent);
+            color: #0b1120;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        [data-theme="light"] .chat-input-row button {
+            color: #fff;
+        }
+        .chat-input-row button:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 16px rgba(0, 212, 170, 0.3);
+        }
+        .service-info-empty {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-style: italic;
+            text-align: center;
+            padding: 1rem 0;
+        }
+        @media (max-width: 768px) {
+            .service-info-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .main-tabs {
+                width: 100%;
+            }
+            .main-tab {
+                flex: 1;
+                justify-content: center;
+                padding: 8px 12px;
+                font-size: 0.75rem;
+            }
+            .file-upload-area {
+                padding: 1rem;
+            }
+            .chat-box {
+                max-height: 180px;
+            }
+            .chat-msg {
+                max-width: 95%;
+                font-size: 0.75rem;
+            }
+            .chat-input-row input {
+                font-size: 0.75rem;
+                padding: 6px 10px;
+            }
+            .chat-input-row button {
+                font-size: 0.75rem;
+                padding: 6px 12px;
+            }
         }
 
         /* ===== STATS ===== */
@@ -1427,7 +1674,7 @@
             border-color: #25D366;
         }
 
-        /* ===== TRACKING STYLES - RESPONSIVE ===== */
+        /* ===== TRACKING STYLES ===== */
         .tracking-container {
             background: var(--bg-input);
             border-radius: var(--radius);
@@ -2118,8 +2365,8 @@
             .main-tab {
                 flex: 1;
                 justify-content: center;
-                padding: 10px 12px;
-                font-size: 0.78rem;
+                padding: 8px 12px;
+                font-size: 0.75rem;
             }
             .filter-teknisi-bar {
                 gap: 4px;
@@ -2157,7 +2404,6 @@
                 text-align: left;
                 font-size: 0.55rem;
             }
-            /* Tracking Responsive */
             .tracking-item {
                 flex-wrap: wrap;
                 gap: 6px;
@@ -2211,6 +2457,10 @@
             .tracking-timeline {
                 max-height: 200px;
             }
+            .service-info-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
         }
 
         @media (max-width: 480px) {
@@ -2257,6 +2507,31 @@
             }
             .tracking-title {
                 font-size: 0.65rem;
+            }
+            .file-upload-area {
+                padding: 0.75rem;
+            }
+            .file-upload-area i {
+                font-size: 1.5rem;
+            }
+            .file-item {
+                font-size: 0.65rem;
+                padding: 4px 8px;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+            .chat-msg {
+                font-size: 0.7rem;
+                padding: 6px 10px;
+                max-width: 98%;
+            }
+            .chat-input-row input {
+                font-size: 0.7rem;
+                padding: 5px 8px;
+            }
+            .chat-input-row button {
+                font-size: 0.7rem;
+                padding: 5px 10px;
             }
         }
     </style>
@@ -2338,6 +2613,7 @@
             <div class="main-tabs">
                 <button class="main-tab active" onclick="switchMainTab('aktif', this)"><i class="fas fa-tasks"></i> Order Aktif <span class="tab-count" id="tabCountAktif">0</span></button>
                 <button class="main-tab" onclick="switchMainTab('riwayat', this)"><i class="fas fa-history"></i> Riwayat Order <span class="tab-count" id="tabCountRiwayat">0</span></button>
+                <button class="main-tab" onclick="switchMainTab('serviceinfo', this)"><i class="fas fa-headset"></i> Service Informasi <span class="tab-count" id="tabCountService">0</span></button>
             </div>
 
             <!-- ===== TAB AKTIF ===== -->
@@ -2485,6 +2761,54 @@
                     <div class="table-footer" id="riwayatFooter" style="display:none;"><span>Menampilkan <strong class="row-count" id="riwayatCount">0</strong> riwayat order</span><span style="display:flex;align-items:center;gap:6px;"><span class="sync-dot" style="width:6px;height:6px;"></span> Copyright © 2026, GBS</span></div>
                 </div>
             </div>
+
+            <!-- ===== TAB SERVICE INFORMASI ===== -->
+            <div class="tab-panel" id="panelServiceinfo">
+                <div class="stats-row">
+                    <div class="stat-card"><div class="stat-icon total"><i class="fas fa-file-alt"></i></div><div><div class="stat-value" id="statServiceTotal">0</div><div class="stat-label">Total File</div></div></div>
+                    <div class="stat-card"><div class="stat-icon proses"><i class="fas fa-comments"></i></div><div><div class="stat-value" id="statChatTotal">0</div><div class="stat-label">Total Chat</div></div></div>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-toolbar">
+                        <h2><i class="fas fa-headset" style="color:var(--info);"></i> Service Informasi</h2>
+                        <div class="toolbar-right">
+                            <button class="btn btn-download btn-sm" onclick="downloadServiceInfo()"><i class="fas fa-file-excel"></i> Download</button>
+                            <button class="btn btn-primary btn-sm" onclick="clearAllServiceInfo()"><i class="fas fa-trash"></i> Hapus Semua</button>
+                        </div>
+                    </div>
+                    <div style="padding: 0 1.5rem 1rem 1.5rem;">
+                        <div class="service-info-grid">
+                            <!-- Kolom File Upload -->
+                            <div class="service-info-card">
+                                <h4><i class="fas fa-upload"></i> Upload File (JPEG/PDF)</h4>
+                                <div class="file-upload-area" id="fileDropArea">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Klik atau drag & drop file</p>
+                                    <p style="font-size:0.65rem;color:var(--text-muted);">Maks 5MB, format JPEG/PDF</p>
+                                    <input type="file" id="fileInput" accept=".jpg,.jpeg,.pdf" multiple onchange="handleFileUpload(event)" />
+                                </div>
+                                <div class="file-list" id="fileList">
+                                    <div class="service-info-empty">Belum ada file</div>
+                                </div>
+                            </div>
+
+                            <!-- Kolom Chat -->
+                            <div class="service-info-card">
+                                <h4><i class="fas fa-comments"></i> Chat Service</h4>
+                                <div class="chat-box" id="chatBox">
+                                    <div class="service-info-empty">Belum ada pesan</div>
+                                </div>
+                                <div class="chat-input-row">
+                                    <input type="text" id="chatInput" placeholder="Tulis pesan..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
+                                    <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i> Kirim</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-footer"><span>Service Informasi &mdash; menyimpan file & chat</span><span style="display:flex;align-items:center;gap:6px;"><span class="sync-dot" style="width:6px;height:6px;"></span> Copyright © 2026, GBS</span></div>
+                </div>
+            </div>
         </main>
     </div>
 
@@ -2626,7 +2950,9 @@
         firebase.initializeApp(firebaseConfig);
         var db = firebase.firestore(),
             auth = firebase.auth(),
-            ORDERS_COL = 'orders';
+            storage = firebase.storage(),
+            ORDERS_COL = 'orders',
+            SERVICE_COL = 'serviceInfo';
 
         var ADMIN_EMAIL = 'admin@app.local';
         var isAdmin = false;
@@ -2719,6 +3045,11 @@
             isFirstLoad = true,
             realtimeUnsubscribe = null,
             currentMainTab = 'aktif';
+
+        // ===== SERVICE INFO STATE =====
+        var serviceFiles = [],
+            serviceChats = [],
+            serviceUnsubscribe = null;
 
         function getAktifOrders() {
             return allOrders.filter(function(o) { return (o['STATUS'] || '').toUpperCase() !== 'FINISH'; });
@@ -3120,7 +3451,6 @@
                 return;
             }
 
-            // Update badge
             var lastStatus = data[data.length - 1].status || '';
             var statusInfo = STATUS_MAP[lastStatus] || null;
             if (statusInfo) {
@@ -3131,7 +3461,6 @@
                 badge.className = 'tracking-badge';
             }
 
-            // Render timeline (reverse order, newest first)
             var html = '';
             var sorted = data.slice().reverse();
             sorted.forEach(function(item, index) {
@@ -3140,7 +3469,6 @@
                 var time = item.time || '';
                 var desc = item.desc || '';
 
-                // Format waktu menjadi tanggal dan jam lengkap
                 var formattedTime = formatFullDateTime(time);
 
                 html += '<div class="tracking-item">';
@@ -3160,7 +3488,6 @@
             timeline.innerHTML = html;
         }
 
-        // ===== FORMAT WAKTU MENJADI TANGGAL DAN JAM LENGKAP =====
         function formatFullDateTime(timeStr) {
             if (!timeStr) return '-';
             try {
@@ -3176,7 +3503,6 @@
                     hour12: false
                 };
                 var formatted = d.toLocaleDateString('id-ID', options);
-                // Replace separators for consistency
                 formatted = formatted.replace(/\//g, '/');
                 return formatted;
             } catch (e) {
@@ -3208,7 +3534,6 @@
 
             var currentData = getTrackingData(docId);
 
-            // Check if last status is same (prevent duplicate same status)
             if (currentData.length > 0 && currentData[currentData.length - 1].status === status) {
                 showToast('Status ' + status + ' sudah terakhir. Gunakan status lain.', 'warning');
                 return;
@@ -3228,9 +3553,7 @@
                 showToast('Tracking ' + status + ' ditambahkan!', 'success');
                 descInput.value = '';
                 renderTracking(docId);
-                // Update order in memory
                 if (order) order['tracking'] = JSON.stringify(currentData);
-                // Also update status if needed
                 if (status !== 'TERIMA') {
                     document.getElementById('modalStatus').value = status;
                 }
@@ -3251,7 +3574,6 @@
             var currentData = getTrackingData(docId);
             if (index >= currentData.length) return;
 
-            // Index is from reversed array, find original index
             var originalIndex = currentData.length - 1 - index;
 
             if (!confirm('Hapus update tracking ini?')) return;
@@ -3268,6 +3590,282 @@
                 renderAll();
             }).catch(function(err) {
                 showToast('Gagal: ' + err.message, 'error');
+            });
+        }
+
+        // ===== SERVICE INFO FUNCTIONS =====
+        function loadServiceInfo() {
+            if (serviceUnsubscribe) {
+                serviceUnsubscribe();
+                serviceUnsubscribe = null;
+            }
+
+            serviceUnsubscribe = db.collection(SERVICE_COL).orderBy('timestamp', 'desc').onSnapshot(function(snap) {
+                var files = [];
+                var chats = [];
+
+                snap.forEach(function(doc) {
+                    var data = doc.data();
+                    data._docId = doc.id;
+                    if (data.type === 'file') {
+                        files.push(data);
+                    } else if (data.type === 'chat') {
+                        chats.push(data);
+                    }
+                });
+
+                serviceFiles = files;
+                serviceChats = chats;
+                renderServiceInfo();
+                updateServiceStats();
+            }, function(err) {
+                console.error('ServiceInfo error:', err);
+                showToast('Error load service info: ' + err.message, 'error');
+            });
+        }
+
+        function renderServiceInfo() {
+            // Render files
+            var fileList = document.getElementById('fileList');
+            if (serviceFiles.length === 0) {
+                fileList.innerHTML = '<div class="service-info-empty">Belum ada file</div>';
+            } else {
+                var html = '';
+                serviceFiles.forEach(function(file) {
+                    var isImage = file.fileType && file.fileType.startsWith('image/');
+                    var icon = isImage ? 'fa-file-image' : 'fa-file-pdf';
+                    var size = file.fileSize ? (file.fileSize / 1024).toFixed(1) + ' KB' : '';
+                    html += '<div class="file-item">';
+                    html += '<span class="file-name"><i class="fas ' + icon + '"></i> ' + escapeHtml(file.fileName) +
+                        ' <span style="font-size:0.6rem;color:var(--text-muted);">' + size + '</span></span>';
+                    html += '<div class="file-actions">';
+                    html += '<button onclick="downloadServiceFile(\'' + file._docId + '\')" title="Download"><i class="fas fa-download"></i></button>';
+                    html += '<button class="delete" onclick="deleteServiceFile(\'' + file._docId +
+                        '\')" title="Hapus"><i class="fas fa-trash"></i></button>';
+                    html += '</div>';
+                    html += '</div>';
+                });
+                fileList.innerHTML = html;
+            }
+
+            // Render chats
+            var chatBox = document.getElementById('chatBox');
+            if (serviceChats.length === 0) {
+                chatBox.innerHTML = '<div class="service-info-empty">Belum ada pesan</div>';
+            } else {
+                var chatHtml = '';
+                var currentUser = auth.currentUser;
+                var userEmail = currentUser ? currentUser.email : '';
+                serviceChats.forEach(function(chat) {
+                    var isOwn = chat.email === userEmail;
+                    var time = chat.timestamp ? formatFullDateTime(chat.timestamp) : '';
+                    chatHtml += '<div class="chat-msg ' + (isOwn ? 'own' : 'other') + '">';
+                    chatHtml += '<div>' + escapeHtml(chat.message) + '</div>';
+                    chatHtml += '<div class="msg-meta">';
+                    chatHtml += '<span>' + escapeHtml(chat.name || chat.email) + '</span>';
+                    if (time) chatHtml += ' <span>• ' + time + '</span>';
+                    chatHtml += '</div>';
+                    chatHtml += '</div>';
+                });
+                chatBox.innerHTML = chatHtml;
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        }
+
+        function updateServiceStats() {
+            document.getElementById('statServiceTotal').textContent = serviceFiles.length;
+            document.getElementById('statChatTotal').textContent = serviceChats.length;
+            document.getElementById('tabCountService').textContent = serviceFiles.length + serviceChats.length;
+        }
+
+        function handleFileUpload(event) {
+            var files = event.target.files;
+            if (files.length === 0) return;
+
+            var allowedTypes = ['image/jpeg', 'image/jpg', 'application/pdf'];
+            var maxSize = 5 * 1024 * 1024; // 5MB
+
+            for (var i = 0; i < files.length; i++) {
+                var file = files[i];
+                if (!allowedTypes.includes(file.type)) {
+                    showToast('File ' + file.name + ' harus JPEG atau PDF.', 'error');
+                    continue;
+                }
+                if (file.size > maxSize) {
+                    showToast('File ' + file.name + ' melebihi 5MB.', 'error');
+                    continue;
+                }
+                uploadServiceFile(file);
+            }
+            event.target.value = '';
+        }
+
+        function uploadServiceFile(file) {
+            var user = auth.currentUser;
+            var fileName = file.name;
+            var fileType = file.type;
+            var fileSize = file.size;
+
+            var storageRef = storage.ref('service_files/' + Date.now() + '_' + fileName);
+
+            var uploadTask = storageRef.put(file);
+
+            uploadTask.on('state_changed',
+                function(snapshot) {
+                    // Progress
+                },
+                function(error) {
+                    showToast('Upload gagal: ' + error.message, 'error');
+                },
+                function() {
+                    uploadTask.snapshot.ref.getDownloadURL().then(function(downloadURL) {
+                        db.collection(SERVICE_COL).add({
+                            type: 'file',
+                            fileName: fileName,
+                            fileType: fileType,
+                            fileSize: fileSize,
+                            fileUrl: downloadURL,
+                            email: user ? user.email : '',
+                            name: user ? (user.displayName || user.email.split('@')[0]) : '',
+                            timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                        }).then(function() {
+                            showToast('File ' + fileName + ' berhasil diupload!', 'success');
+                        }).catch(function(err) {
+                            showToast('Gagal simpan metadata: ' + err.message, 'error');
+                        });
+                    });
+                }
+            );
+        }
+
+        function downloadServiceFile(docId) {
+            var file = serviceFiles.find(function(f) { return f._docId === docId; });
+            if (!file) {
+                showToast('File tidak ditemukan.', 'error');
+                return;
+            }
+
+            window.open(file.fileUrl, '_blank');
+        }
+
+        function deleteServiceFile(docId) {
+            if (!isAdmin) {
+                showToast('Hanya Admin yang bisa menghapus file.', 'warning');
+                return;
+            }
+
+            var file = serviceFiles.find(function(f) { return f._docId === docId; });
+            if (!file) {
+                showToast('File tidak ditemukan.', 'error');
+                return;
+            }
+
+            if (!confirm('Hapus file ' + file.fileName + '?')) return;
+
+            // Delete from storage
+            var fileRef = storage.refFromURL(file.fileUrl);
+            fileRef.delete().then(function() {
+                // Delete from Firestore
+                return db.collection(SERVICE_COL).doc(docId).delete();
+            }).then(function() {
+                showToast('File dihapus!', 'success');
+            }).catch(function(err) {
+                showToast('Gagal hapus: ' + err.message, 'error');
+            });
+        }
+
+        function sendChatMessage() {
+            var input = document.getElementById('chatInput');
+            var message = input.value.trim();
+            if (!message) return;
+
+            var user = auth.currentUser;
+            if (!user) {
+                showToast('Anda harus login.', 'warning');
+                return;
+            }
+
+            db.collection(SERVICE_COL).add({
+                type: 'chat',
+                message: message,
+                email: user.email,
+                name: user.displayName || user.email.split('@')[0],
+                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(function() {
+                input.value = '';
+                showToast('Pesan terkirim!', 'success');
+            }).catch(function(err) {
+                showToast('Gagal kirim: ' + err.message, 'error');
+            });
+        }
+
+        function downloadServiceInfo() {
+            if (serviceFiles.length === 0 && serviceChats.length === 0) {
+                showToast('Tidak ada data service info.', 'error');
+                return;
+            }
+
+            var fileData = serviceFiles.map(function(f, i) {
+                return {
+                    'No': i + 1,
+                    'Tipe': 'File',
+                    'Nama': f.fileName,
+                    'Ukuran': f.fileSize ? (f.fileSize / 1024).toFixed(1) + ' KB' : '',
+                    'Tipe File': f.fileType,
+                    'Upload Oleh': f.name || f.email,
+                    'Waktu': f.timestamp ? formatFullDateTime(f.timestamp) : ''
+                };
+            });
+
+            var chatData = serviceChats.map(function(c, i) {
+                return {
+                    'No': i + 1,
+                    'Tipe': 'Chat',
+                    'Nama': c.name || c.email,
+                    'Pesan': c.message,
+                    'Waktu': c.timestamp ? formatFullDateTime(c.timestamp) : ''
+                };
+            });
+
+            var allData = fileData.concat(chatData);
+            var ws = XLSX.utils.json_to_sheet(allData);
+            var wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Service Info');
+
+            var t = new Date(),
+                ds = t.getFullYear() + '' + String(t.getMonth() + 1).padStart(2, '0') + String(t.getDate())
+                .padStart(2, '0');
+            XLSX.writeFile(wb, 'Service_Info_' + ds + '.xlsx');
+            showToast('Service Info berhasil didownload!', 'success');
+        }
+
+        function clearAllServiceInfo() {
+            if (!isAdmin) {
+                showToast('Hanya Admin yang bisa menghapus semua.', 'warning');
+                return;
+            }
+
+            if (!confirm('Hapus semua file dan chat? Tindakan ini tidak bisa dibatalkan!')) return;
+
+            // Delete all files from storage
+            var promises = serviceFiles.map(function(file) {
+                var fileRef = storage.refFromURL(file.fileUrl);
+                return fileRef.delete().catch(function() {});
+            });
+
+            Promise.all(promises).then(function() {
+                // Delete all documents from Firestore
+                var batch = db.batch();
+                var allDocs = serviceFiles.concat(serviceChats);
+                allDocs.forEach(function(doc) {
+                    var ref = db.collection(SERVICE_COL).doc(doc._docId);
+                    batch.delete(ref);
+                });
+                return batch.commit();
+            }).then(function() {
+                showToast('Semua data service info dihapus!', 'success');
+            }).catch(function(err) {
+                showToast('Gagal hapus: ' + err.message, 'error');
             });
         }
 
@@ -3368,11 +3966,15 @@
             closeUserDD();
             if (realtimeUnsubscribe) { realtimeUnsubscribe();
                 realtimeUnsubscribe = null; }
+            if (serviceUnsubscribe) { serviceUnsubscribe();
+                serviceUnsubscribe = null; }
             auth.signOut().then(function() {
                 allOrders = [];
                 newRowIndices.clear();
                 isFirstLoad = true;
                 isAdmin = false;
+                serviceFiles = [];
+                serviceChats = [];
                 document.getElementById('tableBody').innerHTML = '';
                 document.getElementById('riwayatBody').innerHTML = '';
                 document.getElementById('dataTableEl').style.display = 'none';
@@ -3382,8 +3984,9 @@
                 document.getElementById('tableFooter').style.display = 'none';
                 document.getElementById('emptyRiwayat').style.display = 'none';
                 document.getElementById('riwayatFooter').style.display = 'none';
-                ['statTotal', 'statPending', 'statProses', 'statGotw', 'statReady', 'statRiwayat', 'tabCountAktif', 'tabCountRiwayat']
-                .forEach(function(id) { document.getElementById(id).textContent = '0'; });
+                ['statTotal', 'statPending', 'statProses', 'statGotw', 'statReady', 'statRiwayat', 'tabCountAktif',
+                    'tabCountRiwayat', 'statServiceTotal', 'statChatTotal', 'tabCountService'
+                ].forEach(function(id) { document.getElementById(id).textContent = '0'; });
                 document.getElementById('loginForm').reset();
                 document.getElementById('registerForm').reset();
                 document.getElementById('pwStrBar').style.width = '0';
@@ -3449,7 +4052,12 @@
             document.querySelectorAll('.main-tab').forEach(function(t) { t.classList.remove('active'); });
             document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
             btn.classList.add('active');
-            document.getElementById(tab === 'aktif' ? 'panelAktif' : 'panelRiwayat').classList.add('active');
+            document.getElementById(tab === 'aktif' ? 'panelAktif' : tab === 'riwayat' ? 'panelRiwayat' :
+                'panelServiceinfo').classList.add('active');
+
+            if (tab === 'serviceinfo') {
+                loadServiceInfo();
+            }
         }
 
         auth.onAuthStateChanged(function(user) {
@@ -3462,6 +4070,7 @@
                     window._appStarted = true;
                     setDefaultDate();
                     startDataEngine();
+                    loadServiceInfo();
                 } else {
                     renderAll();
                 }
@@ -3650,9 +4259,6 @@
             }
             if (parseInt(d['QTY']) < 1) { showToast('QTY harus minimal 1!', 'error'); return; }
 
-            var tglTerima = '';
-            var jumlah = '';
-
             var sb = document.getElementById('submitBtn'),
                 fl2 = document.getElementById('formLoading');
             sb.disabled = true;
@@ -3677,8 +4283,8 @@
                     'NO. HP': d['NO. HP'],
                     'Tgl Order': '',
                     'No. Order': orderNo,
-                    'TGL TERIMA PART': tglTerima,
-                    'JUMLAH': jumlah,
+                    'TGL TERIMA PART': '',
+                    'JUMLAH': '',
                     'ORDER KE PABRIK': d['ORDER KE PABRIK'] || '',
                     'Keterangan Pemenuhan': '',
                     'tracking': '[]',
@@ -4158,13 +4764,9 @@
                 jumlahEl.readOnly = true;
                 orderPabrikEl.disabled = false;
                 keteranganEl.disabled = false;
-                // Render tracking
                 renderTracking(docId);
-                // Reset tracking form
                 document.getElementById('trackingDescInput').value = '';
-                // Show tracking add form
                 document.querySelector('.tracking-add-form').style.display = 'flex';
-                // Show remove buttons
                 document.querySelectorAll('.tracking-remove').forEach(function(el) {
                     el.style.display = 'block';
                 });
@@ -4176,11 +4778,8 @@
                 jumlahEl.readOnly = true;
                 orderPabrikEl.disabled = true;
                 keteranganEl.disabled = true;
-                // Show tracking as read-only for users
                 renderTracking(docId);
-                // Hide add form for users
                 document.querySelector('.tracking-add-form').style.display = 'none';
-                // Hide remove buttons for users
                 document.querySelectorAll('.tracking-remove').forEach(function(el) {
                     el.style.display = 'none';
                 });
@@ -4336,6 +4935,35 @@
             renderAktifTable();
         }
 
+        // ===== DRAG & DROP =====
+        document.addEventListener('DOMContentLoaded', function() {
+            var dropArea = document.getElementById('fileDropArea');
+            if (dropArea) {
+                dropArea.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    dropArea.classList.add('dragover');
+                });
+                dropArea.addEventListener('dragleave', function(e) {
+                    e.preventDefault();
+                    dropArea.classList.remove('dragover');
+                });
+                dropArea.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    dropArea.classList.remove('dragover');
+                    var files = e.dataTransfer.files;
+                    if (files.length > 0) {
+                        var input = document.getElementById('fileInput');
+                        var dt = new DataTransfer();
+                        for (var i = 0; i < files.length; i++) {
+                            dt.items.add(files[i]);
+                        }
+                        input.files = dt.files;
+                        handleFileUpload({ target: input });
+                    }
+                });
+            }
+        });
+
         // ===== TOAST =====
         function showToast(m, t) {
             var c = document.getElementById('toastContainer'),
@@ -4372,12 +5000,13 @@
         document.getElementById('inputModal').addEventListener('click', function(e) { if (e.target === this) closeInputModal(); });
         document.getElementById('editModal').addEventListener('click', function(e) { if (e.target === this) closeEditModal(); });
 
-        console.log('✅ Aplikasi siap - Pagination 10 data per halaman!');
-        console.log('📱 WhatsApp notifications ready. Update TEKNISI_LIST with real phone numbers.');
-        console.log('🆕 Status GOTW (Goods on The Way) telah ditambahkan!');
-        console.log('📦 Tracking pengiriman dengan 4 status: PENDING, PROSES, GOTW, TERIMA');
-        console.log('🕐 Format waktu tracking: DD/MM/YYYY HH:MM (tanggal dan jam lengkap)');
-        console.log('📱 Tracking menu sudah responsif di layar HP!');
+        console.log('✅ Aplikasi siap - dengan fitur Service Informasi!');
+        console.log('📎 Upload file JPEG/PDF, Chat, dan simpan di Firebase.');
+        console.log('📱 WhatsApp notifications ready.');
+        console.log('🆕 Status GOTW (Goods on The Way)');
+        console.log('📦 Tracking pengiriman dengan 4 status.');
+        console.log('🕐 Format waktu: DD/MM/YYYY HH:MM');
+        console.log('💬 Service Info: chat real-time, upload file, download Excel');
     </script>
 </body>
 </html>
