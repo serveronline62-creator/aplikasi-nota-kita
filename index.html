@@ -15,7 +15,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
     </script>
     <style>
-        /* ===== CSS LENGKAP (hanya Chat Service dengan GoFile) ===== */
+        /* ===== CSS LENGKAP (dengan hapus chat per item) ===== */
         :root,
         [data-theme="dark"] {
             --bg-primary: #0b1120;
@@ -807,27 +807,37 @@
             background: var(--border);
             border-radius: 2px;
         }
+        .chat-msg-wrapper {
+            display: flex;
+            flex-direction: column;
+            max-width: 85%;
+            position: relative;
+        }
+        .chat-msg-wrapper.own {
+            align-self: flex-end;
+        }
+        .chat-msg-wrapper.other {
+            align-self: flex-start;
+        }
         .chat-msg {
             padding: 8px 12px;
             border-radius: var(--radius);
             font-size: 0.8rem;
-            max-width: 85%;
             word-break: break-word;
             animation: afFade 0.3s ease-out;
+            position: relative;
         }
-        .chat-msg.own {
+        .chat-msg-wrapper.own .chat-msg {
             background: var(--accent);
             color: #0b1120;
-            align-self: flex-end;
             border-bottom-right-radius: 4px;
         }
-        [data-theme="light"] .chat-msg.own {
+        [data-theme="light"] .chat-msg-wrapper.own .chat-msg {
             color: #fff;
         }
-        .chat-msg.other {
+        .chat-msg-wrapper.other .chat-msg {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            align-self: flex-start;
             border-bottom-left-radius: 4px;
         }
         .chat-msg .msg-meta {
@@ -839,11 +849,39 @@
             align-items: center;
             flex-wrap: wrap;
         }
-        .chat-msg.own .msg-meta {
+        .chat-msg-wrapper.own .msg-meta {
             color: rgba(0, 0, 0, 0.5);
         }
-        [data-theme="light"] .chat-msg.own .msg-meta {
+        [data-theme="light"] .chat-msg-wrapper.own .msg-meta {
             color: rgba(255, 255, 255, 0.6);
+        }
+        .chat-delete-btn {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: rgba(0, 0, 0, 0.3);
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.55rem;
+            padding: 2px 5px;
+            border-radius: 4px;
+            opacity: 0;
+            transition: all 0.2s ease;
+            z-index: 5;
+        }
+        .chat-delete-btn:hover {
+            background: var(--danger);
+            color: #fff;
+        }
+        .chat-msg-wrapper:hover .chat-delete-btn {
+            opacity: 1;
+        }
+        .chat-msg-wrapper.own .chat-delete-btn {
+            right: 2px;
+        }
+        .chat-msg-wrapper.other .chat-delete-btn {
+            right: 2px;
         }
         /* Chat file attachment styles */
         .chat-file-attachment {
@@ -2422,8 +2460,10 @@
             .chat-box {
                 max-height: 300px;
             }
-            .chat-msg {
+            .chat-msg-wrapper {
                 max-width: 95%;
+            }
+            .chat-msg {
                 font-size: 0.75rem;
             }
             .chat-input-row input[type="text"] {
@@ -2445,6 +2485,9 @@
             .chat-input-row .chat-file-input-wrapper .file-btn {
                 font-size: 0.7rem;
                 padding: 6px 8px;
+            }
+            .chat-delete-btn {
+                opacity: 0.5;
             }
         }
 
@@ -2496,6 +2539,8 @@
             .chat-msg {
                 font-size: 0.7rem;
                 padding: 6px 10px;
+            }
+            .chat-msg-wrapper {
                 max-width: 98%;
             }
             .chat-input-row input[type="text"] {
@@ -2521,6 +2566,11 @@
             }
             .chat-input-row {
                 gap: 4px;
+            }
+            .chat-delete-btn {
+                opacity: 0.7;
+                font-size: 0.5rem;
+                padding: 1px 4px;
             }
         }
     </style>
@@ -2769,7 +2819,7 @@
                     <div style="padding: 0 1.5rem 1rem 1.5rem;">
                         <div class="chat-service-container">
                             <div class="chat-service-card">
-                                <h4><i class="fas fa-comments"></i> Chat Service <span style="font-size:0.6rem;color:var(--text-muted);font-weight:400;">(kirim teks, gambar JPEG, PDF)</span></h4>
+                                <h4><i class="fas fa-comments"></i> Chat Service <span style="font-size:0.6rem;color:var(--text-muted);font-weight:400;">(kirim teks, gambar JPEG, PDF - hover untuk hapus)</span></h4>
                                 <div class="chat-box" id="chatBox">
                                     <div class="chat-service-empty">Belum ada pesan</div>
                                 </div>
@@ -3621,7 +3671,11 @@
                 sortedChats.forEach(function(chat) {
                     var isOwn = chat.email === userEmail;
                     var time = chat.timestamp ? formatFullDateTime(chat.timestamp) : '';
-                    chatHtml += '<div class="chat-msg ' + (isOwn ? 'own' : 'other') + '">';
+
+                    chatHtml += '<div class="chat-msg-wrapper ' + (isOwn ? 'own' : 'other') + '">';
+                    chatHtml += '<div class="chat-msg">';
+                    chatHtml += '<button class="chat-delete-btn" onclick="deleteChatMessage(\'' + chat
+                        ._docId + '\')" title="Hapus pesan"><i class="fas fa-times"></i></button>';
                     chatHtml += '<div>' + escapeHtml(chat.message) + '</div>';
 
                     // Tampilkan attachment jika ada (file dari chat via GoFile)
@@ -3654,6 +3708,7 @@
                     if (time) chatHtml += ' <span>• ' + time + '</span>';
                     chatHtml += '</div>';
                     chatHtml += '</div>';
+                    chatHtml += '</div>';
                 });
                 chatBox.innerHTML = chatHtml;
                 chatBox.scrollTop = chatBox.scrollHeight;
@@ -3666,6 +3721,22 @@
             document.getElementById('statChatTotal').textContent = totalChats;
             document.getElementById('statFileTotal').textContent = totalFiles;
             document.getElementById('tabCountService').textContent = totalChats;
+        }
+
+        // ===== DELETE CHAT MESSAGE =====
+        function deleteChatMessage(docId) {
+            if (!isAdmin) {
+                showToast('Hanya Admin yang bisa menghapus pesan.', 'warning');
+                return;
+            }
+
+            if (!confirm('Hapus pesan ini?')) return;
+
+            db.collection(SERVICE_COL).doc(docId).delete().then(function() {
+                showToast('Pesan dihapus!', 'success');
+            }).catch(function(err) {
+                showToast('Gagal hapus: ' + err.message, 'error');
+            });
         }
 
         function sendChatMessage() {
@@ -4937,14 +5008,14 @@
         document.getElementById('inputModal').addEventListener('click', function(e) { if (e.target === this) closeInputModal(); });
         document.getElementById('editModal').addEventListener('click', function(e) { if (e.target === this) closeEditModal(); });
 
-        console.log('✅ Aplikasi siap - dengan GoFile upload!');
+        console.log('✅ Aplikasi siap - dengan fitur hapus chat per item!');
         console.log('📎 Kirim file JPEG/PDF via GoFile.io, tampil preview gambar.');
         console.log('💬 Chat menampilkan tanggal dan jam dengan format DD/MM/YYYY HH:MM');
+        console.log('🗑️ Hover pesan untuk melihat tombol hapus (Admin only)');
         console.log('📁 File bisa di-klik untuk dibuka di tab baru.');
         console.log('🔑 Ganti GOFILE_API_TOKEN dengan token API Anda jika perlu.');
         console.log('📱 WhatsApp notifications ready.');
-        console.log('🗑️ Hapus Semua hanya untuk Admin.');
-        console.log('⚠️ Pastikan GOFILE_API_TOKEN diisi dengan benar untuk upload file.');
+        console.log('⚠️ Hanya Admin yang bisa menghapus chat per item.');
     </script>
 </body>
 </html>
