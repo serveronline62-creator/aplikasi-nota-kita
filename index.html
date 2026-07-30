@@ -14,10 +14,8 @@
     </script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
     </script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js">
-    </script>
     <style>
-        /* ===== CSS LENGKAP (hanya Chat Service) ===== */
+        /* ===== CSS LENGKAP (hanya Chat Service dengan GoFile) ===== */
         :root,
         [data-theme="dark"] {
             --bg-primary: #0b1120;
@@ -2930,12 +2928,15 @@
         firebase.initializeApp(firebaseConfig);
         var db = firebase.firestore(),
             auth = firebase.auth(),
-            storage = firebase.storage(),
             ORDERS_COL = 'orders',
             SERVICE_COL = 'serviceInfo';
 
         var ADMIN_EMAIL = 'admin@app.local';
         var isAdmin = false;
+
+        // ===== GOFILE CONFIG =====
+        var GOFILE_API_TOKEN = 'YOUR_API_TOKEN'; // Ganti dengan token API GoFile Anda
+        var GOFILE_UPLOAD_URL = 'https://upload.gofile.io/uploadfile';
 
         // ===== STATE FILTER TEKNISI =====
         var filterTeknisiAktif = null;
@@ -3623,7 +3624,7 @@
                     chatHtml += '<div class="chat-msg ' + (isOwn ? 'own' : 'other') + '">';
                     chatHtml += '<div>' + escapeHtml(chat.message) + '</div>';
 
-                    // Tampilkan attachment jika ada (file dari chat)
+                    // Tampilkan attachment jika ada (file dari chat via GoFile)
                     if (chat.fileUrl && chat.fileName) {
                         var isImage = chat.fileType && chat.fileType.startsWith('image/');
                         var fileNameLower = chat.fileName.toLowerCase();
@@ -3692,7 +3693,7 @@
             });
         }
 
-        // ===== HANDLE CHAT FILE UPLOAD =====
+        // ===== HANDLE CHAT FILE UPLOAD VIA GOFILE =====
         function handleChatFileUpload(event) {
             var file = event.target.files[0];
             if (!file) return;
@@ -3725,38 +3726,66 @@
                 return;
             }
 
-            var storageRef = storage.ref('chat_files/' + Date.now() + '_' + file.name);
+            // Upload ke GoFile
+            var formData = new FormData();
+            formData.append('file', file);
 
-            var uploadTask = storageRef.put(file);
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', GOFILE_UPLOAD_URL, true);
 
-            uploadTask.on('state_changed',
-                function(snapshot) {},
-                function(error) {
-                    showToast('Upload gagal: ' + error.message, 'error');
+            // Set Authorization header jika token tersedia
+            if (GOFILE_API_TOKEN && GOFILE_API_TOKEN !== 'YOUR_API_TOKEN') {
+                xhr.setRequestHeader('Authorization', 'Bearer ' + GOFILE_API_TOKEN);
+            }
+
+            xhr.onload = function() {
+                if (xhr.status === 200) {
+                    try {
+                        var response = JSON.parse(xhr.responseText);
+                        if (response.status === 'ok' && response.data && response.data.downloadPage) {
+                            var downloadUrl = response.data.downloadPage;
+                            var fileUrl = response.data.fileUrl || downloadUrl;
+
+                            // Simpan ke Firestore dengan URL dari GoFile
+                            db.collection(SERVICE_COL).add({
+                                type: 'chat',
+                                message: '📎 ' + file.name,
+                                email: user.email,
+                                name: user.displayName || user.email.split('@')[0],
+                                timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                                fileUrl: fileUrl || downloadUrl,
+                                fileName: file.name,
+                                fileType: file.type || 'application/octet-stream',
+                                fileSize: file.size,
+                                source: 'gofile'
+                            }).then(function() {
+                                showToast('File ' + file.name + ' terkirim!', 'success');
+                                event.target.value = '';
+                            }).catch(function(err) {
+                                showToast('Gagal simpan: ' + err.message, 'error');
+                                event.target.value = '';
+                            });
+                        } else {
+                            showToast('Upload GoFile gagal: ' + (response.message || 'Unknown error'), 'error');
+                            event.target.value = '';
+                        }
+                    } catch (e) {
+                        showToast('Error parsing response: ' + e.message, 'error');
+                        event.target.value = '';
+                    }
+                } else {
+                    showToast('Upload GoFile gagal (status ' + xhr.status + ')', 'error');
                     event.target.value = '';
-                },
-                function() {
-                    uploadTask.snapshot.ref.getDownloadURL().then(function(downloadURL) {
-                        db.collection(SERVICE_COL).add({
-                            type: 'chat',
-                            message: '📎 ' + file.name,
-                            email: user.email,
-                            name: user.displayName || user.email.split('@')[0],
-                            timestamp: firebase.firestore.FieldValue.serverTimestamp(),
-                            fileUrl: downloadURL,
-                            fileName: file.name,
-                            fileType: file.type || 'application/octet-stream',
-                            fileSize: file.size
-                        }).then(function() {
-                            showToast('File ' + file.name + ' terkirim!', 'success');
-                            event.target.value = '';
-                        }).catch(function(err) {
-                            showToast('Gagal simpan: ' + err.message, 'error');
-                            event.target.value = '';
-                        });
-                    });
                 }
-            );
+            };
+
+            xhr.onerror = function() {
+                showToast('Error upload ke GoFile', 'error');
+                event.target.value = '';
+            };
+
+            showToast('Uploading file ke GoFile...', 'info');
+            xhr.send(formData);
         }
 
         function downloadServiceInfo() {
@@ -3794,24 +3823,13 @@
 
             if (!confirm('Hapus semua chat dan file? Tindakan ini tidak bisa dibatalkan!')) return;
 
-            // Delete all files from storage
-            var promises = [];
-            serviceChats.forEach(function(chat) {
-                if (chat.fileUrl) {
-                    var fileRef = storage.refFromURL(chat.fileUrl);
-                    promises.push(fileRef.delete().catch(function() {}));
-                }
+            // Delete all documents from Firestore
+            var batch = db.batch();
+            serviceChats.forEach(function(doc) {
+                var ref = db.collection(SERVICE_COL).doc(doc._docId);
+                batch.delete(ref);
             });
-
-            Promise.all(promises).then(function() {
-                // Delete all documents from Firestore
-                var batch = db.batch();
-                serviceChats.forEach(function(doc) {
-                    var ref = db.collection(SERVICE_COL).doc(doc._docId);
-                    batch.delete(ref);
-                });
-                return batch.commit();
-            }).then(function() {
+            batch.commit().then(function() {
                 showToast('Semua data chat & file dihapus!', 'success');
             }).catch(function(err) {
                 showToast('Gagal hapus: ' + err.message, 'error');
@@ -4919,14 +4937,14 @@
         document.getElementById('inputModal').addEventListener('click', function(e) { if (e.target === this) closeInputModal(); });
         document.getElementById('editModal').addEventListener('click', function(e) { if (e.target === this) closeEditModal(); });
 
-        console.log('✅ Aplikasi siap - dengan fitur Chat Service saja!');
-        console.log('📎 Kirim file JPEG/PDF di chat, tampil preview gambar.');
+        console.log('✅ Aplikasi siap - dengan GoFile upload!');
+        console.log('📎 Kirim file JPEG/PDF via GoFile.io, tampil preview gambar.');
         console.log('💬 Chat menampilkan tanggal dan jam dengan format DD/MM/YYYY HH:MM');
         console.log('📁 File bisa di-klik untuk dibuka di tab baru.');
+        console.log('🔑 Ganti GOFILE_API_TOKEN dengan token API Anda jika perlu.');
         console.log('📱 WhatsApp notifications ready.');
-        console.log('🆕 Status GOTW (Goods on The Way)');
-        console.log('📦 Tracking pengiriman dengan 4 status.');
         console.log('🗑️ Hapus Semua hanya untuk Admin.');
+        console.log('⚠️ Pastikan GOFILE_API_TOKEN diisi dengan benar untuk upload file.');
     </script>
 </body>
 </html>
