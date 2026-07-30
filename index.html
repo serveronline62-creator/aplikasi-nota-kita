@@ -15,7 +15,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
     </script>
     <style>
-        /* ===== CSS LENGKAP (dengan hapus chat per item) ===== */
+        /* ===== CSS LENGKAP (dengan pencarian file) ===== */
         :root,
         [data-theme="dark"] {
             --bg-primary: #0b1120;
@@ -794,7 +794,7 @@
             border-radius: var(--radius);
             border: 1px solid var(--border);
             padding: 0.75rem;
-            max-height: 400px;
+            max-height: 350px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -1003,6 +1003,152 @@
             font-style: italic;
             text-align: center;
             padding: 1rem 0;
+        }
+
+        /* ===== FILE SEARCH STYLES ===== */
+        .file-search-section {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: var(--bg-input);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+        .file-search-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .file-search-row .search-box {
+            flex: 1;
+            min-width: 200px;
+        }
+        .file-search-row .search-box input {
+            width: 100%;
+            padding: 8px 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.8rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .file-search-row .search-box input:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 2px var(--accent-dim);
+        }
+        .file-search-row .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+        .file-search-row .filter-chips {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .file-search-row .filter-chips .chip {
+            padding: 4px 12px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: var(--chip-bg);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .file-search-row .filter-chips .chip:hover {
+            border-color: var(--text-muted);
+        }
+        .file-search-row .filter-chips .chip.active {
+            background: var(--accent-dim);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .file-search-results {
+            margin-top: 0.75rem;
+            max-height: 200px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .file-search-results::-webkit-scrollbar {
+            width: 3px;
+        }
+        .file-search-results::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 2px;
+        }
+        .file-search-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 10px;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            font-size: 0.75rem;
+            transition: all 0.2s ease;
+        }
+        .file-search-item:hover {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+        }
+        .file-search-item .file-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow: hidden;
+            flex: 1;
+            min-width: 0;
+        }
+        .file-search-item .file-info i {
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+        .file-search-item .file-info .file-name {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--text-primary);
+        }
+        .file-search-item .file-info .file-meta {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+        .file-search-item .file-actions {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .file-search-item .file-actions button {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 4px;
+            transition: all 0.2s;
+            font-size: 0.7rem;
+        }
+        .file-search-item .file-actions button:hover {
+            background: var(--accent-dim);
+            color: var(--accent);
+        }
+        .file-search-item .file-actions button.delete:hover {
+            color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+        .file-search-empty {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-style: italic;
+            text-align: center;
+            padding: 0.5rem 0;
         }
 
         /* ===== STATS ===== */
@@ -2458,7 +2604,7 @@
                 max-height: 200px;
             }
             .chat-box {
-                max-height: 300px;
+                max-height: 250px;
             }
             .chat-msg-wrapper {
                 max-width: 95%;
@@ -2488,6 +2634,13 @@
             }
             .chat-delete-btn {
                 opacity: 0.5;
+            }
+            .file-search-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .file-search-row .search-box {
+                min-width: auto;
             }
         }
 
@@ -2571,6 +2724,14 @@
                 opacity: 0.7;
                 font-size: 0.5rem;
                 padding: 1px 4px;
+            }
+            .file-search-item {
+                flex-wrap: wrap;
+                gap: 4px;
+                font-size: 0.7rem;
+            }
+            .file-search-item .file-info .file-meta {
+                font-size: 0.55rem;
             }
         }
     </style>
@@ -2801,22 +2962,41 @@
                 </div>
             </div>
 
-            <!-- ===== TAB SERVICE INFORMASI (HANYA CHAT) ===== -->
+            <!-- ===== TAB SERVICE INFORMASI ===== -->
             <div class="tab-panel" id="panelServiceinfo">
                 <div class="stats-row">
                     <div class="stat-card"><div class="stat-icon total"><i class="fas fa-comments"></i></div><div><div class="stat-value" id="statChatTotal">0</div><div class="stat-label">Total Pesan</div></div></div>
-                    <div class="stat-card"><div class="stat-icon proses"><i class="fas fa-paperclip"></i></div><div><div class="stat-value" id="statFileTotal">0</div><div class="stat-label">Total File</div></div></div>
+                    <div class="stat-card"><div class="stat-icon proses"><i class="fas fa-file"></i></div><div><div class="stat-value" id="statFileTotal">0</div><div class="stat-label">Total File</div></div></div>
                 </div>
 
                 <div class="table-card">
                     <div class="table-toolbar">
-                        <h2><i class="fas fa-headset" style="color:var(--info);"></i> Service Informasi - Chat</h2>
+                        <h2><i class="fas fa-headset" style="color:var(--info);"></i> Service Informasi</h2>
                         <div class="toolbar-right">
                             <button class="btn btn-download btn-sm" onclick="downloadServiceInfo()"><i class="fas fa-file-excel"></i> Download</button>
                             <button class="btn btn-danger btn-sm" onclick="clearAllServiceInfo()"><i class="fas fa-trash"></i> Hapus Semua</button>
                         </div>
                     </div>
                     <div style="padding: 0 1.5rem 1rem 1.5rem;">
+                        <!-- ===== FILE SEARCH SECTION ===== -->
+                        <div class="file-search-section">
+                            <div class="file-search-row">
+                                <div class="search-box">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" id="fileSearchInput" placeholder="Cari file berdasarkan nama..." oninput="searchFiles()" />
+                                </div>
+                                <div class="filter-chips">
+                                    <button class="chip active" onclick="filterFileType('all', this)">Semua</button>
+                                    <button class="chip" onclick="filterFileType('image', this)"><i class="fas fa-image"></i> Gambar</button>
+                                    <button class="chip" onclick="filterFileType('pdf', this)"><i class="fas fa-file-pdf"></i> PDF</button>
+                                </div>
+                            </div>
+                            <div class="file-search-results" id="fileSearchResults">
+                                <div class="file-search-empty">Ketik untuk mencari file...</div>
+                            </div>
+                        </div>
+
+                        <!-- ===== CHAT SECTION ===== -->
                         <div class="chat-service-container">
                             <div class="chat-service-card">
                                 <h4><i class="fas fa-comments"></i> Chat Service <span style="font-size:0.6rem;color:var(--text-muted);font-weight:400;">(kirim teks, gambar JPEG, PDF - hover untuk hapus)</span></h4>
@@ -3080,6 +3260,10 @@
         // ===== SERVICE INFO STATE =====
         var serviceChats = [],
             serviceUnsubscribe = null;
+
+        // ===== FILE SEARCH STATE =====
+        var fileSearchQuery = '';
+        var fileTypeFilter = 'all';
 
         function getAktifOrders() {
             return allOrders.filter(function(o) { return (o['STATUS'] || '').toUpperCase() !== 'FINISH'; });
@@ -3623,7 +3807,7 @@
             });
         }
 
-        // ===== SERVICE INFO FUNCTIONS (HANYA CHAT) =====
+        // ===== SERVICE INFO FUNCTIONS =====
         function loadServiceInfo() {
             if (serviceUnsubscribe) {
                 serviceUnsubscribe();
@@ -3637,7 +3821,6 @@
                     var data = doc.data();
                     data._docId = doc.id;
 
-                    // Konversi timestamp ke string ISO
                     if (data.timestamp && data.timestamp.toDate) {
                         data.timestamp = data.timestamp.toDate().toISOString();
                     } else if (data.timestamp && typeof data.timestamp === 'string') {
@@ -3652,6 +3835,7 @@
                 serviceChats = chats;
                 renderChatService();
                 updateChatStats();
+                searchFiles();
             }, function(err) {
                 console.error('ServiceInfo error:', err);
                 showToast('Error load chat: ' + err.message, 'error');
@@ -3666,7 +3850,6 @@
                 var chatHtml = '';
                 var currentUser = auth.currentUser;
                 var userEmail = currentUser ? currentUser.email : '';
-                // Tampilkan dari yang terlama ke terbaru
                 var sortedChats = serviceChats.slice().reverse();
                 sortedChats.forEach(function(chat) {
                     var isOwn = chat.email === userEmail;
@@ -3678,7 +3861,6 @@
                         ._docId + '\')" title="Hapus pesan"><i class="fas fa-times"></i></button>';
                     chatHtml += '<div>' + escapeHtml(chat.message) + '</div>';
 
-                    // Tampilkan attachment jika ada (file dari chat via GoFile)
                     if (chat.fileUrl && chat.fileName) {
                         var isImage = chat.fileType && chat.fileType.startsWith('image/');
                         var fileNameLower = chat.fileName.toLowerCase();
@@ -3721,6 +3903,104 @@
             document.getElementById('statChatTotal').textContent = totalChats;
             document.getElementById('statFileTotal').textContent = totalFiles;
             document.getElementById('tabCountService').textContent = totalChats;
+        }
+
+        // ===== FILE SEARCH FUNCTIONS =====
+        function searchFiles() {
+            var input = document.getElementById('fileSearchInput');
+            var query = input ? input.value.trim().toLowerCase() : '';
+            fileSearchQuery = query;
+
+            var resultsContainer = document.getElementById('fileSearchResults');
+            var fileItems = serviceChats.filter(function(chat) {
+                if (!chat.fileUrl || !chat.fileName) return false;
+
+                var fileName = chat.fileName.toLowerCase();
+                var matchesQuery = fileName.includes(query);
+
+                // Filter by type
+                var matchesType = true;
+                if (fileTypeFilter === 'image') {
+                    var isImage = chat.fileType && chat.fileType.startsWith('image/');
+                    var fileNameLower = chat.fileName.toLowerCase();
+                    if (fileNameLower.endsWith('.jpg') || fileNameLower.endsWith('.jpeg')) {
+                        isImage = true;
+                    }
+                    matchesType = isImage;
+                } else if (fileTypeFilter === 'pdf') {
+                    var isPdf = chat.fileName.toLowerCase().endsWith('.pdf');
+                    matchesType = isPdf;
+                }
+
+                return matchesQuery && matchesType;
+            });
+
+            if (fileItems.length === 0) {
+                if (query || fileTypeFilter !== 'all') {
+                    resultsContainer.innerHTML = '<div class="file-search-empty">Tidak ada file yang ditemukan</div>';
+                } else {
+                    resultsContainer.innerHTML = '<div class="file-search-empty">Ketik untuk mencari file...</div>';
+                }
+                return;
+            }
+
+            var html = '';
+            fileItems.forEach(function(file) {
+                var isImage = file.fileType && file.fileType.startsWith('image/');
+                var fileNameLower = file.fileName.toLowerCase();
+                if (fileNameLower.endsWith('.jpg') || fileNameLower.endsWith('.jpeg')) {
+                    isImage = true;
+                }
+                var icon = isImage ? 'fa-file-image' : 'fa-file-pdf';
+                var size = file.fileSize ? (file.fileSize / 1024).toFixed(1) + ' KB' : '';
+                var time = file.timestamp ? formatFullDateTime(file.timestamp) : '';
+
+                html += '<div class="file-search-item">';
+                html += '<div class="file-info">';
+                html += '<i class="fas ' + icon + '"></i>';
+                html += '<span class="file-name">' + escapeHtml(file.fileName) + '</span>';
+                html += '<span class="file-meta">' + size + ' • ' + time + '</span>';
+                html += '</div>';
+                html += '<div class="file-actions">';
+                html += '<button onclick="window.open(\'' + file.fileUrl + '\', \'_blank\')" title="Download"><i class="fas fa-download"></i></button>';
+                if (isAdmin) {
+                    html += '<button class="delete" onclick="deleteFileFromSearch(\'' + file._docId +
+                        '\')" title="Hapus"><i class="fas fa-trash"></i></button>';
+                }
+                html += '</div>';
+                html += '</div>';
+            });
+
+            resultsContainer.innerHTML = html;
+        }
+
+        function filterFileType(type, btn) {
+            fileTypeFilter = type;
+            var chips = document.querySelectorAll('.file-search-section .filter-chips .chip');
+            chips.forEach(function(c) { c.classList.remove('active'); });
+            if (btn) btn.classList.add('active');
+            searchFiles();
+        }
+
+        function deleteFileFromSearch(docId) {
+            if (!isAdmin) {
+                showToast('Hanya Admin yang bisa menghapus file.', 'warning');
+                return;
+            }
+
+            var file = serviceChats.find(function(c) { return c._docId === docId; });
+            if (!file) {
+                showToast('File tidak ditemukan.', 'error');
+                return;
+            }
+
+            if (!confirm('Hapus file ' + file.fileName + '?')) return;
+
+            db.collection(SERVICE_COL).doc(docId).delete().then(function() {
+                showToast('File dihapus!', 'success');
+            }).catch(function(err) {
+                showToast('Gagal hapus: ' + err.message, 'error');
+            });
         }
 
         // ===== DELETE CHAT MESSAGE =====
@@ -3770,7 +4050,7 @@
             if (!file) return;
 
             var allowedTypes = ['image/jpeg', 'image/jpg', 'application/pdf'];
-            var maxSize = 5 * 1024 * 1024; // 5MB
+            var maxSize = 5 * 1024 * 1024;
             var fileType = file.type || '';
             var fileName = file.name.toLowerCase();
 
@@ -3797,14 +4077,12 @@
                 return;
             }
 
-            // Upload ke GoFile
             var formData = new FormData();
             formData.append('file', file);
 
             var xhr = new XMLHttpRequest();
             xhr.open('POST', GOFILE_UPLOAD_URL, true);
 
-            // Set Authorization header jika token tersedia
             if (GOFILE_API_TOKEN && GOFILE_API_TOKEN !== 'YOUR_API_TOKEN') {
                 xhr.setRequestHeader('Authorization', 'Bearer ' + GOFILE_API_TOKEN);
             }
@@ -3817,7 +4095,6 @@
                             var downloadUrl = response.data.downloadPage;
                             var fileUrl = response.data.fileUrl || downloadUrl;
 
-                            // Simpan ke Firestore dengan URL dari GoFile
                             db.collection(SERVICE_COL).add({
                                 type: 'chat',
                                 message: '📎 ' + file.name,
@@ -3894,7 +4171,6 @@
 
             if (!confirm('Hapus semua chat dan file? Tindakan ini tidak bisa dibatalkan!')) return;
 
-            // Delete all documents from Firestore
             var batch = db.batch();
             serviceChats.forEach(function(doc) {
                 var ref = db.collection(SERVICE_COL).doc(doc._docId);
@@ -5008,14 +5284,13 @@
         document.getElementById('inputModal').addEventListener('click', function(e) { if (e.target === this) closeInputModal(); });
         document.getElementById('editModal').addEventListener('click', function(e) { if (e.target === this) closeEditModal(); });
 
-        console.log('✅ Aplikasi siap - dengan fitur hapus chat per item!');
+        console.log('✅ Aplikasi siap - dengan fitur pencarian file!');
         console.log('📎 Kirim file JPEG/PDF via GoFile.io, tampil preview gambar.');
+        console.log('🔍 Cari file berdasarkan nama dan filter (Gambar/PDF)');
         console.log('💬 Chat menampilkan tanggal dan jam dengan format DD/MM/YYYY HH:MM');
         console.log('🗑️ Hover pesan untuk melihat tombol hapus (Admin only)');
         console.log('📁 File bisa di-klik untuk dibuka di tab baru.');
         console.log('🔑 Ganti GOFILE_API_TOKEN dengan token API Anda jika perlu.');
-        console.log('📱 WhatsApp notifications ready.');
-        console.log('⚠️ Hanya Admin yang bisa menghapus chat per item.');
     </script>
 </body>
 </html>
