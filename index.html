@@ -17,7 +17,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js">
     </script>
     <style>
-        /* ===== CSS LENGKAP (dengan tambahan Service Info) ===== */
+        /* ===== CSS LENGKAP (dengan tambahan Service Info & Chat File) ===== */
         :root,
         [data-theme="dark"] {
             --bg-primary: #0b1120;
@@ -57,6 +57,7 @@
             --radius-lg: 14px;
             --filter-bg: rgba(0, 212, 170, 0.08);
             --filter-border: rgba(0, 212, 170, 0.25);
+            --chat-file-bg: rgba(0, 212, 170, 0.05);
         }
         [data-theme="light"] {
             --bg-primary: #f0f4f8;
@@ -96,6 +97,7 @@
             --radius-lg: 14px;
             --filter-bg: rgba(13, 148, 136, 0.06);
             --filter-border: rgba(13, 148, 136, 0.2);
+            --chat-file-bg: rgba(13, 148, 136, 0.05);
         }
         *,
         *::before,
@@ -905,11 +907,11 @@
             border-radius: var(--radius);
             border: 1px solid var(--border);
             padding: 0.75rem;
-            max-height: 300px;
+            max-height: 350px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
         }
         .chat-box::-webkit-scrollbar {
             width: 3px;
@@ -956,13 +958,57 @@
         [data-theme="light"] .chat-msg.own .msg-meta {
             color: rgba(255, 255, 255, 0.6);
         }
+        /* Chat file attachment styles */
+        .chat-file-attachment {
+            margin-top: 4px;
+            padding: 6px 10px;
+            background: var(--chat-file-bg);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            max-width: 100%;
+        }
+        .chat-file-attachment:hover {
+            background: var(--accent-dim);
+            border-color: var(--accent);
+        }
+        .chat-file-attachment i {
+            font-size: 1rem;
+            color: var(--accent);
+        }
+        .chat-file-attachment .file-name {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 150px;
+        }
+        .chat-file-attachment img {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: 4px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+        }
+        .chat-file-attachment .file-preview {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
         .chat-input-row {
             display: flex;
             gap: 8px;
             margin-top: 0.5rem;
+            flex-wrap: wrap;
         }
-        .chat-input-row input {
+        .chat-input-row input[type="text"] {
             flex: 1;
+            min-width: 120px;
             background: var(--bg-input);
             border: 1px solid var(--border);
             border-radius: var(--radius);
@@ -973,9 +1019,39 @@
             outline: none;
             transition: all 0.3s ease;
         }
-        .chat-input-row input:focus {
+        .chat-input-row input[type="text"]:focus {
             border-color: var(--border-focus);
             box-shadow: 0 0 0 2px var(--accent-dim);
+        }
+        .chat-input-row .chat-file-input-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+        .chat-input-row .chat-file-input-wrapper input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+        }
+        .chat-input-row .chat-file-input-wrapper .file-btn {
+            padding: 8px 12px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .chat-input-row .chat-file-input-wrapper .file-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-dim);
         }
         .chat-input-row button {
             padding: 8px 16px;
@@ -987,6 +1063,7 @@
             font-size: 0.8rem;
             cursor: pointer;
             transition: all 0.3s ease;
+            flex-shrink: 0;
         }
         [data-theme="light"] .chat-input-row button {
             color: #fff;
@@ -1020,15 +1097,16 @@
                 padding: 1rem;
             }
             .chat-box {
-                max-height: 200px;
+                max-height: 250px;
             }
             .chat-msg {
                 max-width: 95%;
                 font-size: 0.75rem;
             }
-            .chat-input-row input {
+            .chat-input-row input[type="text"] {
                 font-size: 0.75rem;
                 padding: 6px 10px;
+                min-width: 80px;
             }
             .chat-input-row button {
                 font-size: 0.75rem;
@@ -1041,6 +1119,44 @@
             }
             .file-item .file-meta {
                 font-size: 0.55rem;
+            }
+            .chat-file-attachment img {
+                max-width: 120px;
+                max-height: 100px;
+            }
+            .chat-file-attachment .file-name {
+                max-width: 80px;
+            }
+            .chat-input-row .chat-file-input-wrapper .file-btn {
+                font-size: 0.7rem;
+                padding: 6px 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chat-file-attachment img {
+                max-width: 80px;
+                max-height: 80px;
+            }
+            .chat-file-attachment .file-name {
+                max-width: 60px;
+                font-size: 0.6rem;
+            }
+            .chat-input-row {
+                gap: 4px;
+            }
+            .chat-input-row input[type="text"] {
+                min-width: 60px;
+                font-size: 0.7rem;
+                padding: 5px 8px;
+            }
+            .chat-input-row .chat-file-input-wrapper .file-btn {
+                font-size: 0.65rem;
+                padding: 5px 6px;
+            }
+            .chat-input-row button {
+                font-size: 0.7rem;
+                padding: 5px 10px;
             }
         }
 
@@ -2564,7 +2680,7 @@
                 padding: 6px 10px;
                 max-width: 98%;
             }
-            .chat-input-row input {
+            .chat-input-row input[type="text"] {
                 font-size: 0.7rem;
                 padding: 5px 8px;
             }
@@ -2832,14 +2948,18 @@
                                 </div>
                             </div>
 
-                            <!-- Kolom Chat -->
+                            <!-- Kolom Chat dengan Kirim File -->
                             <div class="service-info-card">
-                                <h4><i class="fas fa-comments"></i> Chat Service</h4>
+                                <h4><i class="fas fa-comments"></i> Chat Service <span style="font-size:0.6rem;color:var(--text-muted);font-weight:400;">(kirim teks, gambar, PDF)</span></h4>
                                 <div class="chat-box" id="chatBox">
                                     <div class="service-info-empty">Belum ada pesan</div>
                                 </div>
                                 <div class="chat-input-row">
                                     <input type="text" id="chatInput" placeholder="Tulis pesan..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
+                                    <div class="chat-file-input-wrapper">
+                                        <button class="file-btn" onclick="document.getElementById('chatFileInput').click()"><i class="fas fa-paperclip"></i></button>
+                                        <input type="file" id="chatFileInput" accept=".jpg,.jpeg,.pdf,image/jpeg,image/jpg,application/pdf" onchange="handleChatFileUpload(event)" />
+                                    </div>
                                     <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i> Kirim</button>
                                 </div>
                             </div>
@@ -3714,6 +3834,33 @@
                     var time = chat.timestamp ? formatFullDateTime(chat.timestamp) : '';
                     chatHtml += '<div class="chat-msg ' + (isOwn ? 'own' : 'other') + '">';
                     chatHtml += '<div>' + escapeHtml(chat.message) + '</div>';
+
+                    // Tampilkan attachment jika ada
+                    if (chat.fileUrl && chat.fileName) {
+                        var isImage = chat.fileType && chat.fileType.startsWith('image/');
+                        var fileIcon = isImage ? 'fa-file-image' : 'fa-file-pdf';
+                        // Cek ekstensi juga
+                        var fileNameLower = chat.fileName.toLowerCase();
+                        if (fileNameLower.endsWith('.jpg') || fileNameLower.endsWith('.jpeg')) {
+                            isImage = true;
+                        } else if (fileNameLower.endsWith('.pdf')) {
+                            isImage = false;
+                        }
+
+                        chatHtml += '<div class="chat-file-attachment" onclick="window.open(\'' + chat
+                            .fileUrl + '\', \'_blank\')">';
+                        if (isImage) {
+                            chatHtml += '<div class="file-preview">';
+                            chatHtml += '<img src="' + chat.fileUrl + '" alt="' + escapeHtml(chat.fileName) +
+                                '" />';
+                            chatHtml += '</div>';
+                        } else {
+                            chatHtml += '<i class="fas ' + fileIcon + '"></i>';
+                            chatHtml += '<span class="file-name">' + escapeHtml(chat.fileName) + '</span>';
+                        }
+                        chatHtml += '</div>';
+                    }
+
                     chatHtml += '<div class="msg-meta">';
                     chatHtml += '<span>' + escapeHtml(chat.name || chat.email) + '</span>';
                     if (time) chatHtml += ' <span>• ' + time + '</span>';
@@ -3861,6 +4008,73 @@
             });
         }
 
+        // ===== HANDLE CHAT FILE UPLOAD =====
+        function handleChatFileUpload(event) {
+            var file = event.target.files[0];
+            if (!file) return;
+
+            var allowedTypes = ['image/jpeg', 'image/jpg', 'application/pdf'];
+            var maxSize = 5 * 1024 * 1024; // 5MB
+            var fileType = file.type || '';
+            var fileName = file.name.toLowerCase();
+
+            var isValidType = allowedTypes.includes(fileType) ||
+                fileName.endsWith('.jpg') ||
+                fileName.endsWith('.jpeg') ||
+                fileName.endsWith('.pdf');
+
+            if (!isValidType) {
+                showToast('File harus JPEG atau PDF.', 'error');
+                event.target.value = '';
+                return;
+            }
+            if (file.size > maxSize) {
+                showToast('File melebihi 5MB.', 'error');
+                event.target.value = '';
+                return;
+            }
+
+            var user = auth.currentUser;
+            if (!user) {
+                showToast('Anda harus login.', 'warning');
+                event.target.value = '';
+                return;
+            }
+
+            var storageRef = storage.ref('chat_files/' + Date.now() + '_' + file.name);
+
+            var uploadTask = storageRef.put(file);
+
+            uploadTask.on('state_changed',
+                function(snapshot) {},
+                function(error) {
+                    showToast('Upload gagal: ' + error.message, 'error');
+                    event.target.value = '';
+                },
+                function() {
+                    uploadTask.snapshot.ref.getDownloadURL().then(function(downloadURL) {
+                        db.collection(SERVICE_COL).add({
+                            type: 'chat',
+                            message: '📎 ' + file.name,
+                            email: user.email,
+                            name: user.displayName || user.email.split('@')[0],
+                            timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                            fileUrl: downloadURL,
+                            fileName: file.name,
+                            fileType: file.type || 'application/octet-stream',
+                            fileSize: file.size
+                        }).then(function() {
+                            showToast('File ' + file.name + ' terkirim!', 'success');
+                            event.target.value = '';
+                        }).catch(function(err) {
+                            showToast('Gagal simpan: ' + err.message, 'error');
+                            event.target.value = '';
+                        });
+                    });
+                }
+            );
+        }
+
         function downloadServiceInfo() {
             if (serviceFiles.length === 0 && serviceChats.length === 0) {
                 showToast('Tidak ada data service info.', 'error');
@@ -3880,11 +4094,12 @@
             });
 
             var chatData = serviceChats.map(function(c, i) {
+                var attachment = c.fileName ? ' (📎 ' + c.fileName + ')' : '';
                 return {
                     'No': i + 1,
                     'Tipe': 'Chat',
                     'Nama': c.name || c.email,
-                    'Pesan': c.message,
+                    'Pesan': c.message + attachment,
                     'Waktu': c.timestamp ? formatFullDateTime(c.timestamp) : ''
                 };
             });
@@ -3913,6 +4128,14 @@
             var promises = serviceFiles.map(function(file) {
                 var fileRef = storage.refFromURL(file.fileUrl);
                 return fileRef.delete().catch(function() {});
+            });
+
+            // Also delete chat files
+            serviceChats.forEach(function(chat) {
+                if (chat.fileUrl) {
+                    var fileRef = storage.refFromURL(chat.fileUrl);
+                    promises.push(fileRef.delete().catch(function() {}));
+                }
             });
 
             Promise.all(promises).then(function() {
@@ -5062,8 +5285,8 @@
         document.getElementById('inputModal').addEventListener('click', function(e) { if (e.target === this) closeInputModal(); });
         document.getElementById('editModal').addEventListener('click', function(e) { if (e.target === this) closeEditModal(); });
 
-        console.log('✅ Aplikasi siap - dengan fitur Service Informasi yang sudah diperbaiki!');
-        console.log('📎 Upload file JPEG/PDF, Chat, dan simpan di Firebase.');
+        console.log('✅ Aplikasi siap - dengan fitur Chat Kirim Gambar & PDF!');
+        console.log('📎 Upload file JPEG/PDF di chat, tampil preview gambar.');
         console.log('💬 Chat menampilkan tanggal dan jam dengan format DD/MM/YYYY HH:MM');
         console.log('📁 File bisa di-klik untuk dibuka di tab baru.');
         console.log('📱 WhatsApp notifications ready.');
